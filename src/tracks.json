@@ -792,5 +792,31 @@
       60
     ],
     "listen": "https://band.link/Wtyq8"
+  },
+  {
+    "index": 62,
+    "title": "Забвение",
+    "slug": "забвение",
+    "date": "01.10.2026",
+    "href": "хроники/забвение.html",
+    "cover": "media/covers/забвение.webp",
+    "accent": [
+      225,
+      149,
+      104
+    ]
+  },
+  {
+    "index": 63,
+    "title": "Пастух",
+    "slug": "пастух",
+    "date": "19.11.2026",
+    "href": "хроники/пастух.html",
+    "cover": "media/covers/пастух.webp",
+    "accent": [
+      218,
+      106,
+      65
+    ]
   }
 ]
