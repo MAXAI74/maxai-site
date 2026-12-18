@@ -2,7 +2,7 @@
   const toggle=document.querySelector('[data-menu-toggle]');
   const nav=document.querySelector('[data-site-nav]');
   const setMenuState=(isOpen)=>{
-    if(toggle) toggle.setAttribute('aria-expanded',String(isOpen));
+    if(toggle) {toggle.setAttribute('aria-expanded',String(isOpen));toggle.setAttribute('aria-label',isOpen?'Закрыть меню':'Открыть меню')};
     if(nav) nav.classList.toggle('is-open',isOpen);
     document.body.classList.toggle('menu-open',isOpen);
   };
@@ -20,6 +20,7 @@
 
   document.querySelectorAll('[data-current-year]').forEach(x=>x.textContent=String(new Date().getFullYear()));
 
+  const normMX=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9]+/g,' ').trim()
   const search=document.querySelector('[data-track-search]');
   const cards=[...document.querySelectorAll('[data-track-card]')];
   const count=document.querySelector('[data-archive-count]');
@@ -59,6 +60,7 @@
 ;(()=>{
 if(document.getElementById('mx-play'))return
 const slug=document.body.classList.contains('track-page')?decodeURI(location.pathname.split('/').pop()).replace(/\.html$/,''):''
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('menu-open')&&!document.querySelector('dialog[open]'))document.querySelector('[data-menu-toggle]')?.click()});
 const url='/play/'+(slug?'?song='+encodeURIComponent(slug):'')
 const style=document.createElement('style')
 style.textContent=`
@@ -76,9 +78,10 @@ document.body.append(link)
 function open(e){
  if(!window.HTMLDialogElement||e.ctrlKey||e.metaKey||e.shiftKey)return
  e.preventDefault()
+ if(document.body.classList.contains('menu-open'))document.querySelector('[data-menu-toggle]')?.click()
  const modal=document.createElement('dialog'),frame=document.createElement('iframe')
  modal.id='mx-dialog';modal.setAttribute('aria-label','Игры MAXAI')
- frame.title='Игры MAXAI';frame.src=e.currentTarget.href;frame.allow='web-share'
+ frame.title='Игры MAXAI';frame.src=e.currentTarget.href;frame.allow='web-share; autoplay; clipboard-write'
  modal.append(frame);document.body.append(modal)
  const receive=m=>{if(m.origin===location.origin&&m.source===frame.contentWindow&&m.data==='mx-close')modal.close()}
  window.addEventListener('message',receive)
@@ -93,8 +96,8 @@ if(!other&&slug&&document.querySelector('.track-actions')){
 }
 if(other){
  const id=({'галя_отмена':'galya','хамелеон':'mask','клад':'klad'})[slug]
- other.href=slug?url+'#'+(id||'puzzle'):url
- other.textContent=slug?(id?'Играть':'Собрать обложку'):'Все игры'
+ other.href=slug?url+'#'+(id||([9,27].includes(Number(document.querySelector('.track-cover span')?.textContent.split('/').pop()))?'puzzle':'line')):url
+ other.textContent=slug?('Играть'):'Все игры'
  other.onclick=open
 }
 })()
