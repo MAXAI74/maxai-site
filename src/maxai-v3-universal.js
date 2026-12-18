@@ -95,8 +95,7 @@ if(!other&&slug&&document.querySelector('.track-actions')){
  other=link.cloneNode(false);other.removeAttribute('id');other.className='button button--ghost';document.querySelector('.track-actions').append(other)
 }
 if(other){
- const id=({'галя_отмена':'galya','хамелеон':'mask','клад':'klad'})[slug]
- other.href=slug?url+'#'+(id||([9,27].includes(Number(document.querySelector('.track-cover span')?.textContent.split('/').pop()))?'puzzle':'line')):url
+ other.href=slug?url+'#story':url
  other.textContent=slug?('Играть'):'Все игры'
  other.onclick=open
 }

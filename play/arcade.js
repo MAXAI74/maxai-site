@@ -13,37 +13,30 @@ function closeHub(){if(embedded)parent.postMessage('mx-close',location.origin);e
 if(embedded){quit.textContent='Закрыть ×';quit.onclick=e=>{e.preventDefault();closeHub()}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(game)menu();else closeHub()}})
 document.addEventListener('visibilitychange',()=>{if(!audio)return;if(document.hidden)audio.pause();else audio.play().catch(()=>{})})
-function menu(){
- stop();game=null;back.textContent='Игры';back.disabled=true;setRoute()
- const ids=Object.keys(kinds).sort((a,b)=>Number(kinds[b][0]===selected)-Number(kinds[a][0]===selected))
- const card=(id,t,title,desc)=>`<button class="card" data-id="${id}" style="--wash:rgba(${t.accent},.38)"><img src="${cover(t)}" alt=""><span><strong>${title}</strong><small>${desc}</small></span><i aria-hidden="true">▶</i></button>`
- const puzzle=()=>(verses[current().index]?card('line',current(),'Верни слова на место','Собери пять строк песни «'+current().title+'».'):'')+card('pairs',current(),'Найди пару','Запомни, где спрятаны восемь пар обложек.')+card('puzzle',current(),'Собери обложку','«'+current().title+'» · поменяй фрагменты местами.')
- const special=ids.map(id=>{const [slug,desc]=kinds[id],t=catalog.find(t=>t.slug===slug);return card(id,t,t.title,desc)}).join('')
- const pick='<section><h2>Игры по релизу</h2><select aria-label="Выбери релиз">'+catalog.map(t=>`<option value="${t.slug}" ${t.slug===selected?'selected':''}>♫ ${t.title}</option>`).join('')+'</select><small>Музыка включается при старте игры.</small><div id="preview">'+puzzle()+'</div></section>'
- main.innerHTML='<h1>Во что сыграем?</h1>'+(kinds[ids[0]][0]===selected||!context?special+pick:pick+special)
- $('select').onchange=e=>{selected=e.target.value;setRoute();$('#preview').innerHTML=puzzle()}
- main.onclick=e=>{const b=e.target.closest('[data-id]');if(b)start(b.dataset.id)}
-}
 function start(id){
+ if(id==='story'&&specials[current().index])id=specials[current().index]
  stop();main.onclick=null;back.disabled=false;back.textContent='← Все игры';back.onclick=menu;game=id
  if(kinds[id])selected=kinds[id][0];if(id==='line'&&!verses[current().index])game=id='pairs'
  setRoute(id)
  const t=current(),listen=`<a class="go" href="${t.listen}" target="_blank" rel="noopener">▶ Слушать</a>`
  if(id==='galya'){main.className='full';main.innerHTML='<iframe id="gal" title="Галя, отмена!" src="galya/index.html" allow="web-share"></iframe>';document.querySelector('header b').innerHTML=listen;return}
  const puzzle=id==='puzzle',mask=id==='mask'
- const rules=id==='line'?'Нажимай на слова в том порядке, в котором они звучат в песне. За строку без подсказки — два очка.':id==='pairs'?'Открывай по две карты. Найди одинаковые обложки за минимум ходов.':puzzle?'Нажми на два фрагмента, чтобы поменять их местами. Собери картинку за минимум ходов.':mask?'Запомни маски. После вспышки нажми на ту, что сменила цвет. У тебя три жизни.':'Найди пятак за 7 проб. Цифра показывает расстояние до него в шагах по прямой или с поворотом. По диагонали ходить нельзя.'
- main.innerHTML=`<div id="panel"><div class="row"><h1>${t.title}</h1>${puzzle?'<img id="hint" alt="Образец" src="'+cover(t)+'">':''}<button id="sound">Звук</button></div><p>${rules}</p><div class="meter" role="status"></div><div class="board"></div><p id="msg" aria-live="polite"></p><footer>${listen}<button id="again">Заново</button><button id="share">Поделиться</button></footer></div>`
+ const rules=id==='story'?stories[t.index].rules:id==='line'?'Нажимай на слова в том порядке, в котором они звучат в песне. За строку без подсказки — два очка.':id==='pairs'?'Открывай по две карты. Найди одинаковые обложки за минимум ходов.':puzzle?'Нажми на два фрагмента, чтобы поменять их местами. Собери картинку за минимум ходов.':mask?'Запомни маски. После вспышки нажми на ту, что сменила цвет. У тебя три жизни.':'Найди пятак за 7 проб. Цифра показывает расстояние до него в шагах по прямой или с поворотом. По диагонали ходить нельзя.'
+ main.innerHTML=`<div id="panel"><div class="row"><h1>${t.title}</h1>${puzzle?'<img id="hint" alt="Образец" src="'+cover(t)+'">':''}<button id="sound">Звук</button></div>${id==='story'?'<h2>'+stories[t.index].title+'</h2>':''}<p>${rules}</p><div class="meter" role="status"></div><div class="board"></div><p id="msg" aria-live="polite"></p><footer>${listen}<button id="again">Заново</button><button id="share">Поделиться</button></footer></div>`
  const board=$('.board'),meter=$('.meter'),msg=$('#msg')
  $('#again').onclick=()=>start(id)
  const share=async e=>{const url=location.href;try{if(navigator.share)await navigator.share({title:'MAXAI · '+t.title,url});else{await navigator.clipboard.writeText(url);e.target.textContent='Скопировано'}}catch(err){if(err.name!=='AbortError')window.prompt('Ссылка на игру',url)}}
  $('#share').onclick=share
  function finish(title,details,value){
  clearTimeout(timer);if(audio){audio.pause();audio=null}
+ if((id==='klad'||id==='mask')&&value>0)try{localStorage.setItem('mx-won-'+t.index,'1')}catch{}
  const key='maxai:'+id+':'+selected
  let record=''
  try{let best=Number(localStorage.getItem(key))||0;if(value>0&&(!best||((mask||id==='line')?value>best:value<best)))localStorage.setItem(key,best=value);if(best)record=' · Рекорд '+best}catch{}
  main.innerHTML=`<div class="result"><img src="${cover(t)}" alt=""><h1>${t.title}</h1><h2>${title}</h2><p>${details+record}</p><div class="row"><button id="again" class="go">Ещё раз</button>${listen}<button id="share">Поделиться</button></div></div>`
  $('#again').onclick=()=>start(id);$('#share').onclick=share;window.scrollTo(0,0)
+ const next=document.createElement('button'),other=catalog[(catalog.indexOf(t)+1)%catalog.length]
+ next.textContent='Следующая игра · '+other.title+' →';next.onclick=()=>{selected=other.slug;start('story')};$('.result').append(next)
  }
  function cells(n,cls,fn){board.style.setProperty('--n',n);board.replaceChildren();return Array.from({length:n*n},(_,i)=>{const b=document.createElement('button');b.className=cls;b.setAttribute('aria-label','Ряд '+(1+Math.floor(i/n))+', место '+(1+i%n));b.onclick=()=>fn(i,b);board.append(b);return b})}
  const versions=t.samples, sound=$('#sound')
@@ -69,6 +62,7 @@ function start(id){
  }
  play()
  }else sound.replaceWith(Object.assign(document.createElement('small'),{textContent:'Без фонограммы'}))
+ if(id==='story'){scene(t,board,meter,msg,finish);return}
  if(id==='line'){
  const pool=shuffle([...verses[t.index]]).slice(0,5)
  let score=0,step=0
@@ -147,4 +141,4 @@ function start(id){
  round()
 }
 const context=new URLSearchParams(location.search).get('song')
-fetch('/src/tracks.json?v=3').then(r=>r.json()).then(data=>{catalog=data.reverse();selected=catalog.some(t=>t.slug===context)?context:catalog[0].slug;const v=new URLSearchParams(location.search).get("version");if(v!==null&&current().samples.some(x=>x.id===Number(v)))choices.set(current().index,Number(v));const id=location.hash.slice(1);if(Object.hasOwn(kinds,id)||['puzzle','line','pairs'].includes(id))start(id);else menu()}).catch(()=>{main.innerHTML='Не удалось загрузить каталог. <a href="/play/">Повторить</a>'})
+fetch('/src/tracks.json?v=3').then(r=>r.json()).then(data=>{catalog=data.reverse();selected=catalog.some(t=>t.slug===context)?context:catalog[0].slug;const v=new URLSearchParams(location.search).get("version");if(v!==null&&current().samples.some(x=>x.id===Number(v)))choices.set(current().index,Number(v));const id=location.hash.slice(1);if(Object.hasOwn(kinds,id)||['puzzle','line','pairs','story'].includes(id))start(id);else menu()}).catch(()=>{main.innerHTML='Не удалось загрузить каталог. <a href="/play/">Повторить</a>'})
