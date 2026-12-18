@@ -87,3 +87,45 @@
   search?.addEventListener('input',filter);document.querySelectorAll('[data-year-filter]').forEach(b=>b.addEventListener('click',()=>{year=b.dataset.yearFilter;document.querySelectorAll('[data-year-filter]').forEach(x=>x.classList.toggle('is-active',x===b));filter()}));
   document.querySelectorAll('[data-share]').forEach(btn=>btn.addEventListener('click',async()=>{try{if(navigator.share)await navigator.share({title:document.title,url:location.href});else{await navigator.clipboard.writeText(location.href);const old=btn.textContent;btn.textContent='Ссылка скопирована';setTimeout(()=>btn.textContent=old,1800)}}catch(_){}}));
 })();
+;(()=>{
+if(document.getElementById('mx-play'))return
+const slug=document.body.classList.contains('track-page')?decodeURI(location.pathname.split('/').pop()).replace(/\.html$/,''):''
+const url='/play/'+(slug?'?song='+encodeURIComponent(slug):'')
+const style=document.createElement('style')
+style.textContent=`
+#mx-play{display:flex;align-items:center;gap:9px;position:fixed;z-index:500;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));padding:13px 20px;border:1px solid #fff9;border-radius:40px;background:linear-gradient(115deg,#dbff85,#91f7c4);color:#101916;font:bold 17px/1 system-ui;box-shadow:0 6px 26px #0008,0 0 24px #a3ffad30;text-decoration:none}
+#mx-play:hover{background:#fff}body:has(#mx-play){padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+#mx-dialog{margin:auto;padding:0;position:fixed;inset:0;border:1px solid #ffffff26;border-radius:24px;width:min(720px,96vw);height:min(900px,96dvh);max-width:100%;max-height:100%;background:#101116;overflow:hidden}
+#mx-dialog::backdrop{background:#05060bee}html:has(#mx-dialog[open]){overflow:hidden}
+#mx-dialog iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:760px),(max-height:550px){#mx-dialog{width:100%;height:100dvh;border:0;border-radius:0}#mx-play{padding:10px 15px;font-size:15px;bottom:calc(10px + env(safe-area-inset-bottom));right:12px}}`
+document.head.append(style)
+const link=document.createElement('a')
+link.id='mx-play';link.href=url
+link.innerHTML='<svg width="26" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 5h12q4 0 5 6l1 6q0 6-7-1H9q-7 7-7 1l1-6q1-6 5-6Z"/><path d="M7 11h5m-2.5-2.5v5M18 12h.2M21 9h.2"/></svg>Игры'
+document.body.append(link)
+function open(e){
+ if(!window.HTMLDialogElement||e.ctrlKey||e.metaKey||e.shiftKey)return
+ e.preventDefault()
+ const modal=document.createElement('dialog'),frame=document.createElement('iframe')
+ modal.id='mx-dialog';modal.setAttribute('aria-label','Игры MAXAI')
+ frame.title='Игры MAXAI';frame.src=e.currentTarget.href;frame.allow='web-share'
+ modal.append(frame);document.body.append(modal)
+ const receive=m=>{if(m.origin===location.origin&&m.source===frame.contentWindow&&m.data==='mx-close')modal.close()}
+ window.addEventListener('message',receive)
+ modal.onclose=()=>{window.removeEventListener('message',receive);modal.remove();e.target.closest('a')?.focus({preventScroll:true})}
+ modal.onclick=ev=>{if(ev.target===modal)modal.close()}
+ modal.showModal();frame.focus()
+}
+link.onclick=open
+let other=document.querySelector('[data-game]')
+if(!other&&slug&&document.querySelector('.track-actions')){
+ other=link.cloneNode(false);other.removeAttribute('id');other.className='button button--ghost';document.querySelector('.track-actions').append(other)
+}
+if(other){
+ const id=({'галя_отмена':'galya','хамелеон':'mask','клад':'klad'})[slug]
+ other.href=slug?url+'#'+(id||'puzzle'):url
+ other.textContent=slug?(id?'Играть':'Собрать обложку'):'Все игры'
+ other.onclick=open
+}
+})()
