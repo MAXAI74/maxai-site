@@ -11,7 +11,13 @@
       157,
       121
     ],
-    "listen": "https://band.link/j7Rqe"
+    "listen": "https://band.link/j7Rqe",
+    "samples": [
+      {
+        "id": 47,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 2,
@@ -25,7 +31,13 @@
       96,
       53
     ],
-    "listen": "https://band.link/R8mnr"
+    "listen": "https://band.link/R8mnr",
+    "samples": [
+      {
+        "id": 77,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 3,
@@ -39,7 +51,13 @@
       105,
       99
     ],
-    "listen": "https://band.link/wmsTB"
+    "listen": "https://band.link/wmsTB",
+    "samples": [
+      {
+        "id": 38,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 4,
@@ -53,7 +71,13 @@
       91,
       104
     ],
-    "listen": "https://band.link/9jVUy"
+    "listen": "https://band.link/9jVUy",
+    "samples": [
+      {
+        "id": 45,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 5,
@@ -67,7 +91,13 @@
       117,
       103
     ],
-    "listen": "https://band.link/QA3Jm"
+    "listen": "https://band.link/QA3Jm",
+    "samples": [
+      {
+        "id": 70,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 6,
@@ -81,7 +111,13 @@
       131,
       131
     ],
-    "listen": "https://band.link/DQRmg"
+    "listen": "https://band.link/DQRmg",
+    "samples": [
+      {
+        "id": 36,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 7,
@@ -95,7 +131,13 @@
       154,
       173
     ],
-    "listen": "https://band.link/xBzY7"
+    "listen": "https://band.link/xBzY7",
+    "samples": [
+      {
+        "id": 56,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 8,
@@ -109,7 +151,13 @@
       51,
       57
     ],
-    "listen": "https://band.link/3ghk3"
+    "listen": "https://band.link/3ghk3",
+    "samples": [
+      {
+        "id": 64,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 9,
@@ -123,7 +171,37 @@
       132,
       132
     ],
-    "listen": "https://band.link/JO7KV"
+    "listen": "https://band.link/JO7KV",
+    "samples": [
+      {
+        "id": 46,
+        "label": "Кто я"
+      },
+      {
+        "id": 76,
+        "label": "Я надеюсь"
+      },
+      {
+        "id": 37,
+        "label": "Волхвы"
+      },
+      {
+        "id": 44,
+        "label": "Душа"
+      },
+      {
+        "id": 69,
+        "label": "Уходят дни"
+      },
+      {
+        "id": 35,
+        "label": "Ветер перемен"
+      },
+      {
+        "id": 63,
+        "label": "Сны"
+      }
+    ]
   },
   {
     "index": 10,
@@ -137,7 +215,13 @@
       108,
       42
     ],
-    "listen": "https://band.link/oKFer"
+    "listen": "https://band.link/oKFer",
+    "samples": [
+      {
+        "id": 52,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 11,
@@ -151,7 +235,13 @@
       136,
       128
     ],
-    "listen": "https://band.link/1Ix1f"
+    "listen": "https://band.link/1Ix1f",
+    "samples": [
+      {
+        "id": 51,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 12,
@@ -165,7 +255,13 @@
       87,
       84
     ],
-    "listen": "https://band.link/1nEjv"
+    "listen": "https://band.link/1nEjv",
+    "samples": [
+      {
+        "id": 40,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 13,
@@ -179,7 +275,13 @@
       73,
       60
     ],
-    "listen": "https://band.link/n7L8m"
+    "listen": "https://band.link/n7L8m",
+    "samples": [
+      {
+        "id": 32,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 14,
@@ -193,7 +295,13 @@
       185,
       152
     ],
-    "listen": "https://band.link/o8SBe"
+    "listen": "https://band.link/o8SBe",
+    "samples": [
+      {
+        "id": 59,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 15,
@@ -207,7 +315,17 @@
       81,
       84
     ],
-    "listen": "https://band.link/JnpNi"
+    "listen": "https://band.link/JnpNi",
+    "samples": [
+      {
+        "id": 68,
+        "label": "Оригинал"
+      },
+      {
+        "id": 67,
+        "label": "Ритмичная версия"
+      }
+    ]
   },
   {
     "index": 16,
@@ -221,7 +339,17 @@
       115,
       142
     ],
-    "listen": "https://band.link/cv5qZ"
+    "listen": "https://band.link/cv5qZ",
+    "samples": [
+      {
+        "id": 1,
+        "label": "Оригинал"
+      },
+      {
+        "id": 0,
+        "label": "Рок версия"
+      }
+    ]
   },
   {
     "index": 17,
@@ -235,7 +363,17 @@
       86,
       88
     ],
-    "listen": "https://band.link/79biB"
+    "listen": "https://band.link/79biB",
+    "samples": [
+      {
+        "id": 58,
+        "label": "Оригинал"
+      },
+      {
+        "id": 57,
+        "label": "Лирическая версия"
+      }
+    ]
   },
   {
     "index": 18,
@@ -249,7 +387,17 @@
       79,
       91
     ],
-    "listen": "https://band.link/k1iDB"
+    "listen": "https://band.link/k1iDB",
+    "samples": [
+      {
+        "id": 72,
+        "label": "Оригинал"
+      },
+      {
+        "id": 71,
+        "label": "Рок версия"
+      }
+    ]
   },
   {
     "index": 19,
@@ -263,7 +411,17 @@
       72,
       99
     ],
-    "listen": "https://band.link/h3EuY"
+    "listen": "https://band.link/h3EuY",
+    "samples": [
+      {
+        "id": 16,
+        "label": "Оригинал"
+      },
+      {
+        "id": 79,
+        "label": "Рок"
+      }
+    ]
   },
   {
     "index": 20,
@@ -277,7 +435,17 @@
       129,
       77
     ],
-    "listen": "https://band.link/FYxzX"
+    "listen": "https://band.link/FYxzX",
+    "samples": [
+      {
+        "id": 62,
+        "label": "Оригинал"
+      },
+      {
+        "id": 61,
+        "label": "Рок версия"
+      }
+    ]
   },
   {
     "index": 21,
@@ -291,7 +459,17 @@
       112,
       103
     ],
-    "listen": "https://band.link/3sEyS"
+    "listen": "https://band.link/3sEyS",
+    "samples": [
+      {
+        "id": 75,
+        "label": "Оригинал"
+      },
+      {
+        "id": 74,
+        "label": "Поп версия"
+      }
+    ]
   },
   {
     "index": 22,
@@ -305,7 +483,17 @@
       130,
       129
     ],
-    "listen": "https://band.link/ZmUAq"
+    "listen": "https://band.link/ZmUAq",
+    "samples": [
+      {
+        "id": 34,
+        "label": "Оригинал"
+      },
+      {
+        "id": 33,
+        "label": "Альтернативная версия"
+      }
+    ]
   },
   {
     "index": 23,
@@ -319,7 +507,13 @@
       53,
       58
     ],
-    "listen": "https://band.link/2Rcg5"
+    "listen": "https://band.link/2Rcg5",
+    "samples": [
+      {
+        "id": 39,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 24,
@@ -333,7 +527,17 @@
       84,
       137
     ],
-    "listen": "https://band.link/Axn6u"
+    "listen": "https://band.link/Axn6u",
+    "samples": [
+      {
+        "id": 49,
+        "label": "Оригинал"
+      },
+      {
+        "id": 48,
+        "label": "Лирическая версия"
+      }
+    ]
   },
   {
     "index": 25,
@@ -347,7 +551,13 @@
       83,
       117
     ],
-    "listen": "https://band.link/54VWJ"
+    "listen": "https://band.link/54VWJ",
+    "samples": [
+      {
+        "id": 55,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 26,
@@ -361,7 +571,17 @@
       63,
       82
     ],
-    "listen": "https://band.link/yqM79"
+    "listen": "https://band.link/yqM79",
+    "samples": [
+      {
+        "id": 66,
+        "label": "Оригинал"
+      },
+      {
+        "id": 65,
+        "label": "Рок версия"
+      }
+    ]
   },
   {
     "index": 27,
@@ -375,7 +595,13 @@
       122,
       110
     ],
-    "listen": "https://band.link/IXWlO"
+    "listen": "https://band.link/IXWlO",
+    "samples": [
+      {
+        "id": 50,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 28,
@@ -389,7 +615,13 @@
       8,
       7
     ],
-    "listen": "https://band.link/Z9jtH"
+    "listen": "https://band.link/Z9jtH",
+    "samples": [
+      {
+        "id": 31,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 29,
@@ -403,7 +635,17 @@
       65,
       195
     ],
-    "listen": "https://band.link/gxdAO"
+    "listen": "https://band.link/gxdAO",
+    "samples": [
+      {
+        "id": 42,
+        "label": "Оригинал"
+      },
+      {
+        "id": 41,
+        "label": "Рэп версия"
+      }
+    ]
   },
   {
     "index": 30,
@@ -417,13 +659,23 @@
       152,
       108
     ],
-    "listen": "https://band.link/T1IuK"
+    "listen": "https://band.link/T1IuK",
+    "samples": [
+      {
+        "id": 53,
+        "label": "Классическая версия"
+      },
+      {
+        "id": 54,
+        "label": "Рэп версия"
+      }
+    ]
   },
   {
     "index": 31,
     "title": "Дети",
     "slug": "дети",
-    "date": "22.05.2025",
+    "date": "29.05.2025",
     "href": "хроники/дети.html",
     "cover": "media/covers/дети.webp",
     "accent": [
@@ -431,13 +683,19 @@
       119,
       35
     ],
-    "listen": "https://band.link/A63rT"
+    "listen": "https://band.link/A63rT",
+    "samples": [
+      {
+        "id": 43,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 32,
     "title": "Ах",
     "slug": "ах",
-    "date": "05.06.2025",
+    "date": "12.06.2025",
     "href": "хроники/ах.html",
     "cover": "media/covers/ах.webp",
     "accent": [
@@ -445,7 +703,17 @@
       2,
       2
     ],
-    "listen": "https://band.link/nsYi8"
+    "listen": "https://band.link/nsYi8",
+    "samples": [
+      {
+        "id": 29,
+        "label": "Рок версия"
+      },
+      {
+        "id": 30,
+        "label": "Рэп версия"
+      }
+    ]
   },
   {
     "index": 33,
@@ -459,7 +727,13 @@
       99,
       121
     ],
-    "listen": "https://band.link/bFGQA"
+    "listen": "https://band.link/bFGQA",
+    "samples": [
+      {
+        "id": 78,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 34,
@@ -473,13 +747,19 @@
       210,
       226
     ],
-    "listen": "https://band.link/NNNW0"
+    "listen": "https://band.link/NNNW0",
+    "samples": [
+      {
+        "id": 28,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 35,
     "title": "Путь",
     "slug": "путь",
-    "date": "17.07.2025",
+    "date": "12.07.2025",
     "href": "хроники/путь.html",
     "cover": "media/covers/путь.webp",
     "accent": [
@@ -487,7 +767,13 @@
       125,
       13
     ],
-    "listen": "https://band.link/BtpR1"
+    "listen": "https://band.link/BtpR1",
+    "samples": [
+      {
+        "id": 60,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 36,
@@ -501,7 +787,13 @@
       165,
       153
     ],
-    "listen": "https://band.link/Tr2CT"
+    "listen": "https://band.link/Tr2CT",
+    "samples": [
+      {
+        "id": 11,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 37,
@@ -515,7 +807,13 @@
       11,
       5
     ],
-    "listen": "https://band.link/LZ4ZQ"
+    "listen": "https://band.link/LZ4ZQ",
+    "samples": [
+      {
+        "id": 25,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 38,
@@ -529,7 +827,13 @@
       101,
       32
     ],
-    "listen": "https://band.link/FE1U5"
+    "listen": "https://band.link/FE1U5",
+    "samples": [
+      {
+        "id": 7,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 39,
@@ -543,7 +847,13 @@
       31,
       17
     ],
-    "listen": "https://band.link/DSoZ2"
+    "listen": "https://band.link/DSoZ2",
+    "samples": [
+      {
+        "id": 26,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 40,
@@ -557,7 +867,13 @@
       106,
       54
     ],
-    "listen": "https://band.link/ugRLa"
+    "listen": "https://band.link/ugRLa",
+    "samples": [
+      {
+        "id": 23,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 41,
@@ -571,7 +887,13 @@
       82,
       82
     ],
-    "listen": "https://band.link/YFLrR"
+    "listen": "https://band.link/YFLrR",
+    "samples": [
+      {
+        "id": 27,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 42,
@@ -585,7 +907,13 @@
       167,
       138
     ],
-    "listen": "https://band.link/WVezZ"
+    "listen": "https://band.link/WVezZ",
+    "samples": [
+      {
+        "id": 5,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 43,
@@ -599,7 +927,13 @@
       83,
       73
     ],
-    "listen": "https://band.link/eKcby"
+    "listen": "https://band.link/eKcby",
+    "samples": [
+      {
+        "id": 2,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 44,
@@ -613,7 +947,13 @@
       60,
       82
     ],
-    "listen": "https://band.link/sOOSa"
+    "listen": "https://band.link/sOOSa",
+    "samples": [
+      {
+        "id": 12,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 45,
@@ -627,7 +967,13 @@
       135,
       179
     ],
-    "listen": "https://band.link/2cxev"
+    "listen": "https://band.link/2cxev",
+    "samples": [
+      {
+        "id": 73,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 46,
@@ -641,7 +987,13 @@
       55,
       87
     ],
-    "listen": "https://band.link/u374Y"
+    "listen": "https://band.link/u374Y",
+    "samples": [
+      {
+        "id": 21,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 47,
@@ -655,7 +1007,13 @@
       162,
       57
     ],
-    "listen": "https://band.link/8FC8h"
+    "listen": "https://band.link/8FC8h",
+    "samples": [
+      {
+        "id": 8,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 48,
@@ -669,7 +1027,13 @@
       214,
       178
     ],
-    "listen": "https://band.link/NcTP6"
+    "listen": "https://band.link/NcTP6",
+    "samples": [
+      {
+        "id": 10,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 49,
@@ -683,7 +1047,13 @@
       89,
       48
     ],
-    "listen": "https://band.link/VabBS"
+    "listen": "https://band.link/VabBS",
+    "samples": [
+      {
+        "id": 20,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 50,
@@ -697,7 +1067,13 @@
       13,
       16
     ],
-    "listen": "https://band.link/oNpjL"
+    "listen": "https://band.link/oNpjL",
+    "samples": [
+      {
+        "id": 18,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 51,
@@ -711,7 +1087,13 @@
       77,
       96
     ],
-    "listen": "https://band.link/IDtsL"
+    "listen": "https://band.link/IDtsL",
+    "samples": [
+      {
+        "id": 6,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 52,
@@ -725,7 +1107,13 @@
       131,
       62
     ],
-    "listen": "https://band.link/jTZMu"
+    "listen": "https://band.link/jTZMu",
+    "samples": [
+      {
+        "id": 14,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 53,
@@ -739,7 +1127,13 @@
       132,
       108
     ],
-    "listen": "https://band.link/K2C6W"
+    "listen": "https://band.link/K2C6W",
+    "samples": [
+      {
+        "id": 24,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 54,
@@ -753,7 +1147,13 @@
       57,
       31
     ],
-    "listen": "https://band.link/9Xilz"
+    "listen": "https://band.link/9Xilz",
+    "samples": [
+      {
+        "id": 9,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 55,
@@ -767,7 +1167,13 @@
       123,
       72
     ],
-    "listen": "https://band.link/1xYCg"
+    "listen": "https://band.link/1xYCg",
+    "samples": [
+      {
+        "id": 17,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 56,
@@ -781,7 +1187,13 @@
       90,
       72
     ],
-    "listen": "https://band.link/ySWsz"
+    "listen": "https://band.link/ySWsz",
+    "samples": [
+      {
+        "id": 13,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 57,
@@ -795,7 +1207,13 @@
       53,
       35
     ],
-    "listen": "https://band.link/2wKPh"
+    "listen": "https://band.link/2wKPh",
+    "samples": [
+      {
+        "id": 15,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 58,
@@ -809,7 +1227,13 @@
       59,
       82
     ],
-    "listen": "https://band.link/pDKs1"
+    "listen": "https://band.link/pDKs1",
+    "samples": [
+      {
+        "id": 3,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 59,
@@ -823,7 +1247,13 @@
       139,
       132
     ],
-    "listen": "https://band.link/iNNly"
+    "listen": "https://band.link/iNNly",
+    "samples": [
+      {
+        "id": 22,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 60,
@@ -837,7 +1267,13 @@
       109,
       45
     ],
-    "listen": "https://band.link/MaJiE"
+    "listen": "https://band.link/MaJiE",
+    "samples": [
+      {
+        "id": 19,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 61,
@@ -851,13 +1287,19 @@
       5,
       60
     ],
-    "listen": "https://band.link/Wtyq8"
+    "listen": "https://band.link/Wtyq8",
+    "samples": [
+      {
+        "id": 4,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 62,
     "title": "Забвение",
     "slug": "забвение",
-    "date": "01.10.2026",
+    "date": "01.09.2026",
     "href": "хроники/забвение.html",
     "cover": "media/covers/забвение.webp",
     "accent": [
@@ -865,7 +1307,13 @@
       149,
       104
     ],
-    "listen": "https://band.link/maLe2"
+    "listen": "https://band.link/maLe2",
+    "samples": [
+      {
+        "id": 80,
+        "label": "Оригинал"
+      }
+    ]
   },
   {
     "index": 63,
@@ -879,6 +1327,12 @@
       106,
       65
     ],
-    "listen": "https://band.link/rMjPZ"
+    "listen": "https://band.link/rMjPZ",
+    "samples": [
+      {
+        "id": 81,
+        "label": "Оригинал"
+      }
+    ]
   }
 ]

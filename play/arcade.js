@@ -1,14 +1,14 @@
 'use strict'
 const $=s=>document.querySelector(s),main=$('main'),back=$('#back'),quit=$('#exit'),embedded=top!==self
 let catalog,selected,audio,timer,game,muted=false
-const clips={18:'mask.mp3',38:'klad.mp3',...Object.fromEntries([17,21,26,34,54,59,61,63].map(i=>[i,'audio/'+i+'.mp3']))}
+const choices=new Map()
 const kinds={galya:['галя_отмена','Проверь чек на кассе за 45 секунд.'],klad:['клад','По сигналу металлоискателя найди пятак.'],mask:['хамелеон','Заметь, какая маска сменила цвет.']}
 const cover=t=>'/media/preview-v1/'+encodeURIComponent(t.slug)+'.webp'
 const rand=n=>Math.floor(Math.random()*n)
 function shuffle(a){for(let i=a.length-1;i;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 function stop(){clearTimeout(timer);if(audio){audio.pause();audio=null}main.className='';document.querySelector('header b').textContent='MAXAI';main.replaceChildren();window.scrollTo(0,0)}
 function current(){return catalog.find(t=>t.slug===selected)}
-function setRoute(hash=''){history.replaceState(null,'','?song='+encodeURIComponent(selected)+(hash?'#'+hash:''))}
+function setRoute(hash=''){history.replaceState(null,'','?song='+encodeURIComponent(selected)+(choices.has(current().index)?'&version='+choices.get(current().index):'')+(hash?'#'+hash:''))}
 function closeHub(){if(embedded)parent.postMessage('mx-close',location.origin);else location.href='/'}
 if(embedded){quit.textContent='Закрыть ×';quit.onclick=e=>{e.preventDefault();closeHub()}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(game)menu();else closeHub()}})
@@ -19,7 +19,7 @@ function menu(){
  const card=(id,t,title,desc)=>`<button class="card" data-id="${id}" style="--wash:rgba(${t.accent},.38)"><img src="${cover(t)}" alt=""><span><strong>${title}</strong><small>${desc}</small></span><i aria-hidden="true">▶</i></button>`
  const puzzle=()=>(verses[current().index]?card('line',current(),'Верни слова на место','Собери пять строк песни «'+current().title+'».'):'')+card('pairs',current(),'Найди пару','Запомни, где спрятаны восемь пар обложек.')+card('puzzle',current(),'Собери обложку','«'+current().title+'» · поменяй фрагменты местами.')
  const special=ids.map(id=>{const [slug,desc]=kinds[id],t=catalog.find(t=>t.slug===slug);return card(id,t,t.title,desc)}).join('')
- const pick='<section><h2>Игры по релизу</h2><select aria-label="Выбери релиз">'+catalog.map(t=>`<option value="${t.slug}" ${t.slug===selected?'selected':''}>${clips[t.index]?'♫ ':''}${t.title}</option>`).join('')+'</select><small>♫ С фрагментом песни</small><div id="preview">'+puzzle()+'</div></section>'
+ const pick='<section><h2>Игры по релизу</h2><select aria-label="Выбери релиз">'+catalog.map(t=>`<option value="${t.slug}" ${t.slug===selected?'selected':''}>♫ ${t.title}</option>`).join('')+'</select><small>Музыка включается при старте игры.</small><div id="preview">'+puzzle()+'</div></section>'
  main.innerHTML='<h1>Во что сыграем?</h1>'+(kinds[ids[0]][0]===selected||!context?special+pick:pick+special)
  $('select').onchange=e=>{selected=e.target.value;setRoute();$('#preview').innerHTML=puzzle()}
  main.onclick=e=>{const b=e.target.closest('[data-id]');if(b)start(b.dataset.id)}
@@ -46,7 +46,10 @@ function start(id){
  $('#again').onclick=()=>start(id);$('#share').onclick=share;window.scrollTo(0,0)
  }
  function cells(n,cls,fn){board.style.setProperty('--n',n);board.replaceChildren();return Array.from({length:n*n},(_,i)=>{const b=document.createElement('button');b.className=cls;b.setAttribute('aria-label','Ряд '+(1+Math.floor(i/n))+', место '+(1+i%n));b.onclick=()=>fn(i,b);board.append(b);return b})}
- const source=clips[t.index],sound=$('#sound')
+ const versions=t.samples, sound=$('#sound')
+ const pick=()=>versions.find(v=>v.id===choices.get(t.index))||versions[0]
+ const url=()=>'/play/songs/'+pick().id+'.mp3'
+ const source=url()
  if(source){
  audio=new Audio(source);audio.loop=true
  const track=audio
@@ -55,7 +58,16 @@ function start(id){
  sound.textContent=muted?'Включить звук':'Выключить звук'
  track.play().catch(()=>{if(audio===track)sound.textContent='Включить звук'})
  }
- sound.onclick=()=>{muted=track.paused?false:!muted;play()};play()
+ sound.onclick=()=>{muted=track.paused?false:!muted;play()}
+ track.onerror=()=>{sound.textContent='Повторить загрузку';sound.onclick=()=>{track.load();play()}}
+ if(versions.length>1){
+ const sel=document.createElement('select')
+ sel.setAttribute('aria-label',t.index===9?'Песня трибьюта':'Версия песни')
+ for(const v of versions)sel.add(new Option('♫ '+v.label,v.id,false,v.id===pick().id))
+ sel.onchange=()=>{choices.set(t.index,Number(sel.value));setRoute(id);track.src=url();play()}
+ sound.parentElement.after(sel)
+ }
+ play()
  }else sound.replaceWith(Object.assign(document.createElement('small'),{textContent:'Без фонограммы'}))
  if(id==='line'){
  const pool=shuffle([...verses[t.index]]).slice(0,5)
@@ -135,4 +147,4 @@ function start(id){
  round()
 }
 const context=new URLSearchParams(location.search).get('song')
-fetch('/src/tracks.json').then(r=>r.json()).then(data=>{catalog=data.reverse();selected=catalog.some(t=>t.slug===context)?context:catalog[0].slug;const id=location.hash.slice(1);if(Object.hasOwn(kinds,id)||['puzzle','line','pairs'].includes(id))start(id);else menu()}).catch(()=>{main.innerHTML='Не удалось загрузить каталог. <a href="/play/">Повторить</a>'})
+fetch('/src/tracks.json?v=3').then(r=>r.json()).then(data=>{catalog=data.reverse();selected=catalog.some(t=>t.slug===context)?context:catalog[0].slug;const v=new URLSearchParams(location.search).get("version");if(v!==null&&current().samples.some(x=>x.id===Number(v)))choices.set(current().index,Number(v));const id=location.hash.slice(1);if(Object.hasOwn(kinds,id)||['puzzle','line','pairs'].includes(id))start(id);else menu()}).catch(()=>{main.innerHTML='Не удалось загрузить каталог. <a href="/play/">Повторить</a>'})
