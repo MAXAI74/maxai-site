@@ -40,11 +40,12 @@ function limit(){return Math.max(1.7,3.8-.13*round)}
 const shop=new Image()
 shop.src='../art/61.webp'
 function shopReady(){return shop.complete&&shop.naturalWidth>0}
-function store(t){
+function store(t,active=false){
 if(shopReady()){
+ box(0,0,450,355,0,ink)
  g.save()
  g.translate(450,0);g.scale(-1,1)
- g.drawImage(shop,0,0,450,355)
+ g.drawImage(shop,0,active?72:22,496,496*shop.naturalHeight/shop.naturalWidth)
  g.restore()
  const shade=g.createLinearGradient(0,0,0,355)
  shade.addColorStop(0,'#1c102699');shade.addColorStop(.38,'#1c10260a');shade.addColorStop(1,'#100d2390')
@@ -61,12 +62,12 @@ for(let a=0;a<11;a++){let x=a*45,y=96+18*Math.sin(a*pi/10);if(a)line(x-45,96+18*
 function belt(t){box(-5,345,460,188,12,ink,4);box(0,356,450,164,0,'#304653');for(let a=-1;a<8;a++){let x=a*76+(t*80%76);line(x,360,x-26,516,4,'#324153')}box(0,523,450,12,0,'#a4b9c9',3);for(let k=0;k<11;k++){circ(11+k*43,529,3,ink);circ(11+k*43,528,1,white)}box(0,536,450,264,0,paper)}
 function brand(){box(158,15,134,39,19,ink);txt('♫  MAXAI',225,35,20,white)}
 function home(t,cover=false){store(t);brand();if(!shopReady())gal(225,273,t,1.56,true);belt(t);for(let a=-1;a<=1;a++)food([0,2,3][a+1],225+a*158,431+6*Math.sin(4*t+a),1.25,Math.sin(t+a)*.15)
-at(shopReady()?295:225,shopReady()?211:145,-.07,shopReady()?.73:1,()=>{txt('ГАЛЯ,',0,-30,65,white,390,10);txt('ОТМЕНА!',0,32,69,sun,398,11)})
+at(shopReady()?295:225,shopReady()?211:145,-.07,shopReady() ? .73 : 1,()=>{txt('ГАЛЯ,',0,-30,65,white,390,10);txt('ОТМЕНА!',0,32,69,sun,398,11)})
 if(cover){txt('ГАЛЯ,',225,612,82,red,400,7);txt('ОТМЕНА!',225,694,72,sun,398,7);return}
 txt('Совпадают товар и чек?',225,567,25);txt('Если касса ошиблась, зови Галю!',225,601,18);button(28,633,394,69,teal,'Начать смену  •  45 с',24);txt('Рекорд  '+best+'   /   3 ошибки — конец смены',225,735,16);txt('Слушать MAXAI ↗',225,776,15)}
-function game(t,demo=false){store(t);if(!shopReady())gal(84,241,t,1.08,!!flash&&i!==j);belt(t)
+function game(t,demo=false){store(t,true);if(!shopReady())gal(84,241,t,1.08,!!flash&&i!==j);belt(t)
 if(shopReady()){box(16,292,119,35,13,ink);txt('КАССА 03',75,310,16,sun)}
-box(14,15,422,56,17,ink);txt('★ '+score,73,44,23,sun);txt('0:'+String(Math.ceil(left)).padStart(2,'0'),219,44,25,white);for(let a=0;a<3;a++)txt('♥',325+a*31,45,26,a<3-errors?red:'#697582')
+box(14,10,422,56,17,'#243445');txt('★ '+score,73,44,23,sun);txt('0:'+String(Math.ceil(left)).padStart(2,'0'),219,44,25,white);for(let a=0;a<3;a++)txt('♥',325+a*31,45,26,a<3-errors?red:'#697582')
 box(149,140,281,165,14,ink,4);box(159,150,261,145,9,'#e1f3db');txt('MAXAI   /   ЧЕК',290,175,16);line(174,195,404,195,2);txt(items[j],290,228,33,ink,235);txt(prices[j]+' ₽',290,270,24)
 let p=Math.max(0,1-age/.38),q=flash?Math.max(0,1-flash/.39):0
 food(i,225-310*p*p+330*q*q,435-14*Math.sin(pi*p)-10*Math.sin(q*pi),1.46,(-p+q)*.55)

@@ -19,7 +19,7 @@ function start(id){
  if(kinds[id])selected=kinds[id][0];if(id==='line'&&!verses[current().index])game=id='pairs'
  setRoute(id)
  const t=current(),listen=`<a class="go" href="${t.listen}" target="_blank" rel="noopener">▶ Слушать</a>`
- if(id==='galya'){main.className='full';main.innerHTML='<iframe id="gal" title="Галя, отмена!" src="galya/index.html?v=5" allow="web-share"></iframe>';document.querySelector('header b').innerHTML=listen;return}
+ if(id==='galya'){main.className='full';main.innerHTML='<iframe id="gal" title="Галя, отмена!" src="galya/index.html?v=6" allow="web-share"></iframe>';document.querySelector('header b').innerHTML=listen;return}
  const puzzle=id==='puzzle',mask=id==='mask'
  const rules=id==='story'?stories[t.index].rules:id==='line'?'Нажимай на слова в том порядке, в котором они звучат в песне. За строку без подсказки — два очка.':id==='pairs'?'Открывай по две карты. Найди одинаковые обложки за минимум ходов.':puzzle?'Нажми на два фрагмента, чтобы поменять их местами. Собери картинку за минимум ходов.':mask?'Запомни маски. После вспышки нажми на ту, что сменила цвет. У тебя три жизни.':'Найди пятак за 7 проб. Цифра показывает расстояние до него в шагах по прямой или с поворотом. По диагонали ходить нельзя.'
  main.innerHTML=`<div id="panel"><div class="row"><h1>${t.title}</h1>${puzzle?'<img id="hint" alt="Образец" src="'+cover(t)+'">':''}<button id="sound">Звук</button></div>${id==='story'?'<h2>'+stories[t.index].title+'</h2>':''}<p>${rules}</p><div class="meter" role="status"></div><div class="board"></div><p id="msg" aria-live="polite"></p><footer>${listen}<button id="again">Заново</button><button id="share">Поделиться</button></footer></div>`
