@@ -9,8 +9,8 @@ function scene(t,board,meter,msg,finish){
  let ended=false
  const show=(s,m='',note='')=>{art.innerHTML=frameArt(t.index,s,m,note);if(meter.textContent!==m)meter.textContent=m;if(msg.textContent!==note)msg.textContent=note}
  const keysOf=(items,fn,cols=2,grid=false)=>{
- keys.replaceChildren();keys.style.setProperty('--cols',cols);keys.className='keys'+(grid?' tiles':'')
- items.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.disabled=v===null;b.textContent=v??'';dressKey(b,v,t.index,grid,i);b.setAttribute('aria-label',grid?'Ряд '+(1+Math.floor(i/cols))+', место '+(i%cols+1)+' · '+(v||'пусто'):v||'Пусто');b.onclick=()=>{if(!ended){fn(i,b)}};keys.append(b)});enrichButtons(keys)
+ keys.textContent='';keys.style.setProperty('--cols',cols);keys.className='keys'+(grid?' tiles':'')
+ items.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.disabled=v===null;b.textContent=v==null?'':v;dressKey(b,v,t.index,grid,i);b.setAttribute('aria-label',grid?'Ряд '+(1+Math.floor(i/cols))+', место '+(i%cols+1)+' · '+(v||'пусто'):v||'Пусто');b.onclick=()=>{if(!ended){fn(i,b)}};keys.append(b)});enrichButtons(keys)
  }
  function done(s,ok=true){if(ended)return;ended=true;clearTimeout(timer)
  if(ok)try{localStorage.setItem('mx-won-'+t.index,'1')}catch{}
@@ -41,7 +41,7 @@ song(2,'Дальний разговор','Два часовых пояса. Од
 })
 song(3,'Кольца волхвов','Сними оковы и вернись на землю.','Жрец запер три кольца на первом столбе. Перенеси их на третий. Выбирай откуда и куда. Большое на малое класть нельзя.',({show,keysOf,done,note})=>{
  let a=[[3,2,1],[],[]],p=-1;function draw(){show(a.map((x,i)=>'<div class="pole'+(p===i?' lifted':'')+'">'+x.slice().reverse().map(v=>'<b data-ring="'+v+'" style="width:'+v*28+'%"></b>').join('')+'</div>').join(''),'На земле · '+a[2].length+' / 3',p<0?'Выбери столб с кольцом':'Перенеси верхнее кольцо со столба '+(p+1))
- keysOf(['I','II','III'],i=>{if(p<0){if(a[i].length)p=i}else{if(a[i].at(-1)<a[p].at(-1))return note('Здесь кольцо меньше.');a[i].push(a[p].pop());p=-1}if(a[2].length===3)return done('Кольца спали. Антей снова чувствует землю.');draw()},3)}draw()
+ keysOf(['I','II','III'],i=>{if(p<0){if(a[i].length)p=i}else{if(a[i][a[i].length-1]<a[p][a[p].length-1])return note('Здесь кольцо меньше.');a[i].push(a[p].pop());p=-1}if(a[2].length===3)return done('Кольца спали. Антей снова чувствует землю.');draw()},3)}draw()
 })
 song(4,'Источник','Соедини родник с берегом души.','Поворачивай русла по часовой стрелке. Вода идёт от капли к сердцу. Собери одну непрерывную линию через все девять клеток.',({show,grid,done,list})=>{
  const goal=[1,1,2,1,1,3,0,1,1],corner=[2,3,5,6],a=goal.map((v,i)=>(v+1+rand(3))%(corner.includes(i)?4:2))
@@ -256,7 +256,7 @@ song(57,'Свет в осколках','Собери луч из разбиты�
  let m={2:0,6:1,5:0,13:0};function draw(){let p=0,d=1,path=[];while(p>=0&&p<16&&!path.includes(p)){path.push(p);if(p===15&&d===1)return done('В осколках появился рассвет.');if(p in m)d=(m[p]?[3,2,1,0]:[1,0,3,2])[d];let q=walk(p,d,4);if(!adjacent(p,q,4))break;p=q}
  show('→　　☀','Длина луча · '+path.length,'Коснись наклонной черты.');grid(16,4,i=>i===0?'→':i===15?'☀':i in m?(m[i]?'╲':'╱'):path.includes(i)?'✦':'·',i=>{if(i in m){m[i]^=1;draw()}})
  for(const [j,z] of path.entries()){
- const cell=keys.children[z],before=path[j-1],next=path[j+1]??(z+[-4,1,4,-1][d])
+ const cell=keys.children[z],before=path[j-1],next=j+1<path.length?path[j+1]:z+[-4,1,4,-1][d]
  if(z!==15)cell.innerHTML+=vector([before===undefined?-1:before-z,next-z].map(delta=>({1:'M24 24H48','-1':'M24 24H0',4:'M24 24V48','-4':'M24 24V0'})[delta]).filter(Boolean).map(d=>stroke(d,'#fff7ad',3)).join(''),48,48,'ray')
  }}draw()
 })

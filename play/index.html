@@ -1,17 +1,887 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Игры по песням • MAXAI</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#faf8f3;background:radial-gradient(ellipse at 75% 0,#292438,transparent 65%),#101116;font:16px/1.35 system-ui,sans-serif;min-height:100dvh;color-scheme:dark;--lime:#cafa8d;--bar:60px}
+*{box-sizing:border-box}body{margin:0;color:#faf8f3;background:radial-gradient(ellipse at 75% 0,#292438,transparent 65%),#101116;font:16px/1.35 system-ui,sans-serif;min-height:100vh;min-height:100dvh;color-scheme:dark;--lime:#cafa8d;--bar:60px}
 header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{position:sticky;top:0;z-index:5;height:calc(var(--bar) + env(safe-area-inset-top));padding:env(safe-area-inset-top) 14px 0;background:#101116f7;border-bottom:1px solid #fff2}header b a{letter-spacing:0;padding:9px;font-size:12px}header b{letter-spacing:.24em;font-size:13px;color:var(--lime)}
 button,a,select{cursor:pointer;font:inherit;border:0;text-decoration:none;color:inherit;touch-action:manipulation;border-radius:22px;background:#ffffff10;padding:10px 15px;font-size:14px;font-weight:650}button:hover,a:hover{filter:brightness(1.18);background-color:#ffffff21}button:active{transform:scale(.97)}:focus-visible{outline:3px solid white;outline-offset:2px}
 main{width:min(100%,720px);margin:auto;padding:16px clamp(14px,4vw,32px) calc(20px + env(safe-area-inset-bottom))}h1,h2,p{margin:0}h1{font-size:clamp(25px,6vw,36px);letter-spacing:-.04em}h2{font-size:21px;margin:17px 0 10px}p,small{color:#c6c5d0}p{margin:6px 0 13px;font-size:15px}
 .card{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border-radius:20px;margin-top:10px;padding:10px;background:linear-gradient(110deg,var(--wash),#ffffff06);border:1px solid #fff2}
 .card img{width:clamp(68px,18vw,98px);aspect-ratio:1;border-radius:14px}.card span{flex:1}.card strong{display:block;font-size:clamp(16px,4vw,22px);letter-spacing:-.03em}.card small{display:block;font-size:13px;font-weight:450;margin-top:3px}.card i{background:var(--lime);color:#142014;font:16px/36px system-ui;text-align:center;border-radius:50%;width:36px}
-select{max-width:100%;width:100%;background:#272934;min-height:45px}footer{margin:14px auto;flex-wrap:wrap}.go,.go:hover{background:var(--lime);color:#102015}.board{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:5px;width:min(100%,49dvh,445px);aspect-ratio:1;margin:12px auto;isolation:isolate}.board button{border-radius:16%;padding:0;position:relative;min-width:0;aspect-ratio:1;display:grid;place-items:center;font-size:clamp(14px,4vw,24px)}
+select{max-width:100%;width:100%;background:#272934;min-height:45px}footer{margin:14px auto;flex-wrap:wrap}.go,.go:hover{background:var(--lime);color:#102015}.board{width:min(100%,49vh,445px);display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:5px;width:min(100%,49dvh,445px);aspect-ratio:1;margin:12px auto;isolation:isolate}.board button{border-radius:16%;padding:0;position:relative;min-width:0;aspect-ratio:1;display:grid;place-items:center;font-size:clamp(14px,4vw,24px)}
 .board .piece{background-size:300%;border-radius:6px}.board .picked{outline:3px solid var(--lime);z-index:2;transform:scale(.92)}
-#panel{max-width:490px;margin:auto}.meter{font-weight:750;color:var(--lime);font-variant-numeric:tabular-nums}#gal{display:block;border:0;width:min(100%,calc((100dvh - var(--bar) - env(safe-area-inset-top) - env(safe-area-inset-bottom))*0.5625));aspect-ratio:9/16;margin:auto}main.full{padding:0}.mask{background:radial-gradient(ellipse at 45% 28%,#fff5,transparent 60%),var(--hue);box-shadow:inset 0 -4px 10px #0005}.mask svg{width:85%;position:absolute}.soil{background:radial-gradient(ellipse at 30% 15%,#b18150,#593d2e);box-shadow:inset 0 -5px 8px #0004;color:#ffdea4}.soil:after{content:'';position:absolute;inset:30%;border:1px dashed #ffeab880;border-radius:50%}.soil.used:after{display:none}.soil.used{background:#292323}.soil.found{background:#feb940;color:#352207}
+#panel{max-width:490px;margin:auto}.meter{font-weight:750;color:var(--lime);font-variant-numeric:tabular-nums}#gal{width:min(100%,calc((100vh - var(--bar))*0.5625));display:block;border:0;width:min(100%,calc((100dvh - var(--bar) - env(safe-area-inset-top) - env(safe-area-inset-bottom))*0.5625));aspect-ratio:9/16;margin:auto}main.full{padding:0}.mask{background:radial-gradient(ellipse at 45% 28%,#fff5,transparent 60%),var(--hue);box-shadow:inset 0 -4px 10px #0005}.mask svg{width:85%;position:absolute}.soil{background:radial-gradient(ellipse at 30% 15%,#b18150,#593d2e);box-shadow:inset 0 -5px 8px #0004;color:#ffdea4}.soil:after{content:'';position:absolute;inset:30%;border:1px dashed #ffeab880;border-radius:50%}.soil.used:after{display:none}.soil.used{background:#292323}.soil.found{background:#feb940;color:#352207}
 .result{text-align:center;padding:4vh 0 14px}.result img{width:min(75%,32dvh);border-radius:20px;box-shadow:0 12px 50px #0006;margin-bottom:1em}.result h2{color:var(--lime);font-size:28px}.result .row{justify-content:center;flex-wrap:wrap}#hint{width:52px;border-radius:9px}#msg{min-height:42px}
 @media(max-height:500px) and (min-width:540px){#panel{max-width:100%;display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.board{grid-column:2;grid-row:1/6;width:min(100%,72dvh);margin:0}footer{margin:3px}body{--bar:48px}main{padding-top:8px}}
 .row{flex-wrap:wrap}.row h1{overflow-wrap:anywhere;max-width:100%}.flip{background:linear-gradient(140deg,#493e70,#282039);background-size:cover;color:#cafa8d}.flip:disabled{box-shadow:0 0 0 2px var(--lime);opacity:.8}.answer{background:linear-gradient(120deg,#302c45,#181925);border-radius:20px;min-height:110px;padding:20px;font:bold 24px/1.35 system-ui;color:#dcffae;overflow-wrap:anywhere;margin:16px 0}.options{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.options button{font-size:17px;background:#3c3950;overflow-wrap:anywhere;max-width:100%}.options button:disabled{opacity:.22}.card img{flex:none}.card span{min-width:0;overflow-wrap:anywhere}.card i{flex:none}select{font-size:16px}#msg{margin-top:8px}#sound{font-size:13px}header b{min-width:0}header a,header button{padding:10px 11px}body{overflow-x:hidden}.words{grid-column:1/-1}
-</style><link rel="stylesheet" href="stories.css?v=5"><link rel="stylesheet" href="art.css?v=5">
-<header><button id="back">Все игры</button><b>MAXAI</b><a id="exit" href="/">На сайт</a></header><main>Загружаю игры…</main>
-<script src="lines.js?v=3"></script><script src="paint.js?v=5"></script><script src="stories.js?v=5"></script><script src="lobby.js?v=5"></script><script src="arcade.js?v=6"></script></html>
+
+#first{padding:21px 0}#first a{display:inline-block;margin:8px 0}#first p{max-width:32em}#first summary{cursor:pointer;font-weight:650;padding:9px 0;color:var(--lime)}
+#first details{padding:0 14px;background:#272932;border-radius:15px;margin-top:8px}#first details p{padding:0 0 10px}
+#first .remedy{margin-top:24px}.remedy{font-size:14px;color:#b9bfd2}
+</style><body>
+<header><button id="back" disabled>Игры</button><b>MAXAI</b><a id="exit" href="/">На сайт</a></header>
+<main><div id="first"><h1>Игры по песням</h1>
+<p>63 игры MAXAI</p>
+<div id="spare" hidden>
+<p>Страница открылась не полностью. Пока можно сыграть в короткую версию «Пастуха».</p>
+<h2>Кого боится стадо</h2>
+<p>Пастух зовёт к мельнице. Там щеколда только снаружи. У сосен видны волчьи следы, а у реки следы овец идут в обе стороны. Куда выведешь стадо?</p>
+<details><summary>К мельнице</summary><p>Пастух захлопнул щеколду. Изнутри её не открыть.</p></details>
+<details><summary>К реке</summary><p>Стадо вернулось целиком. Следы в обе стороны подсказали безопасный путь.</p></details>
+<details><summary>К соснам</summary><p>За соснами ждут волки. Попробуй другие ворота.</p></details>
+<a class="go" href="?reopen=1" onclick="this.href='?reopen='+Date.now()">Открыть все игры заново</a>
+</div><noscript><style>#spare[hidden]{display:block}</style><p>Для полной версии игр включите JavaScript в браузере.</p></noscript>
+</div></main>
+<script>setTimeout(function(){var n=document.getElementById('spare');if(n)n.hidden=false},4500)</script>
+<!-- Generated by tools/build-arcade.py -->
+<style>.pick,.modes,.keys,.map{display:grid;gap:8px}.pick{grid-template-columns:42px minmax(0,1fr) 42px;margin:15px 0}.pick button{padding:0;font:26px system-ui}.pick select{padding:0 12px}.hero,.entry,.mode{display:flex;width:100%;text-align:left}.hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(16px,4.6vw,30px);min-height:202px;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;background:var(--wash);border:1px solid #fff3;box-shadow:0 12px 40px #0004}
+.hero:before,.hero:after,.stage:before{content:"";position:absolute;inset:0;z-index:-1}.hero:before{background:var(--art) right center/auto 100% no-repeat}.hero:after{background:linear-gradient(90deg,#090b12f7 0%,#090b12dc 37%,#090b1260 73%,#090b1211)}.hero strong{font-size:clamp(22px,5.5vw,36px);line-height:1.04;letter-spacing:-.04em;max-width:79%;text-shadow:0 1px 6px #0009}.hero span{display:block;max-width:71%;text-shadow:0 1px 4px #000;font-weight:500;line-height:1.42}.hero .by{color:var(--lime);font-weight:750}.hero b{margin-top:4px;padding:10px 20px;background:var(--lime);color:#152214;border-radius:28px}.modes{grid-template-columns:repeat(auto-fit,minmax(min(28%,120px),1fr))}.mode{padding:13px 10px;flex-direction:column;gap:7px;align-items:flex-start;border-radius:16px;border:1px solid #ffffff17;background:linear-gradient(135deg,var(--tone),#ffffff04);font-size:14px;overflow-wrap:anywhere}.mode svg{width:37px;color:var(--ink)}.mode small{font-weight:400}.line{--tone:#17443f;--ink:#87efdc}.pairs{--tone:#40325c;--ink:#dbc2ff}.puzzle{--tone:#533424;--ink:#ffbf88}
+details{margin:18px 0}summary{cursor:pointer;color:var(--lime);font-weight:700;padding:12px 0}input{width:100%;padding:12px;background:#ffffff0b;border-radius:12px;border:1px solid #fff2;font-size:16px}.entry{margin-top:7px;align-items:center;gap:12px;padding:8px;border-radius:14px}.entry img{border-radius:8px}.entry small{display:block;font-weight:400}.entry i{margin-left:auto;color:var(--lime);padding-right:10px}
+.hero{min-height:clamp(222px,57vw,293px);background:#121623}.hero:before{background-size:cover;background-position:center;transition:transform .6s}.hero:hover:before{transform:scale(1.035)}.hero:after{background:linear-gradient(90deg,#090b12ed,#090b12af 42%,#090b1212 93%),linear-gradient(0deg,#07091177,transparent 70%)}
+.hero strong{max-width:76%;text-wrap:balance}.hero span{max-width:68%}.hero .by{color:#fff3c9;letter-spacing:.025em}.mode{position:relative;isolation:isolate;overflow:hidden;padding:14px;min-height:147px;justify-content:end;box-shadow:0 6px 15px #0002}.mode:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 8%,#11121a99 48%,#101119f5 86%),var(--tile) center/cover}.mode svg{width:26px;margin-bottom:auto;filter:drop-shadow(0 1px 5px #000)}.mode strong{text-shadow:0 1px 5px black}.entry img{width:78px;height:53px;object-fit:cover}.entry{background:linear-gradient(114deg,#ffffff14,#ffffff04)}
+
+.picker{position:relative;background:#292b36;display:flex;align-items:center;justify-content:space-between;padding:0 15px;min-height:44px;border-radius:22px}.picker:after{content:"⌄";color:var(--lime)}.picker select{position:absolute;inset:0;opacity:0;height:100%}.picker:focus-within{outline:2px solid white}
+#network-note{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;padding:12px;border-radius:16px;background:#282c37;margin:0 0 16px;font-size:14px}
+@media(max-width:390px){.modes{gap:5px}.mode{min-height:104px;padding:9px;font-size:13px}.mode small{display:none}.hero span{max-width:77%}}
+</style>
+<script>
+'use strict'
+const $=s=>document.querySelector(s),main=$('main'),back=$('#back'),quit=$('#exit'),embedded=top!==self
+let catalog,selected,audio,timer,game,muted=false
+const choices=new Map()
+const kinds={galya:['галя_отмена','Проверь чек на кассе за 45 секунд.'],klad:['клад','По сигналу металлоискателя найди пятак.'],mask:['хамелеон','Заметь, какая маска сменила цвет.']}
+const cover=t=>'/media/preview-v1/'+encodeURIComponent(t.slug)+'.webp'
+const rand=n=>Math.floor(Math.random()*n)
+function shuffle(a){for(let i=a.length-1;i;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function clearGame(){cancelPending();clearTimeout(timer);if(audio){const old=audio;audio=null;old.onerror=null;old.pause();old.removeAttribute('src');old.load()}main.className='';document.querySelector('header b').textContent='MAXAI';main.textContent='';window.scrollTo(0,0)}
+function current(){return catalog.find(t=>t.slug===selected)}
+function gameURL(hash=''){return '?song='+encodeURIComponent(selected)+(choices.has(current().index)?'&version='+choices.get(current().index):'')+(hash?'#'+hash:'')}
+function setRoute(hash=''){try{if(location.protocol!=='file:')history.replaceState(null,'',gameURL(hash))}catch(e){/* Some embedded browsers disallow history updates. */}}
+function closeHub(){if(embedded)parent.postMessage('mx-close',location.origin);else location.href='/'}
+if(embedded){quit.textContent='Закрыть ×';quit.onclick=e=>{e.preventDefault();closeHub()}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(game)menu();else closeHub()}})
+document.addEventListener('visibilitychange',()=>{if(!audio)return;if(document.hidden)audio.pause();else audio.play().catch(()=>{})})
+'use strict'
+const artwork=t=>'/play/art/'+t.index+'.webp'
+
+catalog=[[63,"Пастух","пастух",[218,106,65],"https://band.link/rMjPZ",[[81,"Оригинал"]],["Кого боится стадо","Пастух прогнал волков. Почему в загоне стало на одну овцу меньше?"],true],[62,"Забвение","забвение",[225,149,104],"https://band.link/maLe2",[[80,"Оригинал"]],["След на стекле","Освободи запотевшее стекло от старых следов."],true],[61,"Галя, отмена!","галя_отмена",[228,5,60],"https://band.link/Wtyq8",[[4,"Оригинал"]],null,true],[60,"Разные","разные",[183,109,45],"https://band.link/MaJiE",[[19,"Оригинал"]],["Разные маршруты","Найди общий вечер для двоих с разными вкусами."],true],[59,"Страх","страх",[147,139,132],"https://band.link/iNNly",[[22,"Оригинал"]],["Свои границы","Определи, кого впустить за порог."],true],[58,"До утра","до_утра",[33,59,82],"https://band.link/pDKs1",[[3,"Оригинал"]],["Дежурный свет","Передавай свет между двумя окнами до рассвета."],true],[57,"Пепел","пепел",[103,53,35],"https://band.link/2wKPh",[[15,"Оригинал"]],["Свет в осколках","Собери луч из разбитых зеркал."],true],[56,"Оживаю","оживаю",[119,90,72],"https://band.link/ySWsz",[[13,"Оригинал"]],["Снова жив","Постепенно раскачай маятник уставшего утра."],true],[55,"Промежуток","промежуток",[213,123,72],"https://band.link/1xYCg",[[17,"Оригинал"]],["Между датами","Вмести целую жизнь в короткую черту."],true],[54,"Не сломать","не_сломать",[120,57,31],"https://band.link/9Xilz",[[9,"Оригинал"]],["Внутренний голос","Сохрани своё слово, пока вокруг гремят двери."],true],[53,"Тёплый снег","тёплый_снег",[192,132,108],"https://band.link/K2C6W",[[24,"Оригинал"]],["Снег на ладонях","Донеси снежинку до огня, пока она не растаяла."],true],[52,"Падший ангел","падший_ангел",[223,131,62],"https://band.link/jTZMu",[[14,"Оригинал"]],["Два крыла","Верни равновесие ангелу в полутёмном баре."],true],[51,"Хаос","хаос",[56,77,96],"https://band.link/IDtsL",[[6,"Оригинал"]],["Ночной тыгыдык","Спаси чашки от кота, который уже приготовился прыгнуть."],true],[50,"Пульс","пульс",[248,13,16],"https://band.link/oNpjL",[[18,"Оригинал"]],["Двойной пульс","Сведи два биения в одну волну."],true],[49,"Сквозь пыль и искры","сквозь_пыль_и_искры",[190,89,48],"https://band.link/VabBS",[[20,"Оригинал"]],["Сквозь искры","Проведи свет через взлетающий огненный поток."],true],[48,"Немые сцены","немые_сцены",[226,214,178],"https://band.link/NcTP6",[[10,"Оригинал"]],["Семейная плёнка","Склей немые кадры детства, юности и зрелости."],true],[47,"Мошки на окошке","мошки_на_окошке",[212,162,57],"https://band.link/8FC8h",[[8,"Оригинал"]],["Форточка","Выпусти мошек, не распахивая всё окно."],true],[46,"Сон","сон",[21,55,87],"https://band.link/u374Y",[[21,"Оригинал"]],["Билет в Майами","Пляж и блины или подушка и кот? Раздели сон и утро."],true],[45,"Цуцик","цуцик",[119,135,179],"https://band.link/2cxev",[[73,"Оригинал"]],["Следы под снегом","Проведи Цуцика от фонаря до тёплого дома."],true],[44,"Новый год","новый_год",[14,60,82],"https://band.link/sOOSa",[[12,"Оригинал"]],["Гирлянда","Зажги ёлку, не перегрузив ветви."],true],[43,"Что-то","что_то",[74,83,73],"https://band.link/eKcby",[[2,"Оригинал"]],["Старая частота","Поймай далёкую мелодию по двум ручкам приёмника."],true],[42,"Горечь","горечь",[188,167,138],"https://band.link/WVezZ",[[5,"Оригинал"]],["На дне","Перелей горечь между двумя чашами."],true],[41,"Живу","живу",[82,82,82],"https://band.link/YFLrR",[[27,"Оригинал"]],["Ещё один шаг","Ступай по числам, которые указывают длину шага."],true],[40,"Ты и я","ты_и_я",[224,106,54],"https://band.link/ugRLa",[[23,"Оригинал"]],["Танец до зари","Выучи зеркальные шаги партнёра."],true],[39,"Ядовитое блаженство","ядовитое_блаженство",[90,31,17],"https://band.link/DSoZ2",[[26,"Оригинал"]],["Доза света","Соблазн даёт силы сразу, но оставляет след."],true],[38,"Клад","клад",[168,101,32],"https://band.link/FE1U5",[[7,"Оригинал"]],null,true],[37,"Выходной","выходной",[213,11,5],"https://band.link/LZ4ZQ",[[25,"Оригинал"]],["Ещё пять минут","Отвоюй выходной у будильников."],true],[36,"Никогда","никогда",[169,165,153],"https://band.link/Tr2CT",[[11,"Оригинал"]],["Когда рак свистнет","Останови время в тот самый невозможный момент."],true],[35,"Путь","путь",[237,125,13],"https://band.link/BtpR1",[[60,"Оригинал"]],["Билет в тишину","Построй путь от города к себе через далёкие места."],true],[34,"Ёж","ёж",[180,210,226],"https://band.link/NNNW0",[[28,"Оригинал"]],["Земной путь","Проведи ежа под ветками, не отрываясь от земли."],true],[33,"Призрак","призрак",[52,99,121],"https://band.link/bFGQA",[[78,"Оригинал"]],["День сурка","Обычный день повторяется. Ночью она забирает часть воспоминания."],true],[32,"Ах","ах",[150,2,2],"https://band.link/nsYi8",[[29,"Рок версия"],[30,"Рэп версия"]],["Внезапное «Ах»","Заметь редкий момент среди будней."],true],[31,"Дети","дети",[222,119,35],"https://band.link/A63rT",[[43,"Оригинал"]],["Глазами ребёнка","Дорисуй второе крыло бабочки по клеткам."],true],[30,"Память","память",[181,152,108],"https://band.link/T1IuK",[[53,"Классическая версия"],[54,"Рэп версия"]],["Сохранить имена","Верни выцветшие буквы в памятную надпись."],true],[29,"Грёзы","грёзы",[5,65,195],"https://band.link/gxdAO",[[42,"Оригинал"],[41,"Рэп версия"]],["Созвездие грёз","Нарисуй созвездие одним росчерком."],true],[28,"Бамбук","бамбук",[214,8,7],"https://band.link/Z9jtH",[[31,"Оригинал"]],["Бам / бук","Отвечай на слоги барабанщика."],true],[27,"Нет слов","нет_слов",[145,122,110],"https://band.link/IXWlO",[[50,"Оригинал"]],["Бит без слов","Сыграй партию ударных поверх оригинала."],false],[26,"Страсть","страсть",[49,63,82],"https://band.link/yqM79",[[66,"Оригинал"],[65,"Рок версия"]],["На краю","Удержи две искры на одной орбите."],true],[25,"Пламя победы","пламя_победы",[43,83,117],"https://band.link/54VWJ",[[55,"Оригинал"]],["Огонь до рассвета","Сбереги пламя на ночном переходе."],true],[24,"Мы","мы",[169,84,137],"https://band.link/Axn6u",[[49,"Оригинал"],[48,"Лирическая версия"]],["Одно движение","Две фигуры движутся зеркально. Встреться в центре."],true],[23,"Выбор","выбор",[202,53,58],"https://band.link/2Rcg5",[[39,"Оригинал"]],["Свободный вечер","Умести собственные желания в один вечер."],true],[22,"В темноте","в_темноте",[134,130,129],"https://band.link/ZmUAq",[[34,"Оригинал"],[33,"Альтернативная версия"]],["Между льдинами","Пролети сквозь ночной пролив."],true],[21,"Что такое любовь","что_такое_любовь",[202,112,103],"https://band.link/3sEyS",[[75,"Оригинал"],[74,"Поп версия"]],["Химия или полёт","Уравновесь земное притяжение и ощущение полёта."],true],[20,"Словоблудие","словоблудие",[224,129,77],"https://band.link/FYxzX",[[62,"Оригинал"],[61,"Рок версия"]],["Сыквенный ток","Поменяй украденные согласные местами."],true],[19,"Привкус металла","привкус_металла",[48,72,99],"https://band.link/h3EuY",[[16,"Оригинал"],[79,"Рок"]],["Просвет","Верни небу цвет за металлической пеленой."],true],[18,"Хамелеон","хамелеон",[214,79,91],"https://band.link/k1iDB",[[72,"Оригинал"],[71,"Рок версия"]],null,true],[17,"Прощание","прощание",[83,86,88],"https://band.link/79biB",[[58,"Оригинал"],[57,"Лирическая версия"]],["Последний перрон","Отпусти уходящий поезд, сохранив тёплые мгновения."],true],[16,"43","43",[63,115,142],"https://band.link/cv5qZ",[[1,"Оригинал"],[0,"Рок версия"]],["Синий кот","В бреду всё в комнате вдруг пошло наоборот."],true],[15,"Тишина","тишина",[54,81,84],"https://band.link/JnpNi",[[68,"Оригинал"],[67,"Ритмичная версия"]],["Вдох и тишина","Поймай паузу между вдохом и выдохом."],true],[14,"Путь в ночи","путь_в_ночи",[206,185,152],"https://band.link/o8SBe",[[59,"Оригинал"]],["Ближний свет","Дойди домой по дороге, которую видно на один шаг."],true],[13,"Блуд","блуд",[209,73,60],"https://band.link/n7L8m",[[32,"Оригинал"]],["Под позолотой","За красивой витриной прячется настоящий поступок."],true],[12,"Говорящий карман","говорящий_карман",[183,87,84],"https://band.link/1nEjv",[[40,"Оригинал"]],["Антон на линии","Распознай звонки с обещанием миллиона."],true],[11,"Ночь","ночь",[140,136,128],"https://band.link/1Ix1f",[[51,"Оригинал"]],["Город засыпает","Погаси окна до появления луны."],true],[10,"Осень жизни","осень_жизни",[181,108,42],"https://band.link/oKFer",[[52,"Оригинал"]],["Листопад","Поймай осенние листья между порывами ветра."],true],[9,"Трибьют 01","трибьют_01",[132,132,132],"https://band.link/JO7KV",[[46,"Кто я"],[76,"Я надеюсь"],[37,"Волхвы"],[44,"Душа"],[69,"Уходят дни"],[35,"Ветер перемен"],[63,"Сны"]],["Семь голосов","Узнай песни трибьюта по фрагментам текста."],true],[8,"Сны","сны",[145,51,57],"https://band.link/3ghk3",[[64,"Оригинал"]],["След сна","Запомни то, что исчезнет при пробуждении."],true],[7,"Признание","признание",[113,154,173],"https://band.link/xBzY7",[[56,"Оригинал"]],["Ля-ля-ля","Признайся, пока в голове не остался один сумбур."],true],[6,"Ветер перемен","ветер_перемен",[131,131,131],"https://band.link/DQRmg",[[36,"Оригинал"]],["Шквал","Разверни парус под меняющимся ветром."],true],[5,"Уходят дни","уходят_дни",[135,117,103],"https://band.link/QA3Jm",[[70,"Оригинал"]],["Время на близких","Дни исчезают, пока ты откладываешь встречи."],true],[4,"Душа","душа",[53,91,104],"https://band.link/9jVUy",[[45,"Оригинал"]],["Источник","Соедини родник с берегом души."],true],[3,"Волхвы","волхвы",[110,105,99],"https://band.link/wmsTB",[[38,"Оригинал"]],["Кольца волхвов","Сними оковы и вернись на землю."],true],[2,"Я надеюсь","я_надеюсь",[98,96,53],"https://band.link/R8mnr",[[77,"Оригинал"]],["Дальний разговор","Два часовых пояса. Один свободный вечер."],true],[1,"Кто я","кто_я",[153,157,121],"https://band.link/j7Rqe",[[47,"Оригинал"]],["Кем я стал","Собери портрет из решений прошлого."],true]].map(([index,title,slug,accent,listen,a,x,hasLines])=>({
+ index,title,slug,accent,listen,samples:a.map(([id,label])=>({id,label})),
+ subject:x?{title:x[0],about:x[1]}:null,hasLines}))
+const specials={61:'galya',38:'klad',18:'mask'}
+const subject=t=>t.subject||{title:({61:'Проверка на кассе',38:'Сигнал под землёй',18:'Чужое лицо'})[t.index],about:kinds[specials[t.index]][1]}
+function menu(){
+ clearGame();game=null;back.textContent='Игры';back.disabled=true;setRoute()
+ const icons={
+ line:'<path d="M7 14H36M7 24H24M7 34H18M34 22l7 7-10 10-9 2 2-9Z"/>',
+ pairs:'<rect x="5" y="6" width="25" height="32" rx="4" transform="rotate(-9 16 22)"/><rect x="17" y="11" width="25" height="32" rx="4" fill="#40325c"/><path d="m29 20 6 7-6 7-6-7Z"/>',
+ puzzle:'<path d="M6 6h13a5 5 0 1 0 10 0h13v13a5 5 0 1 0 0 10v13H29a5 5 0 1 0-10 0H6V29a5 5 0 1 0 0-10Z"/>'
+ }
+ const modes=[['line','Верни слова на место','Пять строк из песни'],['pairs','Найди пару','Восемь пар обложек'],['puzzle','Собери обложку','Пазл из девяти частей']]
+ function card([id,title,desc]){return '<button class="mode '+id+'" data-id="'+id+'"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">'+icons[id]+'</svg><strong>'+title+'</strong><small>'+desc+'</small></button>'}
+ const won=t=>{try{return (t.index===61&&Number(localStorage.galHigh)>0)||!!localStorage.getItem('mx-won-'+t.index)}catch{return false}}
+ main.innerHTML='<div class="row"><h1>Игры по песням</h1><button id="mix">Наугад ↝</button></div><div class="pick"><button id="prev" aria-label="Предыдущий релиз">‹</button><label class="picker"><span></span><select aria-label="Выбери релиз">'+catalog.map(t=>'<option value="'+t.slug+'">'+(won(t)?'✓ ':'')+t.title+'</option>').join('')+'</select></label><button id="next" aria-label="Следующий релиз">›</button></div><div id="preview"></div><details id="library"><summary>Все игры по песням · '+catalog.length+'</summary><input type="search" placeholder="Найти песню или игру" aria-label="Поиск"><div id="shelf"></div></details>'
+ function render(){
+ const t=current(),s=subject(t);$('select').value=t.slug;$('.picker span').textContent=t.title
+ $('#preview').innerHTML='<button data-id="'+(specials[t.index]||'story')+'" class="hero" style="--wash:rgb('+t.accent+');--art:url('+artwork(t)+')"><span class="by">'+(won(t)?'✓ Пройдено · ':'')+t.title+'</span><strong>'+s.title+'</strong><span>'+s.about+'</span><b>Играть →</b></button><h2>Ещё с этой музыкой</h2><section class="modes">'+modes.filter(([id])=>id!=='line'||t.hasLines).map(card).join('')+'</section>'
+ setRoute()
+ }
+ function change(t){cancelPending();selected=t.slug;render()}
+ $('select').onchange=e=>change(catalog.find(t=>t.slug===e.target.value))
+ $('#mix').onclick=()=>change(catalog.filter(t=>t.slug!==selected)[rand(catalog.length-1)])
+ for(const [id,d] of [['#prev',-1],['#next',1]])$(id).onclick=()=>change(catalog[(catalog.indexOf(current())+d+catalog.length)%catalog.length])
+ const norm=x=>x.toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9]/g,'')
+ function shelf(){const q=norm($('input').value);$('#shelf').innerHTML=catalog.filter(t=>norm(t.title+subject(t).title).includes(q)).map(t=>'<button class="entry" data-song="'+t.slug+'"><img loading="lazy" width="48" height="48" src="'+artwork(t)+'" alt=""><span><strong>'+t.title+'</strong><small>'+subject(t).title+'</small></span><i>'+(won(t)?'✓':'▶')+'</i></button>').join('')||'<p>Совпадений нет</p>'}
+ $('input').oninput=shelf;$('#library').ontoggle=()=>{if($('#library').open)shelf()}
+ main.onclick=e=>{const b=e.target.closest('[data-id],[data-song]');if(!b)return;if(b.dataset.song){selected=b.dataset.song;start(specials[current().index]||'story')}else start(b.dataset.id)}
+ render()
+}
+/* The menu is usable before the rest of the response has arrived.
+   Only the requested game needs to be ready. Media never gates a move. */
+const verses={}
+const readyParts=new Set()
+let pending=null,watchdog=0
+function cancelPending(){
+ pending=null
+ clearTimeout(watchdog)
+ const n=$('#network-note')
+ if(n)n.remove()
+}
+function canLaunch(id){
+ if(!readyParts.has('core'))return false
+ if(id==='galya')return readyParts.has('checkout')
+ if(id==='story')return !!stories[current().index]
+ if(id==='line')return readyParts.has('lines')
+ return true
+}
+function start(id){
+ cancelPending()
+ if(id==='story')id=specials[current().index]||id
+ if(kinds[id])selected=kinds[id][0]
+ if(canLaunch(id)){launchGame(id);return}
+ const t=current()
+ pending={id,slug:t.slug}
+ const n=document.createElement('div')
+ n.id='network-note'
+ n.setAttribute('role','status')
+ n.innerHTML='<span></span><button type="button">Отмена</button>'
+ n.querySelector('span').textContent='Открываю «'+t.title+'»…'
+ n.querySelector('button').onclick=()=>{cancelPending();menu()}
+ main.prepend(n)
+ window.scrollTo(0,0)
+ watchdog=setTimeout(()=>{
+   if(!n.isConnected)return
+   n.querySelector('span').textContent='Страница пришла не целиком.'
+   const retry=document.createElement('a')
+   retry.className='go'
+   retry.textContent='Открыть заново'
+   retry.href=gameURL().split('#')[0]+'&retry='+Date.now()+'#'+id
+   n.append(retry)
+ },6000)
+}
+function arrived(part){
+ readyParts.add(part)
+ if(pending&&pending.slug===selected&&canLaunch(pending.id))start(pending.id)
+}
+function boot(){
+ const params=new URLSearchParams(location.search)
+ const slug=params.get('song')
+ selected=catalog.some(t=>t.slug===slug)?slug:catalog[0].slug
+ const v=params.get('version')
+ if(v!==null&&current().samples.some(x=>x.id===Number(v)))choices.set(current().index,Number(v))
+ const id=location.hash.slice(1)
+ menu()
+ if(Object.prototype.hasOwnProperty.call(kinds,id)||['puzzle','line','pairs','story'].includes(id))start(id)
+}
+boot()
+
+</script>
+<style>.stage{grid-column:1/-1;position:relative;isolation:isolate;overflow:hidden;margin:12px 0;border:1px solid #fff2;border-radius:20px;padding:12px;--ink:var(--lime);background:#10141e}.stage:before{background:linear-gradient(#0b10154f,#0c101bdb),var(--art) center/cover;filter:blur(6px);opacity:.52}
+.visual{display:flex;align-items:center;justify-content:center;min-height:92px;text-align:center;line-height:1.4;font-weight:700;font-size:clamp(17px,4.5vw,23px);text-shadow:0 2px 6px #0008;overflow-wrap:anywhere}.visual svg{max-height:142px}.keys{grid-template-columns:repeat(var(--cols),minmax(0,1fr));margin-top:10px}.keys button{background:#242633ed;padding:10px 4px;border-radius:13px;border:1px solid #ffffff23;min-height:46px;font-size:clamp(13px,3.8vw,16px);overflow-wrap:anywhere}.keys button:hover{border-color:var(--ink)}.keys button:disabled{opacity:.3}.keys.tiles{width:min(100%,36dvh,315px);margin:8px auto 0;gap:5px}.keys.tiles button{padding:0;aspect-ratio:1;min-height:0;font-size:clamp(18px,5.5vw,26px)}.map{grid-template-columns:repeat(5,1fr);width:min(95%,236px);gap:4px}.map span{background:#ffffff0d;border-radius:9px;line-height:1.6}.pole{width:30%;height:90px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;background:linear-gradient(90deg,transparent 48%,#fff5 48% 52%,transparent 52%);border-bottom:3px solid #fffa}.pole b{height:16px;background:var(--ink);border-radius:15px}.log{font-size:15px;line-height:1.44;padding:8px;background:#0005;border-radius:10px}
+#panel h2{color:var(--lime);margin:8px 0}.row h1{font-size:clamp(22px,5vw,32px)}.meter{margin-top:8px}.result button{max-width:100%}#mix{color:#d4ffab}.stage .visual:has(svg){font-size:16px}
+@media(max-width:390px){.mode{font-size:13px;padding:10px 7px}.mode small{display:none}.hero span{max-width:85%}.hero:after{background:linear-gradient(90deg,#090b12ef,#090b1299 65%,#090b1244)}.modes{gap:5px}.stage{padding:9px}.keys{gap:5px}}
+@media(max-height:500px){.keys.tiles{width:min(100%,265px)}#panel:has(.stage){display:block;max-width:500px}}
+.picker{position:relative;background:#292b36;display:flex;align-items:center;justify-content:space-between;padding:0 15px;min-height:44px;border-radius:22px;gap:8px}.picker span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650}.picker:after{content:"⌄";color:var(--lime)}.picker select{position:absolute;inset:0;opacity:0;height:100%}.picker:focus-within{outline:2px solid white}.stage .visual svg{display:block}.keys button:disabled{color:#fff}.hero:after{background:linear-gradient(90deg,#090b12f7 0%,#090b12d8 38%,#090b1260 78%,#090b1211)}
+.visual svg{border-radius:11px}.picker span{line-height:1.55;padding:2px 0}.visual{padding:4px 0}.stage .visual:has(.pole){gap:10px}
+
+#panel[data-world]{--ink:#ffda8b;--tint:#ad6d36;--deep:#241e26;--plate:#161320;--beam:rgba(255,230,141,.48)}
+#panel:is([data-world="2"],[data-world="4"],[data-world="6"],[data-world="11"],[data-world="14"],[data-world="15"],[data-world="19"],[data-world="22"],[data-world="29"],[data-world="33"],[data-world="40"],[data-world="45"],[data-world="53"],[data-world="58"],[data-world="62"]){--ink:#9de8ff;--tint:#4aa7c7;--deep:#142842;--plate:#0d1525;--beam:#90daff80}
+#panel:is([data-world="7"],[data-world="8"],[data-world="13"],[data-world="17"],[data-world="21"],[data-world="23"],[data-world="26"],[data-world="27"],[data-world="39"],[data-world="42"],[data-world="50"],[data-world="52"],[data-world="60"]){--ink:#ffbdcf;--tint:#cb698f;--deep:#41213c;--plate:#1d1024;--beam:#efa8ea77}
+#panel:is([data-world="18"],[data-world="24"],[data-world="28"],[data-world="31"],[data-world="34"],[data-world="35"],[data-world="44"],[data-world="47"],[data-world="54"],[data-world="56"],[data-world="59"]){--ink:#b6efaf;--tint:#68b795;--deep:#143634;--plate:#0d1f22;--beam:#81fcbc66}
+#panel[data-world] h2,#panel[data-world] .meter{color:var(--ink)}#panel[data-world] h2{font-size:clamp(18px,4.7vw,22px);margin:7px 0 4px}#panel[data-world]>p{font-size:14px;line-height:1.38;margin:6px 0 9px}#panel[data-world] .meter{font-size:14px;font-variant-numeric:tabular-nums}
+.stage{--ink:inherit;padding:0;box-shadow:0 12px 30px #0004;background:linear-gradient(130deg,var(--deep),var(--plate) 85%);border:1px solid #fff2;margin:8px 0}.stage:before{display:none}.stage .visual,.specialArt{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(165px,48vw,245px);padding:12px;display:flex;align-items:flex-end;justify-content:center;text-shadow:0 1px 6px #000c;gap:3px;line-height:1.22}
+.stage .visual:before,.specialArt:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#070810ed 0%,#090c1745 48%,transparent 80%),var(--scape) center/cover;z-index:-2}
+.stage .visual:after,.specialArt:after{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle,#fff8cfab 0 1px,transparent 2px) 0 0/105px 92px,radial-gradient(circle,#ffdf9277 0 1px,transparent 2px) 20px 10px/155px 141px;animation:dust 15s linear infinite}
+@keyframes dust{to{background-position:30px -92px,0 -131px}}
+.stage:has(.tiles) .visual{min-height:clamp(98px,27vw,140px);padding:8px;background-position:50% 40%}.stage:has(.tiles) .visual:empty:before{background:linear-gradient(0deg,var(--deep),transparent 30%),var(--scape) 50% 47%/cover}
+.stage .keys{padding:10px;margin:0;gap:7px}.stage .keys:empty{display:none}.stage .keys button{background:linear-gradient(145deg,#ffffff1e,#ffffff07),var(--deep);border:1px solid #ffffff25;border-bottom:2px solid #0006;box-shadow:0 2px 6px #0003,inset 0 1px #fff1;transition:background .16s,translate .12s;min-height:46px;color:#fffcf3;font-weight:650}
+.stage .keys button:not(:disabled):hover{background-color:color-mix(in srgb,var(--tint) 48%,var(--deep))}.stage .keys button:not(:disabled):active{translate:0 2px}.stage .keys.tiles{margin:auto;gap:5px;width:min(100%,40dvh,345px)}.stage .keys.tiles button{min-height:0;border-radius:20%;font-size:clamp(19px,5vw,30px)}
+.stage .keys.tiles button[data-cell="·"]{opacity:.64}.stage .keys.tiles button[data-cell="●"],.stage .keys.tiles button[data-cell="🐕"],.stage .keys.tiles button[data-cell="🐈"]{background:radial-gradient(var(--beam),var(--deep));box-shadow:0 0 0 1px var(--ink)}
+.stage .keys.tiles button[data-cell="🟨"]{background:#ffbf5744;box-shadow:0 0 12px #fbbe4833}.stage .keys.tiles button[data-cell="☀"]{background:#db672439}.stage[data-art="4"] .tiles{gap:0}.stage[data-art="4"] .tiles button{border:0;border-radius:4px}.stage[data-art="4"] .tiles .sprite{width:100%;height:100%;max-width:none;display:block}
+.sprite{width:1.6em;height:1.6em;vertical-align:middle;filter:drop-shadow(0 2px 2px #1117)}.tiles .sprite{width:85%;max-width:66px;height:85%;margin:auto;display:block}.keys:not(.tiles) .sprite{height:28px;width:28px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
+.visual>.drawing,.stage .visual>svg{max-height:140px;width:100%;display:block;filter:drop-shadow(0 2px 3px #000a)}.stage .visual .sprite{display:inline-block;width:clamp(28px,8vw,42px);height:clamp(28px,8vw,42px)}
+.stage .visual:has(>.pole){align-items:end}.stage .pole{background:linear-gradient(90deg,transparent 46%,#794827 46%,#eac58c 50%,#7a452a 54%,transparent 54%);border-bottom:7px ridge #eebe73;box-shadow:0 8px 8px -6px #000}.pole b{border-radius:50px;background:linear-gradient(#fff0b7,#be6322 54%,#ffe47c);border:1px solid #743819;box-shadow:0 3px 4px #0007}.pole b:nth-last-child(2){filter:hue-rotate(135deg)}.pole b:nth-last-child(3){filter:hue-rotate(290deg)}
+.log{padding:11px 15px;font-size:14px;background:#0003}.map{border-radius:15px;overflow:hidden;background:#0a101bae;gap:2px;width:min(83%,230px);padding:6px}.map span{display:grid;place-items:center;min-height:31px}.stage .visual .map .sprite{width:25px;height:25px}.stage:is([data-art="24"],[data-art="47"]) .visual{padding-top:48px}
+.caption,.hunters,.evidence,.dream,.trail,.chase,.whisper,.stone,.steel,.cloud,.lyric,.cutout,.drum,.film,.letter,.ticket,.bubble,.burst{display:block;padding:10px 15px;border-radius:13px;font-size:clamp(17px,4.4vw,23px);background:#10141cd9;max-width:100%;text-wrap:balance}
+.river,.trail,.hunters,.chase,.dream{display:flex;align-items:center;justify-content:space-evenly;flex-wrap:wrap;width:100%;padding:5px}.river{justify-content:space-between}.chase{font-size:26px}.azure{display:flex;align-items:center;gap:3px;color:#9bdcff;font-size:14px}.hunters .azure .sprite{width:30px}
+.letter,.ticket,.cutout,.bubble{background:#ffebc5;color:#422e2d;text-shadow:none;box-shadow:0 4px 12px #0005}.letter{font:italic bold 19px/1.3 Georgia,serif;transform:rotate(-2deg);border-bottom:4px double #bd6350}.ticket{border:2px dashed #7e4f35;border-radius:3px;outline:3px solid #ffe4a6;letter-spacing:.04em}.bubble{margin-right:auto;max-width:90%;text-align:left;border-radius:18px 18px 18px 2px;background:#d9f9e9}.cutout{font-family:monospace;font-size:21px;background:#ffdc81;transform:rotate(1deg)}
+.film,.stone,.steel{border-radius:4px;background:#161821e8;border-block:5px dashed #fff8;box-shadow:0 0 0 4px #171928}.stone{border:1px solid #fff5;font-family:Georgia,serif;color:#fce7bc}.steel{font:700 29px monospace;letter-spacing:7px;background:repeating-linear-gradient(90deg,#363746,#363746 24px,#171827 25px,#171827 29px);border:2px solid #888}.drum{background:radial-gradient(#ffe49b,#e78a36);color:#362721;text-shadow:none;border:4px double #fff9;border-radius:50%;padding:21px}.burst{color:#fff499;font-size:46px;background:#ce382bda;transform:rotate(-7deg)}.cloud{border-radius:50px;background:#fff3deee;color:#27324c;text-shadow:none}.lyric{font-family:Georgia,serif;font-style:italic}.reels,.stones,.dance{display:flex;gap:4px;width:100%;justify-content:center}.reels b,.stones b,.dance b{padding:10px 2px;border-radius:8px;flex:1;background:#171728da;border:1px solid #fff4}.reels b{background:linear-gradient(#af9069,#fff4d7,#cead7c);color:#2d1f25;text-shadow:none;font-size:16px}.stones{margin-bottom:20px}.stones b{transform:translateY(var(--lift));border-bottom:4px solid #917462}.stones .here{background:var(--ink);color:var(--plate);text-shadow:none}.dance b:first-child{background:#fed889;color:#181727;text-shadow:none}
+.stage[data-art="63"] .visual{padding:0;min-height:clamp(195px,52vw,265px)}.stage[data-art="63"] .visual svg{max-height:117px;border-radius:0;mask-image:linear-gradient(transparent,#000 22%)}.stage[data-art="63"] .visual:not(:has(svg)){padding:18px}
+.stage:is([data-art="10"],[data-art="22"],[data-art="26"],[data-art="27"],[data-art="29"],[data-art="49"],[data-art="50"],[data-art="56"],[data-art="58"]) .visual>svg{background:#08112488;border:1px solid #ffffff24}.stage[data-art="49"] .ember{filter:drop-shadow(-6px 0 4px orange)}
+.specialArt{min-height:115px;border-radius:16px}.specialArt strong{font-size:21px}.soil:not(.used):not(.found){background:radial-gradient(at 20% 5%,#af8253,#593c2b 62%,#312220);overflow:hidden}.soil:not(.used):after{inset:12%;border:none;transform:rotate(var(--rock));background:radial-gradient(ellipse at 29% 42%,#ffe1a66b 0 8%,transparent 10%),radial-gradient(ellipse at 70% 58%,#412713 0 10%,transparent 12%),radial-gradient(ellipse at 40% 72%,#cc884c 0 5%,transparent 7%)}.soil.found{border:4px double #ad672c;background:radial-gradient(#fff8ab,#edab33);border-radius:50%}.mask svg{filter:drop-shadow(0 3px 5px #20172d80)}
+.result .endArt{width:min(100%,430px);max-height:38dvh;object-fit:cover}.result>button{margin-top:16px}
+@media(max-width:390px){.mode{min-height:104px;padding:9px}.hero span{max-width:77%}.stage .keys button{font-size:14px}.stage .keys{gap:5px}.stage .visual .sprite{width:26px;height:26px}.hunters{gap:0}}
+@media(max-height:650px){.stage .visual{min-height:140px}.stage:has(.tiles) .visual{min-height:72px}.stage .keys.tiles{width:min(100%,39dvh,270px)}.stage[data-art="63"] .visual{min-height:148px}}
+@media(prefers-reduced-motion:reduce){.stage .visual:after,.specialArt:after{animation:none}}
+.mode.line{--tile:url(art/64.webp)}.mode.pairs{--tile:url(art/65.webp)}.mode.puzzle{--tile:url(art/66.webp)}
+#panel footer{display:grid;grid-template-columns:1.04fr .8fr 1.2fr;gap:6px}#panel footer>*{padding:10px 4px;white-space:nowrap;font-size:clamp(11px,3.3vw,14px);text-align:center}
+.stage .keys button[data-arrow]{font-size:0}.stage .keys button[data-arrow] svg{width:26px;height:26px;margin:auto;display:block}
+.stage[data-art="40"] .dance b{font-size:25px;line-height:1}.stage[data-art="40"] .dance{gap:2px}.stage[data-art="3"] .pole{height:94px}.stage[data-art="19"] .visual>svg,.stage[data-art="44"] .visual>svg,.stage[data-art="60"] .visual>svg{background:#0b0c1a8c}
+.stage .visual>.drawing text{text-shadow:0 1px 5px #0005}.stage[data-art="1"] .drawing{max-width:330px}.stage[data-art="14"] button[data-cell="●"]{color:#ffffbf;text-shadow:0 0 15px #fd5}.stage[data-art="45"] .tiles{background:linear-gradient(180deg,#689fc335,#86d0ff14)}.stage[data-art="45"] .tiles button[data-cell="🐾"]{background:#9df2f520}
+.stage[data-art="62"] .tiles button{background:linear-gradient(135deg,#83c0dc50,#17233077);border-radius:8px;box-shadow:inset 0 0 12px #9ce5ff21}.stage[data-art="62"] .tiles button:disabled{background:transparent}
+.stage[data-art="11"] .tiles{gap:8px 13px;background:linear-gradient(90deg,#181e30,#3d475d,#181e30);border-inline:4px solid #6c7484;margin:0 auto}.stage[data-art="11"] .tiles button{border-radius:3px}
+.stage[data-art="48"] .keys button{background:linear-gradient(100deg,#e1ca9f,#fff1ce);border-block:4px dashed #342926;color:#342926;border-radius:4px;letter-spacing:.03em}
+.stage[data-art="51"] .tiles{background:repeating-linear-gradient(#76452a55 0%,#95563b66 30%,#43241488 31%,#28160788 33.3%)}.stage[data-art="51"] .tiles button{border-radius:0;background:#381d123d;border:1px solid #e6ab8055}
+.stage .keys button.pinned{border:2px solid var(--ink);background:var(--beam)}
+.stage[data-art="35"] .keys button{border-radius:7px;border-inline:3px dashed #c0e0ff88}.stage[data-art="12"] .keys button:nth-child(1){background:#843649}.stage[data-art="12"] .keys button:nth-child(2){background:#175a4b}
+.stage[data-art="27"] .keys button,.stage[data-art="28"] .keys button{border-radius:20px;box-shadow:inset 0 0 12px var(--beam);border:1px solid var(--ink);text-transform:uppercase;letter-spacing:.14em}.stage[data-art="9"] .keys button{background:radial-gradient(circle at 5% 50%,#f8bb66 0 2%,transparent 3%),linear-gradient(135deg,#342b27,#13131c);padding-inline:13px}
+.stage[data-art="20"] .keys button{font-family:monospace;font-size:17px;border-radius:4px;background:#ffe4a3;color:#41220a}
+.stage[data-art="31"] .tiles{gap:2px}.stage[data-art="31"] .tiles button:nth-child(5n+3){background:none;border:none;color:#ebc480;box-shadow:none}.stage[data-art="31"] .tiles button{border-radius:50%}
+.stage[data-art="4"] .visual .river{height:36px}.stage[data-art="4"] .visual .river span{font-size:0}
+.stage[data-art="63"] .visual svg{max-height:134px}.stage[data-art="63"] .keys button:disabled{opacity:.7}.stage[data-art="63"] .keys button:disabled:after{content:'Осмотрено';font-size:12px}
+@media(min-width:530px) and (min-height:580px){#panel[data-world]{max-width:525px}.stage:has(.tiles) .visual{min-height:152px}.stage .keys.tiles{width:min(44dvh,350px)}}
+.stage[data-art="3"] .pole{position:relative;background:repeating-linear-gradient(45deg,transparent 0 4px,#5f321eb0 4px 6px) center/8px 100% no-repeat,linear-gradient(90deg,transparent calc(50% - 5px),#784326 calc(50% - 5px),#ffd987 50%,#7f421e calc(50% + 5px),transparent calc(50% + 5px))}
+.pole:before{content:'';position:absolute;top:-7px;left:calc(50% - 7px);width:14px;height:14px;transform:rotate(45deg);border:2px solid #6c3e23;background:radial-gradient(white 5%,#f3bf52 35%,#724126 80%);box-sizing:border-box}.stage .pole b[data-ring="1"]{filter:hue-rotate(275deg)}.stage .pole b[data-ring="2"]{filter:hue-rotate(135deg)}.stage .pole b[data-ring="3"]{filter:none}.pole.lifted b:first-child{translate:0 -16px;box-shadow:0 0 13px var(--ink);outline:1px solid white}
+.stage[data-art="62"] .tiles button[aria-pressed]{outline:2px solid #fff9a7;box-shadow:inset 0 0 14px #fad68280}
+.stage[data-art="57"] .tiles button{position:relative;overflow:visible}.stage[data-art="57"] .tiles .ray{position:absolute;inset:0;display:block;width:100%;height:100%;filter:drop-shadow(0 0 4px #ffae00);pointer-events:none}
+.stage[data-art="40"] .dance b.faded{color:#fffa;background:#20212aaf}.dance b.faded+ b:not(.faded){background:#fed889;color:#181727}
+.chase .direction{min-width:50px;border-radius:12px;background:#ffdd92;color:#151c27;font-size:30px;font-weight:800;text-shadow:none}.stage[data-art="63"] .visual:before{background:linear-gradient(transparent 25%,#25192999 70%,#1d2827),var(--scape) center/cover}
+
+.stage[data-art="57"] .keys.tiles{gap:2px}.stage[data-art="57"] .tiles button[data-cell="✦"] .sprite{width:34%;height:34%}
+.stage[data-art="57"] .tiles button:has(.ray){background:linear-gradient(125deg,#d6973d53,#e286211a);border-color:#e0a03b3b}
+.stage[data-art="3"] .pole{filter:drop-shadow(0 3px 4px #160c17)}
+</style>
+<script>
+const repeatArt=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+const vector=(s,w=48,h=48,cls='sprite')=>'<svg class="'+cls+'" viewBox="0 0 '+w+' '+h+'" aria-hidden="true">'+s+'</svg>'
+const stroke=(d,color='currentColor',w=2.4)=>'<path d="'+d+'" stroke="'+color+'" stroke-width="'+w+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+const shape=(d,c='currentColor')=>'<path d="'+d+'" fill="'+c+'"/>'
+const dotArt=(x,y,r,c='currentColor')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+const moveArt=(x,y,s,k=1)=>'<g transform="translate('+x+' '+y+') scale('+k+')">'+s+'</g>'
+const sq=(x,y,w,h,r,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'
+const gold='#ffd784',paper='#fff2cf',dark='#241e32',aqua='#8df2e3',rose='#ff856f',leaf='#95db89'
+const eyes=dotArt(16,25,2.1,dark)+dotArt(32,25,2.1,dark)
+const heartArt=shape('M24 43C-10 21 9 -3 24 13C39 -3 58 21 24 43',rose)+stroke('M11 19q0-5 5-6',paper,3)
+const starArt=shape('M24 1Q26 21 45 24Q27 26 24 46Q21 27 3 24Q21 21 24 1',gold)
+const catArt=shape('M5 6L17 14Q24 12 31 14L43 6L43 29Q39 44 24 43Q9 44 5 29Z','#ed8841')+shape('M8 12L15 17L9 21M40 12L33 17L39 21','#ffcbac')+shape('M18 14L21 20L22 14M25 14L27 20L30 14','#9e4428')+eyes+dotArt(20,33,5,paper)+dotArt(28,33,5,paper)+shape('M20 30H28L24 34Z',dark)+stroke('M13 31L3 28M13 34L2 36M35 31L46 28M35 34L46 36',paper,1.3)
+const dogArt=dotArt(24,25,17,'#dd9b62')+shape('M20 10Q4 5 2 24Q7 34 14 21ZM28 10Q44 5 46 24Q41 34 34 21Z','#855139')+eyes+dotArt(24,33,8,paper)+sq(19,28,10,6,3,dark)+stroke('M24 34v3',dark)
+const snowArt=repeatArt(6,i=>'<g transform="rotate('+i*60+' 24 24)">'+stroke('M24 24V3M18 7L24 13L30 7','#cbf5ff',2.6)+'</g>')
+const teaArt=stroke('M34 20Q49 18 42 29Q38 33 32 31',paper,4)+shape('M5 17H37Q38 38 25 39H17Q6 38 5 17',paper)+stroke('M7 23H35M5 41H38','#72d5ff',3)+stroke('M17 13Q21 10 17 6M25 13Q29 9 25 4',paper,1.8)
+const homeArt=shape('M8 21L24 7L40 21V42H8Z','#bf6842')+shape('M3 21L24 3L45 21L42 25L24 11L6 25Z',paper)+sq(13,25,9,10,1,gold)+sq(26,24,9,18,1,dark)+stroke('M5 42H43',paper,3)
+const flameArt=shape('M24 44Q0 41 13 16L18 24Q27 15 21 3Q36 9 35 23L40 19Q46 40 24 44','#ff723c')+shape('M24 44Q12 38 24 22Q38 37 24 44',gold)
+const bellArt=dotArt(24,39,5,'#ff9944')+shape('M4 36Q11 33 11 22Q11 8 24 8Q37 8 37 22Q37 33 44 36Z',gold)+stroke('M24 8V5M5 10L2 18M43 10L46 18M16 23Q16 16 21 14',paper,3)
+const windowArt=()=>sq(7,4,34,40,2,'#432f3e')+sq(11,8,26,32,1,gold)+stroke('M24 7V42M9 21H40','#94563e',3)+stroke('M5 43H43',paper,3)
+const pawArt=shape('M24 19Q4 32 12 40Q16 43 24 40Q34 43 37 39Q43 32 24 19',aqua)+[[8,19],[18,10],[30,10],[40,19]].map(([x,y])=>dotArt(x,y,5,aqua)).join('')
+const boatArt=shape('M3 32H45L37 42H12Z','#f0a26d')+shape('M22 4V29H5Z',paper)+shape('M26 10L42 29H26Z',rose)+stroke('M23 3V33',paper)
+const treeArt=shape('M23 3L10 21H16L5 33H12L4 42H43L35 33H42L31 21H36Z','#7dc88e')+dotArt(18,26,3,rose)+dotArt(30,34,3,gold)+moveArt(16,-2,starArt,.32)
+const foxArt=shape('M4 6L20 14H28L44 6L40 31L24 44L8 31Z','#fb8545')+shape('M7 22L24 36L41 22L40 32L24 44L8 32Z',paper)+eyes+dotArt(24,37,3,dark)
+const hedgeArt=shape('M3 35L1 21L8 23L9 11L15 15L20 6L25 12L34 7L32 16L40 14L39 29L44 36Z','#ae775d')+shape('M5 35Q20 11 32 22L46 33Q39 44 5 35',paper)+dotArt(30,27,2,dark)+dotArt(44,33,3,dark)
+const leafArt=shape('M24 40L5 32L10 27L3 15L15 20L16 10L20 14L25 2L30 15L34 11L33 20L45 14L40 26L44 31Z','#ff9341')+stroke('M24 44L25 18M24 32L14 25M24 33L35 24',gold,2)
+const tilesArt={'🐕':dogArt,'🐈':catArt,'☕':teaArt,'🔥':flameArt,'🐾':pawArt,'🏠':homeArt,'❄':snowArt,'🔔':bellArt,'🟨':windowArt(),'▪':windowArt().replace(gold,'#171c36').split(paper).join('#685c6c'),'✧':starArt,'✦':starArt,'♡':heartArt,'🎄':treeArt,'⛵':boatArt,'🦔':hedgeArt,'🦊':foxArt,'🪨':shape('M2 36L12 12L27 6L43 22L46 39Z','#958e98')+shape('M2 36L12 12L27 6L17 26Z',paper),'🌿':leafArt.replace('#ff9341',leaf),'⚪':dotArt(24,24,15,paper),'🟡':dotArt(24,24,15,gold),'☀':dotArt(24,24,10,gold)+repeatArt(8,i=>'<g transform="rotate('+i*45+' 24 24)">'+stroke('M24 4V8',gold,3)+'</g>'),'⌂':homeArt,'🧔':dotArt(24,25,16,'#ffcea8')+shape('M7 23Q8 44 24 46Q40 44 41 23Q24 38 7 23','#997354')+sq(7,6,34,14,7,'#719576')+eyes,'☾':shape('M31 4Q6 26 41 36A20 20 0 1 1 31 4',gold),'🏮':sq(11,10,26,30,7,'#ff694c')+stroke('M16 7H32M16 42H32M24 9V2',gold,4),'🍂':leafArt}
+Object.assign(tilesArt,{
+ '✧':starArt,
+ '◉':dotArt(24,24,17,'#94d4ff')+dotArt(24,24,12,'#31577f')+dotArt(24,24,7,paper)+dotArt(20,21,3,'white'),
+ '◇':shape('M24 2L43 24L24 46L5 24Z',aqua)+shape('M24 2L32 24L24 46L43 24Z','#2e9fa8')+stroke('M7 24H41M24 4L16 24L24 44',paper,1.8),
+ '△':shape('M24 5L44 41H4Z',leaf)+stroke('M19 30L24 21L29 30Z','#336653',3),
+ '♢':shape('M24 3Q36 11 41 6V22Q40 36 24 45Q8 36 7 22V6Q12 11 24 3Z','#bba7ff')+stroke('M24 12V34M14 21H34','#523e78',4),
+ '◈':shape('M24 2L44 24L24 46L4 24Z','#ab97ed')+dotArt(24,24,7,'#46345e'),
+ '★':shape('M24 2L31 16L46 19L35 29L38 44L24 37L10 44L13 29L2 19L17 16Z',gold)
+})
+const glassArt={...tilesArt,'✧':snowArt}
+const pipeShape={'└':'M24 0V24H48','┌':'M48 24H24V48','┐':'M0 24H24V48','┘':'M0 24H24V0','│':'M24 0V48','─':'M0 24H48'}
+function dressKey(b,v,n,grid,i){
+ if(v==null)return
+ let k=(n===62?glassArt:tilesArt)[v]
+ if(n===4&&pipeShape[v])k=stroke(pipeShape[v],'#337f92',17)+stroke(pipeShape[v],aqua,9)+stroke(pipeShape[v],'white',1)
+ if(n===57&&['╲','╱'].includes(v)){let d=v==='╲'?'M6 6L42 42':'M6 42L42 6';k=stroke(d,'#669bbc',9)+stroke(d,paper,3)}
+ if(n===31&&v==='│')k=i===2?stroke('M24 35Q23 14 9 10M24 35Q25 14 39 10',gold,2)+dotArt(24,35,10,gold)+sq(19,38,10,10,2,gold):sq(19,0,10,i===22?33:48,5,gold)+sq(19,10,10,9,3,'#cc7641')
+ if(n===31&&v==='◆')k=shape('M24 2L45 24L24 46L3 24Z',i%5<2?aqua:gold)+dotArt(24,24,6,dark)
+ if(n===47&&v==='✣')k=dotArt(14,18,10,'#caffe5b0')+dotArt(34,18,10,'#caffe5b0')+sq(19,11,10,27,5,gold)+stroke('M20 23H28M20 30H28',dark,3)
+ if(n===14&&v==='×')k=treeArt.split(gold).join('#598875').split(rose).join('#598875')
+ if(k){b.innerHTML='<span class="sr">'+v+'</span>'+vector(k);b.dataset.draw='1'}
+ if(grid)b.dataset.cell=v
+}
+function frameArt(n,s,m,note){
+ const nums=(String(s).match(/-?\d+/g)||[]).map(Number),[a,b,c,d]=nums
+ const fig=x=>vector(x,320,100,'drawing')
+ const title=(x,y,v,color=paper,size=16)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+color+'" text-anchor="middle" font-weight="750">'+v+'</text>'
+ const dial=(x,v)=>dotArt(x,40,36,'#131d30')+dotArt(x,40,33,'#fce5b5')+repeatArt(12,i=>dotArt(x+28*Math.cos(i*Math.PI/6),40+28*Math.sin(i*Math.PI/6),1.6,dark))+stroke('M'+x+' 40v-21M'+x+' 40l'+(17*Math.sin(v*Math.PI/6))+' '+(-17*Math.cos(v*Math.PI/6)),dark,3)+dotArt(x,40,3,rose)+title(x,96,v+':00')
+ const line=(v,max,col)=>sq(14,32,292,15,7,'#171c29')+sq(14,32,292*Math.max(0,Math.min(1,v/max)),15,7,col)
+ const steps=(v,count)=>repeatArt(count,i=>sq(160-count*10+i*20,13,16,7,3,i<v?'var(--ink)':'#ffffff41'))
+ const label=v=>'<span class="caption">'+v+'</span>'
+ const film=(v)=>'<span class="film">'+v+'</span>'
+ const icons=v=>String(v).replace(/🐕|🧔|🐈|☕|🦊|🦔|🌿|🪨|⛵|🏮|❄|🔥|🎄|☀|☾|◈|♡|⚪|🟡|✧|⌂/gu,k=>vector(tilesArt[k]))
+ switch(n){
+ case 1:return fig('<ellipse cx="160" cy="50" rx="40" ry="48" stroke="'+gold+'" stroke-width="4" fill="#141d31"/>'+stroke('M133 34l13-16m-13 30 22-28',aqua,1)+title(160,60,a,paper,30)+repeatArt(3,i=>dotArt(100-16*i,50,5,i<Number(note.split(' ')[1]||0)?gold:'#846e60')))
+ case 2:return fig(dial(78,a)+dial(242,c)+stroke('M122 40Q160 81 198 40',gold)+moveArt(144,44,heartArt,.65))
+ case 3:return s
+ case 4:return '<div class="river">'+vector(shape('M24 2C19 13 8 24 8 31A16 16 0 0 0 40 31Q40 24 24 2',aqua))+'<span>↘</span>'+vector(heartArt)+'</div>'
+ case 5:return fig(repeatArt(7,i=>moveArt(7+i*44,18,sq(0,0,39,51,5,i+1===a?paper:'#191c2bd9')+sq(0,0,39,13,4,i+1<a?'#a16a62':rose)+title(19,38,i+1,i+1===a?dark:paper)))+title(160,94,s))
+ case 6:return fig(repeatArt(7,i=>moveArt(i*45+4,33,Array.from(s)[i]==='⛵'?boatArt:stroke('M2 32q10-8 20 0t20 0',i===0||i===6?rose:aqua),.9)+title(i*45+24,94,i+1))+shape('M0 21H40V76H0ZM280 21H320V76H280Z','#ff664422'))
+ case 7:return '<div class="letter">'+s+'</div>'
+ case 8:return '<div class="dream">'+icons(s)+'</div>'
+ case 9:return '<div class="lyric">'+s+'</div>'
+ case 10:return s.replace(/<text x="([^"]+)" y="([^"]+)"[^>]*>🍂<\/text>/,(_,x,y)=>moveArt(+x,+y-22,leafArt,.56)).replace(/<rect x="([^"]+)" y="98"[^>]+\/>/,(_,x)=>moveArt(+x,91,shape('M0 0H50L43 22H7Z','#bf6437')+stroke('M0 2H50M6 9H44M9 16H41',gold,3)))
+ case 11:return label(icons(s))
+ case 12:return '<span class="bubble">'+s+'</span>'
+ case 13:return '<div class="evidence">'+s+'</div>'
+ case 14:return ''
+ case 15:return s.replace('<circle','<g opacity=".55">'+repeatArt(5,i=>'<ellipse cx="160" cy="95" rx="'+(40+i*22)+'" ry="'+(4+i*3)+'" stroke="#bafcff" fill="none"/>')+'</g><circle')
+ case 16:return '<div class="hunters">'+icons(s.replace(/<span.*?<\/span>/,'<i class="azure">'+vector(catArt.split('#ed8841').join('#579df7'))+'Синий кот</i>'))+'</div>'
+ case 17:return '<div class="ticket">'+s+'</div>'
+ case 19:return s.split('#b2c3d74a').join('#bedbff66')
+ case 20:return '<span class="cutout">'+s+'</span>'
+ case 21:return s.replace(/<circle cx="160" cy="([^"]+)"[^>]*\/>/,(_,y)=>moveArt(145,+y-18,heartArt+stroke('M15 38L20 49H28L33 38',gold,2)+sq(19,48,11,7,1,gold),.64))
+ case 22:return s.replace(/<circle cx="([^"]+)" cy="104"[^>]*\/>/,(_,x)=>moveArt(+x-14,85,shape('M14 0L28 29L14 23L0 29Z',gold)))
+ case 23:return fig(line(180-a,180,a<0?rose:gold)+title(160,82,s))
+ case 24:case 47:return s.split('✣').join(vector(dotArt(15,18,10,aqua)+dotArt(33,18,10,aqua)+sq(19,10,10,28,5,gold))).split('⚪').join(vector(tilesArt['⚪'])).split('🟡').join(vector(tilesArt['🟡'])).split('♡').join(vector(heartArt))
+ case 25:return fig(repeatArt(a,i=>moveArt(128+(i-(a-1)/2)*29,11,flameArt,1.3))+title(160,96,s.replace('🔥','Огонь')))
+ case 26:return s
+ case 27:return s.replace('<path','<path d="M140 0V116M180 0V116" stroke="#98d9ff70" stroke-width="2"/><path')
+ case 28:return '<span class="drum">'+s+'</span>'
+ case 29:return s.split('r="11"').join('r="11" stroke="#fff" stroke-width="1"')
+ case 30:return '<span class="stone">'+s+'</span>'
+ case 31:return ''
+ case 32:return '<div class="'+(s==='Ах!'?'burst':'whisper')+'">'+s+'</div>'
+ case 33:return film(s)
+ case 34:return '<div class="trail">'+icons(s)+'</div>'
+ case 35:return '<div class="ticket">'+s+'</div>'
+ case 36:return '<div class="reels">'+s.split(' · ').map(x=>'<b>'+x+'</b>').join('')+'</div>'
+ case 37:return label(vector(bellArt)+s.replace('⏰',''))
+ case 39:return fig(line(a,10,aqua)+moveArt(0,41,line(b,6,'#ef8bfe'))+title(82,25,'Силы · '+a)+title(237,66,'Яд · '+b))
+ case 40:return '<div class="dance">'+s.split(' ').map(x=>'<b'+(x==='·'?' class="faded"':'')+'>'+x+'</b>').join('')+'</div>'
+ case 41:return '<div class="stones">'+s.split(' ').map((x,i)=>'<b style="--lift:'+Math.round(Math.sin(i*.94)*14)+'px" class="'+(x.includes('[')?'here':'')+'">'+x.replace(/[\[\]]/g,'')+'</b>').join('')+'</div>'
+ case 42:return fig([[a,5,65],[c,3,205]].map(([v,h,x])=>moveArt(x,78-13*h,stroke('M0 0v'+13*h+'h52v-'+13*h,gold,4)+sq(3,13*(h-v),46,v*13,1,'#da596d')+repeatArt(h,i=>stroke('M2 '+i*13+'h9',paper,1))+title(26,h*13+19,v+' / '+h))).join(''))
+ case 43:return s.replace('</svg>',repeatArt(29,i=>stroke('M'+(20+i*10)+' 42v'+(i%5===0?-14:-6),paper,1.5))+'</svg>')
+ case 44:return fig([a,b,c].map((v,i)=>moveArt(0,i*29,repeatArt(7,j=>dotArt(82+26*j,19,8,j<v?[gold,rose,aqua][i]:'#373640'))+title(42,25,v))).join(''))
+ case 45:return '<div class="trail">'+icons(s)+'</div>'
+ case 46:return '<span class="cloud">'+s+'</span>'
+ case 48:return ''
+ case 49:return s.replace('stroke="#fd9159"','stroke="#ffb258"').replace('<circle','<circle class="ember"')
+ case 50:return s
+ case 51:return '<div class="chase">'+icons(s).replace(/[←→↑↓]/gu,x=>'<b class="direction">'+x+'</b>')+'</div>'
+ case 52:return fig([a,b].map((v,i)=>'<g transform="translate(160 66) scale('+(i?1:-1)+' 1)">'+repeatArt(v,j=>'<g transform="rotate('+(-j*9)+' 0 0)">'+shape('M5 0Q41 -34 75 -12Q63 7 5 0',j%2?gold:paper)+'</g>')+'</g>'+title(i?206:114,94,v)).join('')+dotArt(160,65,10,gold))
+ case 53:return label(icons(s))
+ case 54:return '<div class="steel">'+s+'</div>'
+ case 55:return '<div class="ticket">'+s+'</div>'
+ case 56:return s.replace('</svg>',stroke('M160 9V115','#ffffff66',1)+'</svg>')
+ case 57:return ''
+ case 58:return s.replace('<rect',moveArt(0,31,windowArt(),1.15)+moveArt(264,31,windowArt(),1.15)+'<rect')
+ case 59:return '<span class="bubble">'+s+'</span>'
+ case 60:return fig([[a,rose,0],[b,aqua,43]].map(([v,col,y],i)=>moveArt(0,y,title(43,32,i?'Он':'Она')+repeatArt(5,j=>dotArt(92+j*37,26,12,j<v?col:'#ffffff3d'))+title(282,32,v))).join(''))
+ case 62:return label(String(s).replace(/[◉◇△✦☾♢♡✧❄☀]/gu,k=>vector(glassArt[k])))
+ default:return s
+ }
+}
+function maskJewel(i){
+ const tint=['#ffde87','#c1efff','#fbb9cf','#d8ffd9'][i%4]
+ return '<g stroke="'+tint+'" stroke-width="2" fill="none">'+stroke('M11 23Q30 18 45 34L50 22L55 34Q70 18 89 23M21 54Q31 54 40 65M79 54Q69 54 60 65','#a78246',2)+shape('M50 30L55 39L50 48L45 39Z','#936135')+repeatArt(5,j=>dotArt(33+j*8,15+Math.min(j,4-j)*3,2,tint))+'</g>'
+}
+function enrichButtons(keys){
+ for(const b of keys.children){
+  const u=b.textContent,i=['↑','→','↓','←'].indexOf(u)
+  if(i>=0&&!keys.classList.contains('tiles')){
+   b.dataset.arrow=i;b.innerHTML='<span class="sr">'+u+'</span>'+vector('<g transform="rotate('+90*i+' 24 24)">'+stroke('M24 41V7M8 23L24 7L40 23','var(--ink)',4)+'</g>')
+  }
+  if(u.startsWith('✓'))b.classList.add('pinned')
+ }
+}
+
+'use strict'
+const stories={}
+function song(n,title,about,rules,play){stories[n]={title,about,rules,play}}
+function scene(t,board,meter,msg,finish){
+ const story=stories[t.index], list=(n,f)=>Array.from({length:n},(_,i)=>f(i))
+ board.className='stage';board.dataset.art=t.index;board.style.setProperty('--art','url("'+artwork(t)+'")')
+ board.innerHTML='<div class="visual"></div><div class="keys"></div>'
+ const art=board.firstChild,keys=board.lastChild
+ let ended=false
+ const show=(s,m='',note='')=>{art.innerHTML=frameArt(t.index,s,m,note);if(meter.textContent!==m)meter.textContent=m;if(msg.textContent!==note)msg.textContent=note}
+ const keysOf=(items,fn,cols=2,grid=false)=>{
+ keys.textContent='';keys.style.setProperty('--cols',cols);keys.className='keys'+(grid?' tiles':'')
+ items.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.disabled=v===null;b.textContent=v==null?'':v;dressKey(b,v,t.index,grid,i);b.setAttribute('aria-label',grid?'Ряд '+(1+Math.floor(i/cols))+', место '+(i%cols+1)+' · '+(v||'пусто'):v||'Пусто');b.onclick=()=>{if(!ended){fn(i,b)}};keys.append(b)});enrichButtons(keys)
+ }
+ function done(s,ok=true){if(ended)return;ended=true;clearTimeout(timer)
+ if(ok)try{localStorage.setItem('mx-won-'+t.index,'1')}catch{}
+ finish(ok?'Пройдено':'Попробуй ещё',s,0)}
+ const lose=s=>done(s,false),after=(ms,fn)=>{clearTimeout(timer);timer=setTimeout(()=>{if(!ended&&board.isConnected)fn()},ms)}
+ const loop=fn=>{let elapsed=0,prev=performance.now();function run(){const now=performance.now();if(!document.hidden){elapsed+=Math.min(80,now-prev);fn(elapsed/1000)}prev=now;if(!ended)after(32,run)}run()}
+ const svg=s=>'<svg viewBox="0 0 320 116" width="100%" aria-hidden="true">'+s+'</svg>'
+ const orb=(x,y,r=8,c='var(--ink)')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+ const bar=(x,w,c='var(--ink)')=>'<rect x="'+x+'" y="47" width="'+w+'" height="22" rx="8" fill="'+c+'"/>'
+ const track=(x,l,w)=>svg(bar(10,300,'#ffffff25')+bar(10+l*3,w*3,'#b1fdae88')+orb(10+x*3,58,8,'white'))
+ const grid=(n,w,f,click)=>keysOf(list(n,f),click,w,true)
+ const sum=a=>a.reduce((x,y)=>x+y,0)
+ const pick=a=>a[rand(a.length)]
+ const walk=(p,d,w)=>p+[-w,1,w,-1][d]
+ const adjacent=(a,b,w)=>Math.abs(a%w-b%w)+Math.abs(Math.floor(a/w)-Math.floor(b/w))===1
+ const dirs=['↑','→','↓','←']
+ const note=s=>msg.textContent=s
+ story.play({show,keysOf,done,lose,after,loop,grid,list,svg,orb,bar,track,sum,pick,walk,adjacent,dirs,note,art,meter,keys,t})
+}
+
+function launchGame(id){
+ if(id==='story'&&specials[current().index])id=specials[current().index]
+ clearGame();main.onclick=null;back.disabled=false;back.textContent='← Все игры';back.onclick=menu;game=id
+ if(kinds[id])selected=kinds[id][0];if(id==='line'&&!verses[current().index])game=id='pairs'
+ setRoute(id)
+ const t=current(),listen=`<a class="go" href="${t.listen}" target="_blank" rel="noopener">▶ Слушать</a>`
+ if(id==='galya'){main.className='full';main.innerHTML='<iframe id="gal" title="Галя, отмена!" allow="autoplay; web-share"></iframe>';$('#gal').srcdoc=checkoutPage;document.querySelector('header b').innerHTML=listen;return}
+ const puzzle=id==='puzzle',mask=id==='mask'
+ const rules=id==='story'?stories[t.index].rules:id==='line'?'Нажимай на слова в том порядке, в котором они звучат в песне. За строку без подсказки — два очка.':id==='pairs'?'Открывай по две карты. Найди одинаковые обложки за минимум ходов.':puzzle?'Нажми на два фрагмента, чтобы поменять их местами. Собери картинку за минимум ходов.':mask?'Запомни маски. После вспышки нажми на ту, что сменила цвет. У тебя три жизни.':'Найди пятак за 7 проб. Цифра показывает расстояние до него в шагах по прямой или с поворотом. По диагонали ходить нельзя.'
+ main.innerHTML=`<div id="panel"><div class="row"><h1>${t.title}</h1>${puzzle?'<img id="hint" alt="Образец" src="'+cover(t)+'">':''}<button id="sound">Звук</button></div>${id==='story'?'<h2>'+stories[t.index].title+'</h2>':''}<p>${rules}</p><div class="meter" role="status"></div><div class="board"></div><p id="msg" aria-live="polite"></p><footer>${listen}<button id="again">Заново</button><button id="share">Поделиться</button></footer></div>`
+ const board=$('.board'),meter=$('.meter'),msg=$('#msg')
+ if(['story','mask','klad'].includes(id)){
+ const panel=$('#panel');panel.dataset.world=t.index
+ panel.style.setProperty('--scape','url('+artwork(t)+')')
+ if(mask||id==='klad'){
+    const view=document.createElement('div');view.className='specialArt';view.innerHTML='<strong>'+subject(t).title+'</strong>';board.before(view)
+ }
+ }
+ $('#again').onclick=()=>start(id)
+ const share=async e=>{const url='https://www.maxai.su/play/'+gameURL(id);try{if(navigator.share)await navigator.share({title:'MAXAI · '+t.title,url});else{await navigator.clipboard.writeText(url);e.target.textContent='Скопировано'}}catch(err){if(err.name!=='AbortError')window.prompt('Ссылка на игру',url)}}
+ $('#share').onclick=share
+ function finish(title,details,value){
+ clearTimeout(timer);if(audio){audio.pause();audio=null}
+ if((id==='klad'||id==='mask')&&value>0)try{localStorage.setItem('mx-won-'+t.index,'1')}catch{}
+ const key='maxai:'+id+':'+selected
+ let record=''
+ try{let best=Number(localStorage.getItem(key))||0;if(value>0&&(!best||((mask||id==='line')?value>best:value<best)))localStorage.setItem(key,best=value);if(best)record=' · Рекорд '+best}catch{}
+ main.innerHTML=`<div class="result"><img class="endArt" src="${['story','mask','klad'].includes(id)?artwork(t):cover(t)}" alt=""><h1>${t.title}</h1><h2>${title}</h2><p>${details+record}</p><div class="row"><button id="again" class="go">Ещё раз</button>${listen}<button id="share">Поделиться</button></div></div>`
+ $('#again').onclick=()=>start(id);$('#share').onclick=share;window.scrollTo(0,0)
+ const next=document.createElement('button'),other=catalog[(catalog.indexOf(t)+1)%catalog.length]
+ next.textContent='Следующая игра · '+other.title+' →';next.onclick=()=>{selected=other.slug;start('story')};$('.result').append(next)
+ }
+ function cells(n,cls,fn){board.style.setProperty('--n',n);board.textContent='';return Array.from({length:n*n},(_,i)=>{const b=document.createElement('button');b.className=cls;if(cls==='soil')b.style.setProperty('--rock',((i*137)%360)+'deg');b.setAttribute('aria-label','Ряд '+(1+Math.floor(i/n))+', место '+(1+i%n));b.onclick=()=>fn(i,b);board.append(b);return b})}
+ const versions=t.samples, sound=$('#sound')
+ const pick=()=>versions.find(v=>v.id===choices.get(t.index))||versions[0]
+ const url=()=>'/play/songs/'+pick().id+'.mp3'
+ const source=url()
+ if(source){
+ audio=new Audio();audio.loop=true
+ const track=audio
+ function play(){
+ track.muted=muted
+ sound.textContent=muted?'Включить звук':'Выключить звук'
+ track.play().catch(()=>{if(audio===track)sound.textContent='Включить звук'})
+ }
+ const retry=()=>{if(audio!==track)return;sound.disabled=false;sound.textContent='Повторить звук';sound.onclick=()=>{connect()}}
+ track.onerror=retry
+ function connect(){sound.onclick=()=>{muted=track.paused?false:!muted;play()};track.src=url();play()}
+ if(versions.length>1){
+ const sel=document.createElement('select')
+ sel.setAttribute('aria-label',t.index===9?'Песня трибьюта':'Версия песни')
+ for(const v of versions)sel.add(new Option('♫ '+v.label,v.id,false,v.id===pick().id))
+ sel.onchange=()=>{choices.set(t.index,Number(sel.value));setRoute(id);connect()}
+ sound.parentElement.after(sel)
+ }
+ connect()
+ }else sound.replaceWith(Object.assign(document.createElement('small'),{textContent:'Без фонограммы'}))
+ if(id==='story'){scene(t,board,meter,msg,finish);return}
+ if(id==='line'){
+ const pool=shuffle([...verses[t.index]]).slice(0,5)
+ let score=0,step=0
+ board.className='words'
+ function nextLine(){
+ const line=pool[step],original=line.split(/\s+/),words=shuffle([...original])
+ while(words.join(' ')===original.join(' ')&&new Set(original).size>1)shuffle(words)
+ const answer=document.createElement('div');answer.className='answer';answer.textContent='…'
+ const options=document.createElement('div');options.className='options'
+ board.textContent='';board.append(answer,options)
+ let built=[],clean=true
+ meter.textContent='Строка '+(step+1)+' из 5 · Очки '+score
+ msg.textContent='С какого слова начинается строка?'
+ for(const w of words){
+ const b=document.createElement('button');b.textContent=w;options.append(b)
+ b.onclick=()=>{
+ if(w!==original[built.length]){clean=false;msg.textContent='Попробуй ещё. Подсказка — «'+original[built.length]+'»';return}
+ b.disabled=true;built.push(w);answer.textContent=built.join(' ');msg.textContent='Продолжай…'
+ if(built.length===words.length){score+=clean?2:1;msg.textContent=clean?'Точно! +2':'Строка собрана! +1';step++;timer=setTimeout(()=>step===5?finish('Пять строк собраны','Очков '+score+' из 10',score):nextLine(),1200)}
+ }
+ }
+ }
+ nextLine();return
+ }
+ if(id==='pairs'){
+ const pack=shuffle([t,...shuffle(catalog.filter(x=>x!==t)).slice(0,7)])
+ const a=shuffle([...pack,...pack]);let open=-1,locked=false,moves=0,hits=0
+ const show=()=>meter.textContent='Пар '+hits+' из 8 · Ходов '+moves
+ show()
+ const deck=cells(4,'flip',(i,b)=>{
+ if(locked||i===open||b.disabled)return
+ b.style.backgroundImage='url("'+cover(a[i])+'")';b.textContent='';b.setAttribute('aria-label',a[i].title)
+ if(open<0){open=i;return}
+ moves++;const prev=deck[open]
+ if(a[open]===a[i]){
+ hits++;msg.textContent='«'+a[i].title+'»';b.disabled=prev.disabled=true;open=-1
+ if(hits===8)timer=setTimeout(()=>finish('Все пары найдены!','Ходов '+moves,moves),800)
+ }else{
+ locked=true;timer=setTimeout(()=>{for(const c of [b,prev]){c.style.backgroundImage='';c.textContent='M';c.setAttribute('aria-label','Карта '+(deck.indexOf(c)+1))}locked=false;open=-1},950)
+ }
+ show()
+ })
+ deck.forEach((b,i)=>{b.textContent='M';b.setAttribute('aria-label','Карта '+(i+1))});return
+ }
+ if(puzzle){
+ let a=shuffle([0,1,2,3,4,5,6,7,8]),pick=-1,moves=0
+ while(a.filter((v,i)=>i===v).length>2)shuffle(a)
+ const pieces=cells(3,'piece',i=>{if(pick<0)pick=i;else{if(i!==pick){[a[i],a[pick]]=[a[pick],a[i]];moves++}pick=-1}draw()})
+ function draw(){let right=0;pieces.forEach((b,i)=>{const v=a[i];b.style.backgroundImage='url("'+cover(t)+'")';b.style.backgroundPosition=(v%3)*50+'% '+Math.floor(v/3)*50+'%';b.classList.toggle('picked',i===pick);if(i===v)right++});meter.textContent='Ходов '+moves+' · На месте '+right+' из 9';if(right===9){board.style.pointerEvents='none';pieces.forEach(b=>b.disabled=true);board.style.gap='0';timer=setTimeout(()=>finish('Обложка собрана!','Ходов '+moves,moves),580)}}
+ draw();return
+ }
+ if(!mask){
+ const target=rand(36);let tries=0,last=12
+ meter.textContent='Осталось проб · 7'
+ cells(6,'soil',(i,b)=>{
+ const d=Math.abs(i%6-target%6)+Math.abs(Math.floor(i/6)-Math.floor(target/6))
+ b.disabled=true;b.classList.add('used');b.textContent=d;tries++;meter.textContent='Осталось проб · '+(7-tries)
+ if(!d||tries===7){const coin=board.children[target];coin.className='soil found';coin.textContent='5 к';Array.from(board.children).forEach(c=>c.disabled=true);msg.textContent=d?'Вот где был пятак!':'Есть сигнал!';timer=setTimeout(()=>finish(d?'Пятак ускользнул':'Пятак найден!',d?'Попробуй ещё раз':'Проб '+tries,d?0:tries),1200);return}
+ b.textContent=d;b.style.background='hsl('+(42-d*3)+' 70% '+(48-d*3)+'%)';b.style.color='#fff';msg.textContent=(tries===1?'Первый сигнал':d<last?'Теплее':d===last?'Так же далеко':'Холоднее')+' · '+d+' '+(d===1?'шаг':d<5?'шага':'шагов')+' до монеты';last=d
+ });return
+ }
+ let lives=3,score=0
+ const colors=['#fc9e58','#7369ed','#24b694','#de4779']
+ function round(){
+ const n=score<3?2:score<7?3:4,target=rand(n*n),a=Array.from({length:n*n},()=>rand(4))
+ meter.textContent='Угадано '+score+' · '+'♥ '.repeat(lives)
+ msg.textContent='Запомни цвета…'
+ const masks=cells(n,'mask',i=>{
+ masks.forEach(b=>b.disabled=true);masks[target].style.outline='3px solid #d5ff93'
+ if(i===target){score++;msg.textContent='Верно!'}else{lives--;msg.textContent='Менялась выделенная маска';masks[i].style.opacity='.35'}
+ timer=setTimeout(()=>lives?round():finish('Маски сняты','Угадано '+score,score),900)
+ })
+ masks.forEach((b,i)=>{b.disabled=true;b.style.setProperty('--hue',colors[a[i]]);b.innerHTML='<svg viewBox="0 0 100 90" aria-hidden="true"><path fill="#fff6df" d="M8 16Q30 2 50 20Q70 2 92 16C86 74 66 64 50 80C34 64 14 74 8 16"/><path fill="#24172d" d="M19 30Q38 28 44 44Q25 47 19 30M81 30Q62 28 56 44Q75 47 81 30M38 57Q50 62 62 57Q50 71 38 57"/>'+maskJewel(i)+'</svg>'})
+ timer=setTimeout(()=>{board.style.opacity='0';timer=setTimeout(()=>{masks[target].style.setProperty('--hue',colors[(a[target]+1+rand(3))%4]);board.style.opacity='1';masks.forEach(b=>b.disabled=false);msg.textContent='Какая маска поменяла цвет?'},340)},1600+n*230)
+ }
+ round()
+}
+
+song(63,'Кого боится стадо','Пастух прогнал волков. Почему в загоне стало на одну овцу меньше?','Осмотри два места до заката. Сопоставь слова пастуха со следами и выбери, куда вывести стадо.',({show,keysOf,done,lose,list,pick,svg,orb})=>{
+ const gate=rand(3),trap=(gate+1+rand(2))%3,wolf=3-gate-trap,names=['У реки','У мельницы','У сосен']
+ const clue=[['У кормушки','Кормом выложена дорожка к воротам «'+names[trap]+'». За ними щеколда только снаружи.'],['На опушке','Свежие волчьи следы у ворот «'+names[wolf]+'».'],['У ручья','От ворот «'+names[gate]+'» следы овец идут в обе стороны.'],['У сарая','В старой записи сказано: «Через ворота „'+names[gate]+'“ стадо всегда возвращалось целиком».']]
+ let seen=[],stage=0
+ function draw(){
+ const checked=i=>i===gate?(seen.includes(2)||seen.includes(3)):i===wolf?seen.includes(1):seen.includes(0)
+ const sky=svg(`<defs>
+ <linearGradient id="meadow" x2="0" y2="1"><stop stop-color="#76543d"/><stop offset=".46" stop-color="#50523b"/><stop offset="1" stop-color="#1b3030"/></linearGradient>
+ <g id="fir"><path fill="#203233" d="M0 0l-7 14h3l-6 10h7v5h5v-5h8L4 14h3Z"/><path fill="#526646" d="M0 1L-7 14L-2 12L-7 20L0 18Z"/></g>
+ <g id="sheep"><ellipse cy="7" rx="12" ry="2" fill="#192d31"/><path d="M-5 0v7m9-7v7" stroke="#181925" stroke-width="2.4"/><path fill="#efd6aa" d="M-8 3Q-14 -3 -7 -5Q-4 -9 0 -7Q7 -9 9 -3Q9 5 2 5Q-4 7 -8 3"/><ellipse rx="7" ry="4" cy="-2" fill="#fff1d2"/><ellipse cx="7" cy="-1" rx="3.6" ry="4.3" fill="#3c2a32"/><path d="M4 -3l-3 -3m8 3 3-3" stroke="#3c2a32" stroke-width="2.6"/><circle cx="8" cy="-2" r=".85" fill="#fff9cd"/></g>
+ <g id="gate"><path d="M0 28V-1M56 28V-1M0 2H56M0 18H56M2 19L54 1M2 1L54 19" fill="none" stroke="#493029" stroke-width="5"/><path d="M-1 26V-2M55 26V-2M0 0H56M0 16H56M2 17L54 0M2 0L54 17" fill="none" stroke="#dfae70" stroke-width="2"/></g></defs>
+ <path fill="url(#meadow)" d="M0 48Q70 64 145 47T320 45V116H0Z"/>
+ <path fill="#7da6ab" d="M48 51Q-10 73 36 83T0 114H58Q101 88 47 80T48 51"/>
+ <path fill="none" stroke="#fdd998" stroke-width="1.5" d="M28 66h11m-21 6h12m24 13h8m-21 9h23m-57 12h24"/>
+ <g transform="translate(155 23)"><path d="M-10 30l5-25h10l5 25Z" fill="#c59a75"/><path fill="#40282c" d="M-8 7L0 -3 8 7ZM-3 30V20H3V30"/><g stroke="#312432" stroke-width="4"><path d="M-14 19L14 -9M-14 -9L14 19"/><path d="M-15 17l9-9M4 13l9 9M6 3l10-10M-16 -7l9 9" stroke="#dbb67f" stroke-width="2"/><animateTransform attributeName="transform" type="rotate" from="0 0 5" to="360 0 5" dur="14s" repeatCount="indefinite"/></g></g>
+ <use href="#fir" x="257" y="24"/><use href="#fir" x="274" y="15"/><use href="#fir" x="289" y="27"/>
+ <path d="M0 104Q120 68 320 92V116H0Z" fill="#273c36"/>
+ ${list(60,i=>'<path d="M'+((i*37)%320)+' '+(95+i*7%21)+'l-2 -4 3 2 2 -4" fill="'+['#a7814a','#5e6644','#3a5443'][i%3]+'"/>').join('')}
+ ${list(3,i=>'<g transform="translate('+(24+i*105)+' 55)"><use href="#gate"/><rect x="17" y="-2" width="22" height="22" rx="5" fill="#302b32" stroke="'+(checked(i)?'#ffef92':'#9e7a5a')+'" stroke-width="1.5"/><text x="28" y="14" text-anchor="middle" fill="white" font-size="14">'+(i+1)+'</text></g>').join('')}
+ ${list(6,i=>'<use href="#sheep" x="'+(80+i*29)+'" y="'+(95+i%2*8)+'"/>').join('')}`)
+ show(sky,seen.length===2?'Закат · выбери ворота':'Осмотров до заката · '+(2-seen.length),'Пастух зовёт к воротам «'+names[trap]+'».')
+ const log=document.createElement('div');log.className='log';log.textContent=seen.map(i=>clue[i][1]).join(' ');if(seen.length)document.querySelector('.visual').after(log)
+ if(!stage)keysOf(clue.map(([s],i)=>seen.includes(i)?null:s),i=>{log.remove();seen.push(i);if(seen.length===2)stage=1;draw()})
+ else keysOf(names.map((s,i)=>(i+1)+' · '+s),i=>{if(i===wolf)return lose('У этих ворот волки. Свежие следы были на опушке.');if(i===trap)return lose('Щеколда захлопнулась снаружи. Пастух сам заманил стадо кормом.');show('За спиной щёлкнул засов.','Стадо на свободе','Пастух протягивает корм и зовёт последнюю овцу обратно.');log.remove();keysOf(['Вернуть овцу за кормом','Увести её вместе со стадом'],j=>j?done('Все овцы ушли. Пастух закрыл пустой загон.'):lose('Овца узнала руку, которая её кормила, и оказалась в ловушке.'),1)},1)
+ }draw()
+})
+
+arrived('core')
+</script>
+<script>
+song(62,'След на стекле','Освободи запотевшее стекло от старых следов.','Соедини одинаковые знаки на одной линии без преград. После удаления остальные следы осыпаются вниз.',({show,grid,done,lose,adjacent,list,keys})=>{
+ let a=['◉','◇','△','△','◉','◇','✦','☾','♢','♢','✦','☾','♡','♡','✧','✧'],p=-1
+ function valid(x,y){if(x===y||!a[x]||a[x]!==a[y]||x%4!==y%4&&Math.floor(x/4)!==Math.floor(y/4))return false;let d=x%4===y%4?4:1;for(let i=Math.min(x,y)+d;i<Math.max(x,y);i+=d)if(a[i])return false;return true}
+ function draw(){show(p<0?'❄　　☀':'Выбрано · '+a[p],'Следов · '+a.filter(Boolean).length);grid(16,4,i=>a[i],i=>{if(p<0)p=i;else if(valid(p,i)){a[p]=a[i]=null;p=-1;for(let x=0;x<4;x++){let q=list(4,y=>a[x+y*4]).filter(Boolean);for(let y=3;y>=0;y--)a[x+y*4]=q.pop()||null}if(!a.some(Boolean))return done('Стекло чистое. За ним новый день.');if(!a.some((_,x)=>a.some((_,y)=>valid(x,y))))return lose('Следы перекрыли друг друга.')}else p=p===i?-1:i;draw()});if(p>=0)keys.children[p].setAttribute('aria-pressed','true')}draw()
+})
+
+song(60,'Разные маршруты','Найди общий вечер для двоих с разными вкусами.','Выбери три остановки. У каждого должно получиться ровно пять очков. Повторное нажатие убирает остановку.',({show,keysOf,done,sum})=>{
+ const a=[['Танцы',4,0],['Кино',2,2],['Тишина',0,4],['Сквер',1,1],['Кафе',3,1],['Дом',1,3]],p=new Set()
+ function draw(){let x=sum([...p].map(i=>a[i][1])),y=sum([...p].map(i=>a[i][2]));if(p.size===3&&x===5&&y===5)return done('Разные вкусы, общий вечер.');show('Она '+x+'　Он '+y,'Остановки · '+p.size+' / 3');keysOf(a.map(([v,l,r],i)=>!p.has(i)&&p.size===3?null:(p.has(i)?'✓ ':'')+v+' '+l+' / '+r),i=>{p.has(i)?p.delete(i):p.add(i);draw()})}draw()
+})
+
+song(59,'Свои границы','Определи, кого впустить за порог.','Дай ключ только тому, кто уважает твоё «нет». Сначала откажи в просьбе и посмотри на реакцию. Ключей два.',({show,keysOf,done,lose})=>{
+ let a=shuffle([['Покажешь переписку?','Тебе что, есть что скрывать?',false],['Поговорим?','Конечно, давай в другой раз.',true],['Останешься ещё?','Понимаю. Доброй дороги!',true],['Дай ключи.','После всего, что я для тебя сделал?',false]]),n=0
+ function draw(){let [s,r,k]=a.pop();show('«'+s+'»','Ключей · '+(2-n));keysOf(['Сегодня нет'],()=>{show('«'+r+'»','Ответ на отказ');keysOf(['Оставить за порогом','Дать ключ'],i=>{if(Boolean(i)!==k)return lose(k?'Твой отказ приняли спокойно.':'В ответ на отказ прозвучало давление.');n+=i;if(!a.length)return done('Дверь открывается с твоего согласия.');draw()})},1)}draw()
+})
+
+song(58,'Дежурный свет','Передавай свет между двумя окнами до рассвета.','Искра летит от окна к окну. Подхвати её у подсвеченного края. После каждого перелёта ночь ускоряется.',({show,keysOf,loop,done,lose,svg,orb,bar})=>{
+ let n=0,x=0,k=0,time=0;keysOf(['Левое окно','Правое окно'],i=>{if(i!==1-n%2||x<.77)return lose('Окно открылось раньше времени.');k=time;x=0;if(++n===6)return done('Уже рассвет. Оба окна всё ещё горят.')})
+ loop(t=>{time=t;x=(t-k)/(2.9-n*.22);if(x>1.08)return lose('Окно погасло.');show(svg(bar(n%2?0:242,78,'#ffd49d55')+orb(16+288*(n%2?1-x:x),58,10,'#ffc980')),'Перелёты · '+n+' / 6',x>=.77?'Сейчас!':'Следи за искрой')})
+})
+
+song(57,'Свет в осколках','Собери луч из разбитых зеркал.','Поворачивай зеркала на пути луча от левого края к солнцу справа внизу. Луч меняет направление на каждом зеркале.',({show,grid,done,walk,adjacent,keys})=>{
+ let m={2:0,6:1,5:0,13:0};function draw(){let p=0,d=1,path=[];while(p>=0&&p<16&&!path.includes(p)){path.push(p);if(p===15&&d===1)return done('В осколках появился рассвет.');if(p in m)d=(m[p]?[3,2,1,0]:[1,0,3,2])[d];let q=walk(p,d,4);if(!adjacent(p,q,4))break;p=q}
+ show('→　　☀','Длина луча · '+path.length,'Коснись наклонной черты.');grid(16,4,i=>i===0?'→':i===15?'☀':i in m?(m[i]?'╲':'╱'):path.includes(i)?'✦':'·',i=>{if(i in m){m[i]^=1;draw()}})
+ for(const [j,z] of path.entries()){
+ const cell=keys.children[z],before=path[j-1],next=j+1<path.length?path[j+1]:z+[-4,1,4,-1][d]
+ if(z!==15)cell.innerHTML+=vector([before===undefined?-1:before-z,next-z].map(delta=>({1:'M24 24H48','-1':'M24 24H0',4:'M24 24V48','-4':'M24 24V0'})[delta]).filter(Boolean).map(d=>stroke(d,'#fff7ad',3)).join(''),48,48,'ray')
+ }}draw()
+})
+
+song(56,'Снова жив','Постепенно раскачай маятник уставшего утра.','Подтолкни маятник в нижней точке четыре раза. Двойной толчок в одном проходе не считается.',({show,loop,svg,orb,keysOf,done})=>{
+ let x=0,n=0,c=-1,phase=0;keysOf(['Подтолкнуть'],()=>{if(c===phase)return;c=phase;if(Math.abs(x)<.32){if(++n===4)done('Утро снова набрало ход.')}else n=Math.max(0,n-1)},1)
+ loop(t=>{let a=t*1.7;phase=Math.floor(a/Math.PI);x=Math.cos(a);let xx=160+x*(32+n*22),yy=101-45*x*x;show(svg('<path d="M160 4L'+xx+' '+yy+'" stroke="#fff9" stroke-width="2"/>'+orb(xx,yy,11,Math.abs(x)<.32?'var(--ink)':'#ffd9b2')),'Энергия · '+n+' / 4',Math.abs(x)<.32?'Толкай!':'Жди нижней точки')})
+})
+
+song(55,'Между датами','Вмести целую жизнь в короткую черту.','Размести подряд четыре периода без перекрытий. Нажми первую клетку каждого периода. Золотая отметка должна попасть в середину трёхлетнего путешествия.',({show,grid,done,lose,note})=>{
+ let a=Array(10).fill('·'),k=0,v=[2,3,1,4];function draw(){show(['Учёба','Путь','Встреча','Семья'][k]+' · '+v[k],'Год со звездой · 4','Участок идёт вправо, затем переходит на следующую строку.')
+ grid(10,5,i=>a[i]==='·'&&i===3?'★':a[i],i=>{if(i+v[k]>10||a.slice(i,i+v[k]).some(j=>j!=='·'))return note('Здесь период не поместится.');if(k===1&&i!==2)return note('Год со звездой должен быть в середине пути.');if(k!==1&&i<=4&&i+v[k]>2)return note('Здесь пройдёт путешествие.');a.fill(['У','П','В','С'][k],i,i+v[k]);if(++k===4)return done('На короткой черте уместилась целая история.');if(!a.join('').includes('·'.repeat(v[k])))return lose('Остались разрозненные годы.');draw()})}draw()
+})
+
+song(54,'Внутренний голос','Сохрани своё слово, пока вокруг гремят двери.','Дверь каждый раз сдвигает буквы вправо. Выбирай по порядку буквы «ВОЛЯ». После каждого выбора оставшиеся буквы сдвинутся.',({show,keysOf,done,lose})=>{
+ let a=shuffle([...'ВОЛЯШУМ']),s='';function draw(){show(s+'·'.repeat(4-s.length),'Собери слово «ВОЛЯ»');keysOf(a,i=>{if(a[i]!=='ВОЛЯ'[s.length])return lose('Шум перебил голос.');s+=a.splice(i,1)[0];if(s==='ВОЛЯ')return done('Слово осталось с тобой.');a.unshift(a.pop());draw()},4)}draw()
+})
+
+song(53,'Снег на ладонях','Донеси снежинку до огня, пока она не растаяла.','Двигай снежинку из угла на огонёк. Каждый шаг по тёплой клетке стоит две единицы холода. По снегу — одну.',({show,grid,done,lose,adjacent})=>{
+ let x=0,cold=7;const hot=[1,2,5,7,8,13]
+ function draw(){show('❄　'+cold,'Дойди до огня · можно потратить последнюю единицу');grid(16,4,i=>i===x?'❄':i===15?'🔥':hot.includes(i)?'☀':'·',i=>{if(!adjacent(x,i,4))return;x=i;cold-=hot.includes(i)?2:1;if(i===15&&cold>=0)return done('В ладонях на секунду встретились снег и огонь.');if(cold<=0)return lose('Снег растаял. Ищи более холодную дорожку.');draw()})}draw()
+})
+
+song(52,'Два крыла','Верни равновесие ангелу в полутёмном баре.','На левом крыле четыре пера, на правом одно. Подними оба ровно до шести. Каждое решение меняет вес крыльев.',({show,keysOf,done,lose})=>{
+ let l=4,r=1,n=6;function draw(){show('🪽 '+l+'　·　'+r+' 🪽','Решений осталось · '+n);keysOf(['+2 слева, −1 справа','−1 слева, +2 справа','+1 обоим'],i=>{l+=[2,-1,1][i];r+=[-1,2,1][i];if(l===6&&r===6)return done('Оба крыла расправились.');if(!--n||l<0||r<0)return lose('Одно крыло перевесило.');draw()},1)}draw()
+})
+
+arrived('stories')
+</script>
+<script>
+song(51,'Ночной тыгыдык','Спаси чашки от кота, который уже приготовился прыгнуть.','Стрелка показывает направление следующего прыжка. Успей убрать чашку с места приземления. После каждого прыжка кот разгоняется.',({show,grid,done,lose,walk,dirs,adjacent,list,pick,after,keysOf})=>{
+ let x=4,k=0;function draw(){let d=pick([0,1,2,3].filter(i=>{let z=walk(x,i,3);return z>=0&&z<9&&adjacent(x,z,3)})),target=walk(x,d,3)
+ show('🐈　'+dirs[d],'Спасено · '+k+' / 8','Коснись чашки в одном шаге от кота.');grid(9,3,i=>i===x?'🐈':'☕',i=>{if(i!==target)return lose('Звон на кухне! Кот цел, чашка — вдребезги.');x=target;if(++k===8)return done('Все чашки целы. Кот уснул у тебя на коленях.');draw()})
+ after(3300-k*240,()=>lose('Кот прыгнул раньше.'))}show('🐈　☕','Ночь на кухне');keysOf(['Разбудить кота'],draw,1)
+})
+
+song(50,'Двойной пульс','Сведи два биения в одну волну.','Эталон сверху. Меняй частоту и сдвиг нижней волны. Совмести все пики с пунктиром.',({show,keysOf,done,svg,list})=>{
+ let f=1,s=2,target=3+rand(2),phase=rand(4);function draw(){function path(n,p,y,col){return '<polyline fill="none" stroke="'+col+'" stroke-width="3" '+(col==='#ffffff30'?'stroke-dasharray="4 4"':'')+' points="'+list(301,i=>(10+i)+','+(y-18*Math.sin(i*n*Math.PI/150+p*Math.PI/2))).join(' ')+'"/>'}
+ show(svg(path(target,phase,28,'#ffb0ac')+path(target,phase,86,'#ffffff30')+path(f,s,86,'var(--ink)')),'Частота '+f+' · сдвиг '+s,'Частота идёт от 1 до 5, сдвиг — от 0 до 3.')
+ keysOf(['Частота','Сдвиг'],i=>{if(i)s=(s+1)%4;else f=f%5+1;if(f===target&&s===phase)return done('Два пульса бьются в унисон.');draw()})}draw()
+})
+
+song(49,'Сквозь искры','Проведи свет через взлетающий огненный поток.','Нажимай «Импульс», чтобы подняться. Отпусти, чтобы снижаться. Пролети через пять просветов.',({show,keysOf,done,lose,svg,orb,loop,pick})=>{
+ let y=58,vy=0,x=310,n=0,gap=58,last=0,go=false;keysOf(['Импульс ↑'],()=>{go=true;vy=-63},1)
+ loop(t=>{const dt=t-last;last=t;if(go){vy+=108*dt;y+=vy*dt;x-=dt*(76+4*n);if(y<3||y>113||Math.abs(x-54)<13&&Math.abs(y-gap)>26)return lose('Искра погасла. Короткие импульсы удерживают высоту.');if(x<13){if(++n===5)return done('Ты вынес свет из пыли.');gap=pick([38,55,76]);x=310}}
+ show(svg(orb(54,y,5,'#fff797')+'<path d="M'+x+' 0V'+(gap-32)+'M'+x+' 116V'+(gap+32)+'" stroke="#fd9159" stroke-width="14" stroke-dasharray="5 3"/>'),'Просветы · '+n+' / 5',go?'Держись в воздухе':'Первый импульс запускает полёт')})
+})
+
+song(48,'Семейная плёнка','Склей немые кадры детства, юности и зрелости.','Кадры перепутаны. Одно касание разворачивает весь отрезок от начала до выбранного кадра. Собери жизнь по порядку.',({show,keysOf,done})=>{
+ const a=shuffle(['Мамины руки','Первый класс','Выпускной','Первая работа','Седина'].map((v,i)=>[v,i]));if(a[0][1]===0)a.reverse()
+ function draw(){show('◀　▣　▣　▣　▶','Хроника без звука','Разверни начало плёнки до нужного кадра.');keysOf(a.map(([v],i)=>i+1+'　'+v),i=>{a.unshift(...a.splice(0,i+1).reverse());if(a.every(([,k],j)=>k===j))return done('Плёнка идёт от маминых рук до первой седины.');draw()},1)}draw()
+})
+
+song(47,'Форточка','Выпусти мошек, не распахивая всё окно.','Стрелки создают сквозняк сразу для всех мошек. Выведи их через щель вверху по центру. У края они останавливаются.',({show,keysOf,done,dirs,list,walk,adjacent})=>{
+ let a=[5,14,21,23];function draw(){show('<div class="map">'+list(25,i=>'<span>'+(a.includes(i)?'✣':i===2?'↑':'·')+'</span>').join('')+'</div>','В комнате · '+a.length);keysOf(dirs,i=>{a=a.map(x=>{let y=walk(x,i,5);if(x===2&&!i)return -1;return y>=0&&y<25&&adjacent(x,y,5)?y:x}).filter(x=>x>=0);if(!a.length)return done('Окно свободно. Чай ещё не совсем остыл.');draw()},4)}draw()
+})
+
+song(46,'Билет в Майами','Пляж и блины или подушка и кот? Раздели сон и утро.','Отправляй детали из песни в сон или в комнату, где проснулся герой. Собери всю картину.',({show,keysOf,done,lose})=>{
+ let a=shuffle(['Шляпа с полями','Пляж','Чай с блинами','Верхний этаж','Кот','Подушка','Простыня'].map((s,i)=>[s,Number(i>3)]));function draw(){let [s,v]=a.pop();show(s,'Деталь '+(7-a.length)+' / 7');keysOf(['Сон','Утро'],j=>{if(j!==v)return lose(v?'Это осталось рядом после пробуждения.':'Эту деталь герой видел во сне.');if(!a.length)return done('Вместо Майами рядом мурлычет кот.');draw()})}draw()
+})
+
+song(45,'Следы под снегом','Проведи Цуцика от фонаря до тёплого дома.','Он идёт за тобой только по свежим следам. Проложи смежный путь от фонаря до дома, обходя сугробы. Не наступай на старые следы.',({show,grid,done,lose,adjacent,list})=>{
+ let path=[0],snow=[2,5,8,11,13,15,21],x=0;function draw(){show('🏮　🐕　⌂','Следов · '+path.length,'Дом в правом нижнем углу.');grid(25,5,i=>i===x?'🐕':i===24?'🏠':snow.includes(i)?'❄':path.includes(i)?'🐾':'·',i=>{if(!adjacent(x,i,5)||path.includes(i)||snow.includes(i))return;x=i;path.push(i);if(x===24)return done('Под фонарём остались только следы. Цуцик дома.');if(!list(25,j=>j).some(j=>adjacent(x,j,5)&&!path.includes(j)&&!snow.includes(j)))return lose('Сугробы замкнули путь.');draw()})}draw()
+})
+
+song(44,'Гирлянда','Зажги ёлку, не перегрузив ветви.','Распредели шесть ламп по трём веткам. На каждой должно быть ровно семь единиц света. Числа идут по порядку.',({show,keysOf,done,lose})=>{
+ let a=[0,0,0],v=shuffle([1,2,3,4,5,6]);function draw(){show('🎄　'+a.join('　·　'),'Лампа · '+v[0],'Далее '+(v.slice(1).join(' → ')||'куранты'));keysOf(['Верх','Середина','Низ'],i=>{a[i]+=v.shift();if(a[i]>7)return lose('Ветка перегружена. Ищи пары с суммой семь.');if(!v.length)return done('Гирлянда сияет от макушки до пола.');draw()},3)}draw()
+})
+
+song(43,'Старая частота','Поймай далёкую мелодию по двум ручкам приёмника.','Грубая ручка меняет частоту на 1, тонкая на 0,1. Чем ближе потерянный голос, тем сильнее сигнал.',({show,keysOf,done,svg,bar,pick})=>{
+ let x=940,target=pick([913,928,956,973,981]);function draw(){let power=100-Math.abs(x-target);show(svg(bar(10,300,'#ffffff25')+bar(10,power*3)),'Частота '+(x/10).toFixed(1)+' МГц · сигнал '+power+'%');keysOf(['−1','−0,1','+0,1','+1'],i=>{x=Math.max(900,Math.min(990,x+[-10,-1,1,10][i]));if(x===target)return done('Поймал знакомый голос на '+(x/10).toFixed(1)+' МГц.');draw()},4)}draw()
+})
+
+song(42,'На дне','Перелей горечь между двумя чашами.','Большая чаша вмещает пять мер, малая — три. Оставь ровно четыре в большой. Переливать можно до края или до пустого дна.',({show,keysOf,done})=>{
+ let a=0,b=0;function draw(){show(a+' / 5　　'+b+' / 3','Отмерь четыре');keysOf(['Наполнить 5','Наполнить 3','5 → 3','3 → 5','Вылить 5','Вылить 3'],i=>{let x=Math.min(a,3-b),y=Math.min(b,5-a);[a,b]=[[5,b],[a,3],[a-x,b+x],[a+y,b-y],[0,b],[a,0]][i];if(a===4)return done('Чаша больше не полна до краёв.');draw()})}draw()
+})
+
+arrived('stories')
+</script>
+<script>
+song(41,'Ещё один шаг','Ступай по числам, которые указывают длину шага.','Из первой клетки доберись точно до финиша. Прыгай на указанное число делений вперёд или назад. Есть семь ходов.',({show,keysOf,done,lose})=>{
+ let x=0,n=7,a=[2,2,3,1,4,2,3,3,0]
+ function draw(){show(a.map((v,i)=>x===i?'['+v+']':v||'⚑').join(' '),'Ходов · '+n);keysOf([x>=a[x]?'← Назад':null,x+a[x]<=8?'Вперёд →':null],i=>{x+=(i?1:-1)*a[x];if(x===8)return done('Шаг назад тоже оказался частью пути.');if(!--n)return lose('После двух прыжков вперёд сделай шаг назад.');draw()})}draw()
+})
+
+song(40,'Танец до зари','Выучи зеркальные шаги партнёра.','Повтори показанную связку по порядку. Лево и право меняются местами, шаг вперёд и назад остаётся тем же.',({show,keysOf,done,lose,dirs,list})=>{
+ let a=list(8,i=>i?rand(4):1),n=0;function draw(){show(a.map((x,i)=>i<n?'·':dirs[x]).join(' '),'Шаг '+(n+1)+' / 8');keysOf(dirs,i=>{if(i!==[0,3,2,1][a[n]])return lose('Вы наступили друг другу на ноги.');if(++n===a.length)return done('Восемь шагов в такт. За окном уже светает.');draw()},4)}draw()
+})
+
+song(39,'Доза света','Соблазн даёт силы сразу, но оставляет след.','Пройди шесть кварталов. Не дай силам упасть до нуля, а яду подняться до шести. Тёмная улица отнимает две силы и один яд. Неон даёт три силы и три яда.',({show,keysOf,done,lose})=>{
+ let e=5,p=0,n=0;function draw(){show('Силы '+e+'　Яд '+p,'Пройдено · '+n+' / 6');keysOf(['Тёмная улица','Неон'],i=>{e+=i?3:-2;p=Math.max(0,p+(i?3:-1));if(e<=0||p>=6)return lose(e<=0?'Город забрал последние силы.':'Слишком много неона.');if(++n===6)return done('Ты вышел из города до того, как погасли огни.');draw()})}draw()
+})
+
+song(37,'Ещё пять минут','Отвоюй выходной у будильников.','Отключи все будильники. Каждый звонит в свой час. Нажимай только на звенящий, пока не наступил полдень.',({show,grid,loop,done,lose,list,pick})=>{
+ let a=list(9,i=>i),k=-1,last=-1;loop(t=>{if(t>=18)return lose('Уже полдень. Осталось звонков · '+a.length);if(Math.floor(t/1.5)===last)return;last=Math.floor(t/1.5);k=pick(a);draw()})
+ function draw(){show('⏰　'+(8+Math.floor(last/3))+':'+['00','20','40'][last%3],'Осталось · '+a.length);grid(9,3,i=>!a.includes(i)?null:i===k?'🔔':'·',i=>{if(i!==k)return;a.splice(a.indexOf(i),1);if(!a.length)return done('В доме тихо. Выходной твой.');k=-1;draw()})}
+})
+
+song(36,'Когда рак свистнет','Останови время в тот самый невозможный момент.','Зафиксируй три барабана на сочетании «Рак · Гора · Свист». Нажимай на барабан, когда нужно его остановить. Ещё одно нажатие запустит его снова.',({show,keysOf,done,loop})=>{
+ const reels=[['Рак','Щука','Кот'],['Луг','Мост','Гора','Море'],['Стук','Свист','Шёпот','Шорох','Звон']],locked=[false,false,false],a=[1,0,3]
+ keysOf(['Кто','Где','Звук'],(i,b)=>{locked[i]=!locked[i];b.textContent=(locked[i]?'✓ ':'')+['Кто','Где','Звук'][i];if(locked.every(Boolean)&&a.join()==='0,2,1')done('Рак на горе свистнул. Что теперь делать с «никогда»?')},3)
+ loop(t=>{a.forEach((v,i)=>{if(!locked[i])a[i]=(i+1+Math.floor(t/(1.1-.12*i)))%reels[i].length});show(a.map((x,i)=>reels[i][x]).join(' · '),'Рак · Гора · Свист',locked.every(Boolean)?'Запусти неверные барабаны заново.':'Остановлено · '+locked.filter(Boolean).length+' / 3')})
+})
+
+song(35,'Билет в тишину','Построй путь от города к себе через далёкие места.','Собери цепочку билетов от вокзала к тишине. Нужно увидеть и океан, и вулкан. В запасе 8 часов.',({show,keysOf,done,lose})=>{
+ let loc='Вокзал',time=8,visited=[];const routes={'Вокзал':[['Порт',2],['Вулкан',4]],'Порт':[['Океан',1],['Вулкан',3]],'Океан':[['Вулкан',3],['Тишина',2]],'Вулкан':[['Океан',3],['Тишина',2]]}
+ function draw(){show(loc,'Осталось · '+time+' ч',visited.join(' → '));let opts=routes[loc];keysOf(opts.map(([s,h])=>s+' · '+h+' ч'),i=>{let [s,h]=opts[i];time-=h;visited.push(loc);loc=s;if(time<0)return lose('Поезд ушёл. Путь через порт короче.');if(loc==='Тишина')return visited.includes('Вулкан')&&visited.includes('Океан')?done('За шумом океана и гулом вулкана наконец тишина.'):lose('Ты пропустил часть маршрута.');draw()})}draw()
+})
+
+song(34,'Земной путь','Проведи ежа под ветками, не отрываясь от земли.','Камни переползай, перед лисой сворачивайся. Свернуться дважды подряд нельзя. На полянке можно отдохнуть.',({show,keysOf,done,lose})=>{
+ let a=['🌿','🪨','🦊','🌿','🦊','🪨','🌿','🦊'],rest=true;function draw(){show('🦔　'+a.slice(0,3).join('　'),'Впереди · '+a.length,'Ближайшее препятствие слева.')
+ keysOf(['Ползти',rest?'Свернуться':null,'Отдохнуть'],i=>{let x=a.shift();if((x==='🦊'&&i!==1)||(x==='🪨'&&i!==0)||(i===2&&x!=='🌿'))return lose('На этом участке нужен другой манёвр.');if(i)rest=i===2;if(!a.length)return done('До леса добрался своим ходом. Крылья не понадобились.');draw()},3)}draw()
+})
+
+song(33,'День сурка','Обычный день повторяется. Ночью она забирает часть воспоминания.','Запомни вечерний порядок. На каждом новом круге одно действие исчезает. Назови его, чтобы вернуть осколок мечты.',({show,keysOf,done,lose,after})=>{
+ let a=['Работа','Магазин','Ужин','Компьютер','Зубная щётка'],n=0
+ function draw(){keysOf([],()=>{});show(a.join(' · '),'День '+(n+1)+' · запомни подробности');after(3500,()=>{let x=a.splice(rand(a.length),1)[0];show(a.join(' · '),'Ночь · чего теперь нет?');const choices=shuffle([...a,x]);keysOf(choices,i=>{if(choices[i]!==x)return lose('Ночью исчезло «'+x+'».');if(++n===3)return done('Ты заметил, что забирает ночь. Осколки снова вместе.');draw()})})}draw()
+})
+
+song(32,'Внезапное «Ах»','Заметь редкий момент среди будней.','Только на «Ах» нажми кнопку. Дождись трёх таких мгновений. Ложное нажатие или пропуск прерывает серию.',({show,keysOf,done,lose,after,pick})=>{
+ let n=0,ready=false;function next(){ready=false;show(pick(['Будильник','Остановка','Планёрка','Очередь','Лифт']),'Поймано · '+n+' / 3');after(800+rand(2200),()=>{ready=true;show('Ах!','Сейчас');after(980,()=>lose('Момент ушёл.'))})}
+ keysOf(['Поймать'],()=>{if(!ready)return lose('Слишком рано.');if(++n===3)return done('Даже в буднях нашлось три «Ах».');next()},1);next()
+})
+
+song(31,'Глазами ребёнка','Дорисуй второе крыло бабочки по клеткам.','Левое крыло готово. Зажги справа его зеркальную копию. Середина — тело бабочки.',({show,grid,done,list})=>{
+ let a=[1,0,1,1,0,1,1,1,1,0],b=list(10,()=>0);function draw(){show('✧　🦋　✧','Совпадений · '+a.filter((x,i)=>x===b[i]).length+' / 10')
+ grid(25,5,i=>{let r=Math.floor(i/5)*2,c=i%5;return c===2?'│':c<2?(a[r+c]?'◆':'·'):(b[r+4-c]?'◆':'○')},i=>{if(i%5<3)return;let j=Math.floor(i/5)*2+4-i%5;b[j]=1-b[j];if(b.join()===a.join())return done('Бабочка расправила оба крыла.');draw()})}draw()
+})
+
+arrived('stories')
+</script>
+<script>
+song(30,'Сохранить имена','Верни выцветшие буквы в памятную надпись.','У каждой строки остался след. Вставь пропущенные буквы по порядку. Ошибку можно исправить.',({show,keysOf,done,note})=>{
+ let letters=shuffle(['А','Я','Е','М','И']),s='П·М·ТЬ  О  Н·Х  Б·СС·ЕРТНА',n=0,target='АЯИЕМ'
+ function draw(){show(s,'Восстановлено · '+n+' / 5');keysOf(letters,i=>{if(letters[i]!==target[n])return note('Посмотри на первую пустую позицию.');s=s.replace('·',letters[i]);letters.splice(i,1);if(++n===5)return done('Память о них бессмертна.');draw()},Math.min(5,letters.length))}draw()
+})
+
+song(29,'Созвездие грёз','Нарисуй созвездие одним росчерком.','Начни с любой звезды. Пройди каждую линию ровно один раз. Уже пройденные линии тускнеют.',({show,keysOf,done,lose,note,svg,orb})=>{
+ const p=[[60,102],[60,45],[160,12],[260,45],[260,102]],edges=['01','12','23','34','04','13','03','14'];let x=-1,used=[]
+ function draw(){show(svg(edges.map(e=>{let [a,b]=e.split('');return '<path d="M'+p[a]+'L'+p[b]+'" stroke="'+(used.includes(e)?'#ffffff20':'#d7c6ff')+'" stroke-width="2"/>'}).join('')+p.map(([a,b],i)=>orb(a,b,11,i===x?'#ffd36a':'#d3c7ff')+'<text x="'+a+'" y="'+(b+5)+'" text-anchor="middle" font-size="14">'+(i+1)+'</text>').join('')),'Линии · '+used.length+' / 8')
+ keysOf([1,2,3,4,5],i=>{if(x!==-1){let e=[x,i].sort().join('');if(!edges.includes(e)||used.includes(e))return note('Здесь нет свободной линии.');used.push(e)}x=i;if(used.length===8)return done('Все звёзды соединены одной нитью.');if(!edges.some(e=>!used.includes(e)&&e.includes(x)))return lose('Тупик. Начни с нижней звезды.');draw()},5)}draw()
+})
+
+song(28,'Бам / бук','Отвечай на слоги барабанщика.','Барабанщик показывает первую половину. Добавляй противоположный слог. В двойном такте повтори его вместо ответа.',({show,keysOf,done,lose})=>{
+ let n=0;function draw(){let b=rand(2),echo=n%3===2;show(['БАМ','БУК'][b]+(echo?' × 2':' → ?'),'Такт '+(n+1)+' / 10',echo?'Двойной · повтори':'Обычный · дополни')
+ keysOf(['БАМ','БУК'],i=>{if((b===i)!==echo)return lose('Сбился ритм на такте '+(n+1)+'.');if(++n===10)return done('Бамбук! Десять тактов без ошибки.');draw()})}draw()
+})
+
+song(27,'Бит без слов','Сыграй партию ударных поверх оригинала.','Касайся площадки, когда падающие ноты пересекают белую черту. Попади хотя бы в 7 из 10 ударов.',({show,keysOf,loop,done,lose,svg,orb})=>{
+ const beats=[1.68,3.15,4.37,6.51,8.05,10.04,11.67,13.37,16.8,18.08]
+ let hit=new Set(),offset=0,now=0,feedback='',until=0
+ keysOf(['Удар'],()=>{const j=beats.findIndex((b,i)=>!hit.has(i)&&Math.abs(b-now)<.23);if(j>=0)hit.add(j);feedback=j>=0?'В такт!':'Мимо';until=now+.46},1)
+ loop(t=>{if(audio&&!audio.paused&&audio.readyState>=2)offset=audio.currentTime-t;now=t+offset
+ if(now>18.5)return hit.size>=7?done('Твоя партия · '+hit.size+' из 10.'):lose('Попаданий · '+hit.size+'. Смотри на черту.')
+ show(svg('<path d="M25 92H295" stroke="white" stroke-width="2"/>'+beats.map((b,i)=>hit.has(i)?'':orb(160,92+(now-b)*66,10)).join('')),'Попадания · '+hit.size+' / 10',now<until?feedback:'Лови ноту на линии')})
+})
+
+song(26,'На краю','Удержи две искры на одной орбите.','Внешняя искра движется сама. Подгони внутреннюю по углу и нажми «Вместе». Поймай три совпадения.',({show,keysOf,loop,done,svg,orb})=>{
+ let a=0,b=0,n=0,cool=0,time=0;keysOf(['−30°','Вместе','+30°'],i=>{if(i!==1)a+=(i-1)*Math.PI/6;else if(time>cool){if(Math.cos(a-b)>.93){cool=time+1.5;if(++n===3)done('Обе искры движутся вместе.')}else n=0}},3)
+ loop(t=>{time=t;b=t*(1.15+n*.16);show(svg([35,51].map(r=>'<circle cx="160" cy="58" r="'+r+'" stroke="#ffffff55" fill="none"/>').join('')+orb(160+35*Math.cos(a),58+35*Math.sin(a))+orb(160+51*Math.cos(b),58+51*Math.sin(b),6,'#ff986d')),'Совпадения · '+n+' / 3',time<cool?'Попадание':Math.cos(a-b)>.93?'Вместе!':'Совмести углы')})
+})
+
+song(25,'Огонь до рассвета','Сбереги пламя на ночном переходе.','Ветер отнимает деления у огня. Трижды можно прикрыть его ладонью, дважды — добавить по два деления. Продержись шесть привалов.',({show,keysOf,done,lose})=>{
+ let a=shuffle([1,1,2,2,3,3]),f=4,s=3,b=2;function draw(){let v=a.shift();show('🔥 '+f+'　　Ветер −'+v,'Следом · '+(a.join(' · ')||'рассвет'))
+ keysOf(['Идти',s?'Прикрыть · '+s:null,b?'Добавить · '+b:null],i=>{if(i===1)s--;else{if(i===2){b--;f+=2}f-=v}if(f<=0)return lose('Пламя погасло. Прикрой его от сильных порывов.');if(!a.length)return done('Пламя встречает рассвет вместе с вами.');draw()},3)}draw()
+})
+
+song(24,'Одно движение','Две фигуры движутся зеркально. Встреться в центре.','Стрелки ведут белую точку. Золотая идёт в обратную сторону. Стены останавливают каждую отдельно.',({show,grid,keysOf,done,dirs,walk,adjacent,list})=>{
+ let a=0,b=24;const wall=[2,6,8,16,18,22]
+ function draw(){show('<div class="map">'+list(25,i=>'<span>'+(i===a?'⚪':i===b?'🟡':wall.includes(i)?'■':i===12?'♡':'·')+'</span>').join('')+'</div>','Общая цель · ♡')
+ keysOf(dirs,i=>{function go(x,d){let y=walk(x,d,5);return y>=0&&y<25&&adjacent(x,y,5)&&!wall.includes(y)?y:x}a=go(a,i);b=go(b,(i+2)%4);if(a===12&&b===12)return done('Два пути сошлись в одной точке.');draw()},4)}draw()
+})
+
+song(23,'Свободный вечер','Умести собственные желания в один вечер.','Заполни ровно 180 минут. Оставь время и на компанию, и на себя. Повторное касание отменяет выбор.',({show,keysOf,done,sum})=>{
+ const a=[['Двор',75],['Кино с друзьями',120],['Йога',45],['Наушники',60],['Прогулка',30]];let set=new Set()
+ function draw(){let v=sum([...set].map(i=>a[i][1]));show((180-v)+' мин','До полуночи','Первые два занятия — с друзьями. Остальные — свои.')
+ keysOf(a.map(([s,d],i)=>(set.has(i)?'✓ ':'')+s+' · '+d),i=>{set.has(i)?set.delete(i):set.add(i);if(sum([...set].map(j=>a[j][1]))===180&&[...set].some(j=>j<2)&&[...set].some(j=>j>=2))return done('У этого вечера есть место и для тебя.');draw()})}draw()
+})
+
+song(22,'Между льдинами','Пролети сквозь ночной пролив.','Светлая точка летит вверх. В каждом ряду есть один просвет. Меняй полосу до столкновения.',({show,keysOf,done,lose,loop,svg,orb,list})=>{
+ let lane=1,k=0,gap=rand(3),last=0;keysOf(['Лево','Центр','Право'],i=>lane=i,3)
+ loop(t=>{let y=(t-last)*42;if(y>=93){if(gap!==lane)return lose('Путь преградила льдина.');if(++k===7)return done('Сны и льдины остались позади.');last=t;gap=(gap+1+rand(2))%3;y=0}
+ show(svg(list(3,i=>i===gap?'':'<rect x="'+(10+i*103)+'" y="'+y+'" width="95" height="14" rx="5" fill="#b9eaff"/>').join('')+orb(57+lane*103,104)), 'Проливы · '+k+' / 7')})
+})
+
+song(21,'Химия или полёт','Уравновесь земное притяжение и ощущение полёта.','Сердце должно оказаться на высоте 7 с запасом сил 3. Полёт тратит силы, пауза возвращает их и опускает на один этаж.',({show,keysOf,done,lose,svg,orb})=>{
+ let h=0,e=5,n=0;function draw(){show(svg(orb(160,104-h*10,10)+orb(190,34,4,'white')),'Высота '+h+' / 7 · силы '+e+' / 3','Осталось ходов · '+(8-n));keysOf([e&&h<=8?'Взлететь +2':null,h>0?'Пауза −1':null],i=>{h+=i?-1:2;e+=i?2:-1;if(h===7&&e===3)return done('Паришь и всё ещё чувствуешь землю.');if(++n===8)return lose('Попробуй четыре взлёта и одну паузу.');draw()})}draw()
+})
+
+arrived('stories')
+</script>
+<script>
+song(20,'Сыквенный ток','Поменяй украденные согласные местами.','Выбери два перепутанных начала слов, чтобы вернуть обычный смысл трём оговоркам из песни.',({show,keysOf,done,note})=>{
+ const rounds=[[['С','Т'],['ЫКВЕННЫЙ ','ОК']], [['ФИЛ','КУР'],['ЕЙНОЕ ','Е']], [['С','КЛ'],['ОНИТ В ','ОН']]]
+ let k=0;function draw(){let [heads,ends]=rounds[k],p=-1;show(heads[0]+ends[0]+heads[1]+ends[1],'Оговорка '+(k+1)+' / 3','Поменяй начала слов.');keysOf(shuffle([...heads,...ends]),(j,b)=>{if(!heads.includes(b.textContent))return note('Нужны начала обоих слов.');if(p===j)return;if(p<0){p=j;b.disabled=true;return}const result=k===1?'КУРИНОЕ ФИЛЕ':heads[1]+ends[0]+heads[0]+ends[1];if(++k===3)return done(result+' — теперь можно спать.');draw();note('Получилось «'+result+'».')},2)}draw()
+})
+
+song(19,'Просвет','Верни небу цвет за металлической пеленой.','Сдвигай три створки. Первая тянет вторую, вторая — третью. Совмести все просветы в центре, на отметке 3.',({show,keysOf,done,svg,bar,orb})=>{
+ let a=[0,2,4];function draw(){show(svg(a.map((x,i)=>'<g transform="translate(0,'+((i-1)*32)+')">'+bar(10,300,'#b2c3d74a')+orb(40+60*x,58,11,x===2?'var(--ink)':'#9ddaff')+'</g>').join('')),a.map(x=>x+1).join('　·　'),'После пятой отметки снова первая.')
+ keysOf(['I + II','II + III','III'],i=>{a[i]=(a[i]+1)%5;if(i<2)a[i+1]=(a[i+1]+1)%5;if(a.every(x=>x===2))return done('Сквозь сталь снова видно небо.');draw()},3)}draw()
+})
+
+song(17,'Последний перрон','Отпусти уходящий поезд, сохранив тёплые мгновения.','Оставь три воспоминания на пять мест. Поезд забирает всё остальное. Порядок нельзя менять.',({show,keysOf,done,lose})=>{
+ let a=[['Запах чая',1],['Длинный спор',4],['Смешной снимок',2],['Целый вокзал',5],['Тепло руки',2]],p=5,n=0
+ function draw(){let [s,v]=a.shift();show(s+' · '+v,'Мест '+p+' · сохранено '+n+' / 3','Впереди ещё '+a.length);keysOf([p>=v?'Оставить':null,'Отпустить'],i=>{if(!i){p-=v;n++}if(n===3)return done('Поезд ушёл. Три тёплых мгновения остались.');if(!a.length)return lose('В памяти не хватило места для трёх мгновений.');draw()})}draw()
+})
+
+song(16,'Синий кот','В бреду всё в комнате вдруг пошло наоборот.','Считай охотников и собак. Синий кот меняет правило — при нём выбирай тех, кого меньше. Без него выбирай большинство.',({show,keysOf,done,lose,list})=>{
+ let k=0;function draw(){let cat=k%2===1||k===4,n=1+rand(4),m=5-n;show(shuffle([...list(n,()=>'🧔'),...list(m,()=>'🐕'),...(cat?['🐈‍⬛']:[])]).join(' ').replace('🐈‍⬛','<span style="color:#65baff">СИНИЙ КОТ</span>'),'Видение '+(k+1)+' / 6')
+ keysOf(['Охотники','Собаки'],j=>{if((j===0)!==((n>m)!==cat))return lose('Охотников '+n+', собак '+m+'. '+(cat?'Кот всё перевернул.':'Кота не было.'));if(++k===6)return done('Комната снова пуста. Кот умывается как обычно.');draw()})}draw()
+})
+
+song(15,'Вдох и тишина','Поймай паузу между вдохом и выдохом.','На вдохе круг растёт. Нажми в момент, когда он замер. Затем поймай паузу на выдохе. Три точные паузы подряд.',({show,keysOf,done,loop,svg,orb,note})=>{
+ let count=0,last=-1,phase=0,k=0
+ keysOf(['Поймать паузу'],()=>{if(k===last)return;if(phase<2){count=0;return note('Круг ещё движется.')}last=k;if(++count===3)return done('Ты услышал тишину между звуками.');note('Есть. Жди следующую паузу.')},1)
+ loop(t=>{k=Math.floor(t/3);phase=t%3;const v=Math.min(1,phase/2);show(svg(orb(160,58,50,'#ffffff14')+orb(160,58,12+36*(k%2?1-v:v),phase>=2?'var(--ink)':'#97a9e3')),'Паузы · '+count+' / 3',phase>=2?(last===k?'Есть!':'Сейчас'):(k%2?'Выдох':'Вдох'))})
+})
+
+song(14,'Ближний свет','Дойди домой по дороге, которую видно на один шаг.','Начни в левом верхнем углу. Иди по светлым соседним клеткам к дому. В тупике можно вернуться.',({show,grid,done,adjacent})=>{
+ let x=0,seen=new Set();function draw(){show('☾　　⌂','До дома минимум шагов · '+(8-x%5-Math.floor(x/5)));grid(25,5,i=>i===x?'●':i===24?'⌂':adjacent(i,x,5)||seen.has(i)?[2,5,7,9,13,16,19,21].includes(i)?'×':'✧':'·',i=>{if(!adjacent(i,x,5)||[2,5,7,9,13,16,19,21].includes(i))return;seen.add(x);x=i;if(x===24)return done('У порога горит свет.');draw()})}draw()
+})
+
+song(13,'Под позолотой','За красивой витриной прячется настоящий поступок.','У тебя две проверки на три обещания. Раскрой, кто помог без выгоды, и выбери его.',({show,keysOf,done,lose,note})=>{
+ const a=shuffle([['Цветы','Счёт за букет прислали тебе.'],['Стихи','Эти строки разосланы всем подряд.'],['Молчание','Всю ночь ждал с тобой в приёмном покое.']]);let seen=[]
+ function draw(){show(seen.map(i=>a[i].join(' · ')).join('<br>')||'Три знака внимания','Проверок осталось · '+(2-seen.length))
+ keysOf(a.map(([v],i)=>seen.includes(i)||seen.length===2?null:'Проверить · '+v).concat(a.map(([v])=>'Выбрать · '+v)),i=>{if(i<3){seen.push(i);draw()}else if(a[i-3][0]==='Молчание')done('Рядом остался тот, кто ничего не обещал.');else lose(a[i-3][1])},3)}draw()
+})
+
+song(12,'Антон на линии','Распознай звонки с обещанием миллиона.','Не пропусти обычные звонки. Оцени, что просит собеседник, даже если на экране знакомое имя.',({show,keysOf,done,lose})=>{
+ let a=shuffle([['Антон','Вам миллион! Продиктуйте ПИН.',0],['Мама','Назови код из банковского сообщения.',0],['Антон','Я у подъезда. Спустишься?',1],['Друг','Переведи на чужую карту, потом объясню.',0],['Брат','Во сколько приходить на ужин?',1]])
+ function draw(){let [s,m,k]=a.pop();show('«'+m+'»','На экране · '+s,'Ещё звонков после этого · '+a.length);keysOf(['Сбросить','Продолжить'],i=>{if(i!==k)return lose(k?'Разговор был обычным.':'Знакомое имя не гарантирует, кто звонит.');if(!a.length)return done('Антон всё ещё обещает миллион. Телефон уже в кармане.');draw()})}draw()
+})
+
+song(11,'Город засыпает','Погаси окна до появления луны.','Каждое окно переключает свой свет и свет соседей по вертикали и горизонтали. Погаси весь дом.',({show,grid,done,adjacent,list})=>{
+ let a=list(9,()=>false);function flip(k){a=a.map((v,i)=>i===k||adjacent(k,i,3)?!v:v)}
+ shuffle(list(9,i=>i)).slice(0,3).forEach(flip)
+ function draw(){show('☾　'+a.filter(Boolean).length+' окон','Тихий час');grid(9,3,i=>a[i]?'🟨':'▪',i=>{flip(i);if(!a.some(Boolean))return done('Город уснул. В окне осталась луна.');draw()})}draw()
+})
+
+song(10,'Листопад','Поймай осенние листья между порывами ветра.','Двигай корзину под золотой лист. Поймай пять. Три промаха завершат осень.',({show,keysOf,done,lose,loop,svg,orb,bar})=>{
+ let x=2,n=0,m=0,k=0,p=rand(5);keysOf(['←','→'],j=>x=Math.min(4,Math.max(0,x+(j?1:-1))))
+ loop(t=>{let y=(t-k)/(2.9-n*.22);if(y>=1){if(x===p)n++;else m++;if(n===5)return done('Золотой букет собран.');if(m===3)return lose('Листья легли на скамейку.');k=t;p=rand(5);y=0}
+ show(svg('<text x="'+(18+p*62+12*Math.sin(y*6.28))+'" y="'+(22+y*75)+'" font-size="26">🍂</text><rect x="'+(11+x*62)+'" y="98" width="50" height="9" rx="4" fill="var(--ink)"/>'),'Листья '+n+' / 5 · мимо '+m+' / 3')})
+})
+
+arrived('stories')
+</script>
+<script>
+song(9,'Семь голосов','Узнай песни трибьюта по фрагментам текста.','Раздай семи записям их названия. После верного ответа услышишь соответствующую версию.',({show,keysOf,done,note,t})=>{
+ let ids=shuffle([1,2,3,4,5,6,8]);function draw(){const id=ids[0],titles=shuffle(ids.map(i=>catalog.find(x=>x.index===i).title));show('«'+verses[id][0]+'»','Узнано · '+(7-ids.length)+' / 7')
+ keysOf(titles,j=>{if(titles[j]!==catalog.find(x=>x.index===id).title)return note('Эта строка из другой песни.');const s=$('#panel select');s.value=t.samples.find(x=>x.label===titles[j]).id;s.onchange();ids.shift();if(!ids.length){show('Семь голосов вместе','Финальная запись');keysOf(['Завершить'],()=>done('Все семь голосов снова вместе.'),1);return}draw()})}draw()
+})
+
+song(8,'След сна','Запомни то, что исчезнет при пробуждении.','Смотри на знаки. Когда они погаснут, восстанови их в обратном порядке. Три сна становятся длиннее.',({show,keysOf,done,lose,after,list,pick})=>{
+ let n=3;const signs=['☾','✧','◈','☀'];function round(){const a=list(n,()=>pick(signs));keysOf([],()=>{});show(a.join('　'),'Сон '+(n-2)+' / 3');after(n*700,()=>{show('· '.repeat(n),'Начни с последнего знака');keysOf(signs,i=>{if(signs[i]!==a.pop())return lose('Сон растаял. Вспоминай с конца.');if(!a.length)return ++n===6?done('Три сна остались с тобой.'):round();show('· '.repeat(a.length),'Ещё '+a.length)},4)})}round()
+})
+
+song(7,'Ля-ля-ля','Признайся, пока в голове не остался один сумбур.','Убери слова-паразиты. Каждое «ля» исчезает вместе с соседним «ля». Оставь только «Ты нравишься мне».',({show,keysOf,done,note})=>{
+ let a=['Ты','ля','это','ля','как его','нравишься','ля','ну','ля','мне']
+ function draw(){show(a.join(' '),'Лишних слов · '+(a.length-3));keysOf(a,i=>{if(['Ты','нравишься','мне'].includes(a[i]))return note('Эти слова нужны.');if(a[i]==='ля'){if(a[i+1]==='ля')a.splice(i,2);else if(a[i-1]==='ля')a.splice(i-1,2);else return note('Сначала убери слова между двумя «ля».')}else a.splice(i,1);if(a.length===3)return done('Ты нравишься мне. Получилось сказать прямо.');draw()},3)}draw()
+})
+
+song(6,'Шквал','Разверни парус под меняющимся ветром.','Ветер сносит лодку вбок на число клеток у стрелки. Руль добавляет свой сдвиг. Останься в фарватере шесть переходов.',({show,keysOf,done,lose,list,pick})=>{
+ let x=3,i=0;function draw(){let d=pick([-2,-1,1,2]);show(list(7,j=>j===x?'⛵':'﹏').join(''),'Переход '+(i+1)+' / 6 · '+(d<0?'←':'→')+Math.abs(d),'На следующем участке открыты клетки 2–6.')
+ keysOf(['←2','←1','0','1→','2→'],j=>{x+=d+j-2;if(x<1||x>5)return lose('Ветер прижал лодку к берегу.');if(++i===6)return done('Штиль кончился. Ты поймал свой ветер.');draw()},5)}draw()
+})
+
+song(5,'Время на близких','Дни исчезают, пока ты откладываешь встречи.','За семь дней успей увидеть троих. Смотри, кто уезжает раньше. День отъезда ещё в твоём распоряжении.',({show,keysOf,done,lose})=>{
+ let day=1,people=[['Друг',3,7],['Брат',2,2],['Родители',2,5]]
+ function draw(){show('День '+day,'До конца недели · '+(8-day),'Время в пути входит в длительность.')
+ keysOf(people.map(([s,d,l])=>s+' · '+d+' дн. · до '+l+'-го'),i=>{let [s,d,l]=people.splice(i,1)[0];day+=d;if(day-1>l)return lose(s+' уже в дороге. Начни с самой срочной встречи.');if(!people.length)return done('Семь дней, три встречи. Никто не остался на потом.');draw()},1)}draw()
+})
+
+song(4,'Источник','Соедини родник с берегом души.','Поворачивай русла по часовой стрелке. Вода идёт от капли к сердцу. Собери одну непрерывную линию через все девять клеток.',({show,grid,done,list})=>{
+ const goal=[1,1,2,1,1,3,0,1,1],corner=[2,3,5,6],a=goal.map((v,i)=>(v+1+rand(3))%(corner.includes(i)?4:2))
+ function draw(){show('💧 ↘　　↘ ♡','Вход слева сверху · выход справа снизу','Верхний и нижний ряд идут вправо, средний — влево.')
+ grid(9,3,i=>(corner.includes(i)?'└┌┐┘':'│─')[a[i]],i=>{a[i]=(a[i]+1)%(corner.includes(i)?4:2);if(a.join()==goal.join())return done('Вода дошла до берега.');draw()})}draw()
+})
+
+song(3,'Кольца волхвов','Сними оковы и вернись на землю.','Жрец запер три кольца на первом столбе. Перенеси их на третий. Выбирай откуда и куда. Большое на малое класть нельзя.',({show,keysOf,done,note})=>{
+ let a=[[3,2,1],[],[]],p=-1;function draw(){show(a.map((x,i)=>'<div class="pole'+(p===i?' lifted':'')+'">'+x.slice().reverse().map(v=>'<b data-ring="'+v+'" style="width:'+v*28+'%"></b>').join('')+'</div>').join(''),'На земле · '+a[2].length+' / 3',p<0?'Выбери столб с кольцом':'Перенеси верхнее кольцо со столба '+(p+1))
+ keysOf(['I','II','III'],i=>{if(p<0){if(a[i].length)p=i}else{if(a[i][a[i].length-1]<a[p][a[p].length-1])return note('Здесь кольцо меньше.');a[i].push(a[p].pop());p=-1}if(a[2].length===3)return done('Кольца спали. Антей снова чувствует землю.');draw()},3)}draw()
+})
+
+song(2,'Дальний разговор','Два часовых пояса. Один свободный вечер.','Найди час, когда оба дома. Здесь можно звонить с 18 до 22 включительно, там — с 20 до 21. Смещение меняется.',({show,keysOf,done,note})=>{
+ let i=0,h=16;function draw(){let d=[3,-1,2][i];show(h+':00  ↔  '+(h+d)%24+':00','Разговор '+(i+1)+' из 3','Там разница '+(d>0?'+':'')+d+' ч')
+ keysOf(['− час','Позвонить','+ час'],j=>{if(j===1){if(h<18||h>22||h+d<20||h+d>21)return note('Один из вас ещё занят.');if(++i===3)return done('У вас снова нашлось время поговорить.');h=16}else h=Math.min(23,Math.max(14,h+j-1));draw()},3)}draw()
+})
+
+song(1,'Кем я стал','Собери портрет из решений прошлого.','Начни с единицы. Пройди три развилки, чтобы получить число на зеркале.',({show,keysOf,done,lose,pick})=>{
+ let x=1,i=0;const goal=pick([9,11,12,14,15,18,20]),ways=[[2,4],[2,3],[3,5]]
+ function draw(){show('Я сейчас · '+x,'В зеркале · '+goal,'Шаг '+(i+1)+' из 3')
+ const [a,b]=ways[i];keysOf([i===1?'Удвоить':'Прибавить '+a,i===1?'Утроить':'Прибавить '+b],j=>{x=i===1?x*(j?b:a):x+(j?b:a);if(++i===3)return x===goal?done('Узнал себя. Все три решения привели к '+x+'.'):lose('Получилось '+x+'. Попробуй другую развилку.');draw()})}draw()
+})
+
+arrived('stories')
+</script>
+<script>
+const checkoutPage="\u003c!doctype html>\u003chtml lang=\"ru\">\u003cmeta charset=utf-8>\u003cmeta name=viewport content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\u003ctitle>Галя, отмена! • MAXAI\u003c/title>\u003cstyle>\n*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;min-height:100dvh;background:radial-gradient(#355157,#14252c);font-family:Arial,sans-serif}main{position:relative;width:min(100vw,56.25vh);width:min(100vw,56.25dvh);aspect-ratio:9/16;box-shadow:0 12px 70px #0005}canvas{width:100%;height:100%;display:block;touch-action:manipulation;cursor:pointer}input{display:none}\u003c/style>\u003cmain>\u003ccanvas width=900 height=1600 aria-label=\"Сравни товар и чек. Стрелка влево — верно, вправо — отмена. Пробел — начать или пауза.\" tabindex=0>\u003c/canvas>\u003c/main>\u003caudio preload=\"none\" src=\"/play/galya/checkout.mp3\">\u003c/audio>\u003cscript>\nconst c=document.querySelector('canvas'),g=c.getContext('2d'),music=document.querySelector('audio'),ink='#1d2938',paper='#fff6df',red='#ff5956',teal='#37d5af',sun='#ffce55',white='#fffef5',pi=Math.PI\ng.scale(2,2);g.lineJoin=g.lineCap='round'\nfunction paint(f,b=0,s=ink){if(f){g.fillStyle=f;g.fill()}if(b){g.strokeStyle=s;g.lineWidth=b;g.stroke()}}\nfunction box(x,y,w,h,r,f,b=0,s=ink){g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h);paint(f,b,s)}\nfunction circ(x,y,r,f,b=0,s=ink){g.beginPath();g.arc(x,y,r,0,2*pi);paint(f,b,s)}\nfunction line(x,y,X,Y,b=3,s=ink){g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);paint(null,b,s)}\nfunction txt(a,x,y,h,f=ink,m=420,b=0){g.font='900 '+h+'px \"DejaVu Sans\",Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';if(b){g.lineWidth=b;g.strokeStyle=ink;g.strokeText(a,x,y,m)}g.fillStyle=f;g.fillText(a,x,y,m)}\nfunction at(x,y,r,z,fn){g.save();g.translate(x,y);g.rotate(r);g.scale(z,z);fn();g.restore()}\nfunction path(d,f,b=3){g.beginPath();g.fillStyle=f;let p=new Path2D(d);g.fill(p);g.strokeStyle=ink;g.lineWidth=b;g.stroke(p)}\nfunction button(x,y,w,h,color,label,size,pressed=false){box(x,y+5,w,h,15,ink);box(x,y+(pressed?5:0),w,h,15,color,3);txt(label,x+w/2,y+h/2+(pressed?5:0),size,ink,w-16)}\nfunction gal(x,y,t,z=1,wow=false){at(x,y+Math.sin(t*4)*2,Math.sin(t*3)*.035,z,()=>{\nlet hair='#9c3d31',skin='#ffbe87'\ncirc(22,-45,24,hair,3);circ(0,-6,51,hair,4);box(-49,30,98,77,32,teal,4);box(-31,45,62,54,10,'#187877',3);box(-19,61,38,16,3,white,2);txt('ГАЛЯ',0,69,10)\nfor(let d of [-1,1])circ(41*d,1,10,skin,3)\nbox(-40,-39,80,79,34,skin,3);path('M-42 -7 Q-56 -54 0 -55 Q43 -53 42 -10 Q22 -14 13 -34 Q-4 -9 -42 -7',hair)\nfor(let d of [-1,1]){circ(d*24,15,7,'#ff9078');circ(d*18,2,15,'#fff9e833',3);if(t%3.1\u003c.13)line(18*d-4,2,18*d+4,2);else circ(18*d,2,4,ink);line(18*d-5,-19,18*d+5,-20+d*3)}\nline(-3,2,3,2);if(wow)circ(0,22,6,ink);else path('M-9 20 Q0 32 9 20 Q0 24 -9 20',ink,2)\n})}\nconst items=['Виноград','Картофель','Сыр','Кефир','Яблоко','Молоко','Батон','Морковь'],prices=[259,46,189,89,119,98,55,64]\nfunction food(i,x,y,s,r){at(x,y,r,s,()=>{\nif(i===0){line(0,-21,10,-54,7);path('M5 -42 Q-15 -68 -39 -43 Q-23 -22 5 -42','#67c664');for(let [x,y] of [[-25,-18],[22,-18],[0,-21],[16,8],[-15,8],[0,30],[0,2]]){circ(x,y,16,'#9960eb',3);circ(x-5,y-6,4,'#e0c3ff')}}\nif(i===1){for(let d of [-1,1])at(d*16,d*10,d*.6,1,()=>{box(-24,-34,48,68,22,'#d59a53',3);for(let j of [-1,1])circ(j*7,j*13,3,'#905626')})}\nif(i===2){path('M-46 -5 L21 -40 Q43 -36 46 -14 L46 24 L-46 37Z','#ffb42c',4);path('M-46 -5 L21 -40 Q43 -36 46 -14Z','#ffe680');for(let [x,y] of [[-22,14],[7,4],[31,12],[18,-24]])circ(x,y,6,'#eb8021')}\nif(i===3||i===5){let col=i===3?'#3cc38b':'#4c9dee';box(-26,-32,52,80,13,white,4);box(-15,-45,30,17,5,white,3);box(-19,-50,38,10,3,col,3);box(-26,-11,52,41,0,col);txt(items[i].toUpperCase(),0,9,12,white,46)}\nif(i===4){line(0,-16,5,-45,6);path('M3 -36 Q13 -59 34 -47 Q25 -27 3 -36','#64cb58');path('M0 -23 C-62 -54 -48 60 0 39 C48 60 62 -54 0 -23',red,4);circ(-21,-6,7,'#ffc1a8')}\nif(i===6){box(-53,-25,106,50,25,'#ed9841',4);for(let x of [-25,0,25])line(x-6,-20,x+4,-4,8,'#ffe7a0')}\nif(i===7){for(let j of [-1,0,1])line(0,-23,j*22,-51+Math.abs(j)*8,10,'#47b568');path('M-22 -13 Q-20 -32 0 -29 Q21 -30 22 -13 L0 50Z','#ff8a2c',4);line(-16,0,-5,0);line(4,16,10,16)}\n})}\nlet mode='home',score=0,streak=0,errors=0,round=0,left=45,age=0,flash=0,good=false,answer=false,i=0,j=1,muted=false,msg='',best=0,prior=0,reason='',clock=0\ntry{best=+localStorage.galHigh||0}catch{}\nfunction next(){let old=i;do{i=Math.floor(Math.random()*8)}while(i===old);j=Math.random()\u003c.5?i:(Math.random()\u003c.6?i^1:(i+1+Math.floor(Math.random()*7))%8);age=0;round++}\nfunction play(){music.muted=muted;music.play().catch(()=>{})}\nfunction start(){score=streak=errors=round=flash=0;left=45;next();mode='play';music.currentTime=0;play()}\nfunction pause(){if(mode==='play'){mode='pause';music.pause()}else if(mode==='pause'){mode='play';play()}}\nfunction finish(){mode='end';music.pause();best=Math.max(score,best);try{localStorage.galHigh=best}catch{}msg='Поделиться результатом'}\nfunction decide(cancel,late=false){if(flash||age\u003c.15||mode!=='play')return;answer=cancel;good=!late&&cancel===(i!==j);flash=.7;reason=late?'Время вышло':good?(cancel?'Галя исправила чек!':'Всё верно!'):(i===j?'Товар совпадал!':'Пропущена ошибка!');if(good){streak++;score+=10+(streak>=3?5:0)}else{errors++;streak=0}}\nfunction limit(){return Math.max(1.7,3.8-.13*round)}\nconst shop=new Image()\nshop.src='/play/art/61.webp'\nfunction shopReady(){return shop.complete&&shop.naturalWidth>0}\nfunction store(t,active=false){\nif(shopReady()){\n box(0,0,450,355,0,ink)\n g.save()\n g.translate(450,0);g.scale(-1,1)\n g.drawImage(shop,0,active?72:22,496,496*shop.naturalHeight/shop.naturalWidth)\n g.restore()\n const shade=g.createLinearGradient(0,0,0,355)\n shade.addColorStop(0,'#1c102699');shade.addColorStop(.38,'#1c10260a');shade.addColorStop(1,'#100d2390')\n g.fillStyle=shade;g.fillRect(0,0,450,355)\n for(let z=0;z\u003c12;z++){g.globalAlpha=.5+.4*Math.sin(t*2+z);circ(20+37*z,86+7*Math.sin(z*.43),2.6,sun)}\n g.globalAlpha=1\n return\n}\nbox(0,0,450,800,0,'#ffdfa1')\nfor(let y of [159,237,315]){for(let a=0;a\u003c15;a++){let h=30+12*(a%3);box(a*32-8,y-h,27,h,5,['#f79368','#9ccbad','#ffbf4f','#b599cf'][a%4],2,'#ac6548');box(a*32-5,y-h+10,21,10,2,paper)}box(0,y,450,10,0,'#c68153',2)}\nfor(let a=0;a\u003c10;a++){box(a*50-15,0,50,78,0,a%2?paper:red);circ(a*50+10,76,25,a%2?paper:red,2)}\nfor(let a=0;a\u003c11;a++){let x=a*45,y=96+18*Math.sin(a*pi/10);if(a)line(x-45,96+18*Math.sin((a-1)*pi/10),x,y,2);circ(x,y+5,5,(Math.floor(t*4)+a)%3?sun:white,1)}\n}\nfunction belt(t){box(-5,345,460,188,12,ink,4);box(0,356,450,164,0,'#304653');for(let a=-1;a\u003c8;a++){let x=a*76+(t*80%76);line(x,360,x-26,516,4,'#324153')}box(0,523,450,12,0,'#a4b9c9',3);for(let k=0;k\u003c11;k++){circ(11+k*43,529,3,ink);circ(11+k*43,528,1,white)}box(0,536,450,264,0,paper)}\nfunction brand(){box(158,15,134,39,19,ink);txt('♫  MAXAI',225,35,20,white)}\nfunction home(t,cover=false){store(t);brand();if(!shopReady())gal(225,273,t,1.56,true);belt(t);for(let a=-1;a\u003c=1;a++)food([0,2,3][a+1],225+a*158,431+6*Math.sin(4*t+a),1.25,Math.sin(t+a)*.15)\nat(shopReady()?295:225,shopReady()?211:145,-.07,shopReady() ? .73 : 1,()=>{txt('ГАЛЯ,',0,-30,65,white,390,10);txt('ОТМЕНА!',0,32,69,sun,398,11)})\nif(cover){txt('ГАЛЯ,',225,612,82,red,400,7);txt('ОТМЕНА!',225,694,72,sun,398,7);return}\ntxt('Совпадают товар и чек?',225,567,25);txt('Если касса ошиблась, зови Галю!',225,601,18);button(28,633,394,69,teal,'Начать смену  •  45 с',24);txt('Рекорд  '+best+'   /   3 ошибки — конец смены',225,735,16);txt('Слушать MAXAI ↗',225,776,15)}\nfunction game(t,demo=false){store(t,true);if(!shopReady())gal(84,241,t,1.08,!!flash&&i!==j);belt(t)\nif(shopReady()){box(16,292,119,35,13,ink);txt('КАССА 03',75,310,16,sun)}\nbox(14,10,422,56,17,'#243445');txt('★ '+score,73,44,23,sun);txt('0:'+String(Math.ceil(left)).padStart(2,'0'),219,44,25,white);for(let a=0;a\u003c3;a++)txt('♥',325+a*31,45,26,a\u003c3-errors?red:'#697582')\nbox(149,140,281,165,14,ink,4);box(159,150,261,145,9,'#e1f3db');txt('MAXAI   /   ЧЕК',290,175,16);line(174,195,404,195,2);txt(items[j],290,228,33,ink,235);txt(prices[j]+' ₽',290,270,24)\nlet p=Math.max(0,1-age/.38),q=flash?Math.max(0,1-flash/.39):0\nfood(i,225-310*p*p+330*q*q,435-14*Math.sin(pi*p)-10*Math.sin(q*pi),1.46,(-p+q)*.55)\nbox(146,360,158,150,21,null,3,'#ffda79')\nif(!flash&&age\u003c.72)line(151,370+(age/.72)*128,299,370+age/.72*128,4,red)\nbox(25,551,400,9,4,'#e6d3ac');box(25,551,400*Math.max(.001,1-age/(demo?3:limit())),9,4,teal)\ntxt(flash?reason:demo?'Где ошибка в чеке?':'Товар совпадает с чеком?',225,597,22,flash&&!good?'#b52631':ink)\nbutton(16,633,166,71,teal,'Верно',23,flash&&!answer);button(194,633,240,71,red,'Галя, отмена!',23,flash&&answer)\nif(flash){at(226,397,-.13,1.1-.1*flash,()=>{box(-104,-26,208,52,10,good?teal:red,4);txt(i===j?items[i]:'→ '+items[i],0,1,25)})}\nif(demo){txt('MAXAI   /   Галя, отмена!',225,753,23);if(t>12)txt('Сыграй свою смену',225,784,17)}\nelse{txt(muted?'Без звука':'♫ Звук',63,756,16);txt('Серия  '+streak,225,756,16);txt('Ⅱ Пауза',384,756,16)}}\nfunction overlay(){box(0,0,450,800,0,'#142234bb');box(20,178,410,440,27,paper,4);txt(mode==='pause'?'Перерыв':errors>=3?'Три ошибки!':'Смена окончена',225,231,32);txt(score+' очков',225,298,45);txt('Ошибки: '+errors+'   •   Рекорд: '+best,225,355,19);button(45,392,360,63,teal,mode==='pause'?'Продолжить':'Ещё смена',22);button(45,480,360,52,sun,mode==='pause'?'Выйти в меню':msg,18);txt('← В меню',225,576,16)}\nasync function share(){let text='У меня '+score+' очков в игре «Галя, отмена!» от MAXAI. А у тебя?'+(location.protocol.startsWith('http')?' '+location.href:'');try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);msg='Скопировано!'}}catch(e){if(e.name!=='AbortError')prompt('Скопируй результат',text)}}\nc.onpointerdown=e=>{let b=c.getBoundingClientRect(),x=(e.clientX-b.left)*450/b.width,y=(e.clientY-b.top)*800/b.height;if(mode==='home'){if(y>626&&y\u003c718)start();if(y>750)window.open('https://band.link/Wtyq8','_blank','noopener');return}\nif(mode==='play'){if(y>625&&y\u003c719)decide(x>188);if(y>720&&x\u003c140)music.muted=muted=!muted;if(y>720&&x>300)pause();return}\nif(y>380&&y\u003c470)mode==='pause'?pause():start();else if(y>475&&y\u003c543&&mode==='end')share();else if(y>475&&y\u003c607)mode='home'}\n\nonkeydown=e=>{if(e.repeat)return;if(e.code==='Space'){e.preventDefault();if(['home','end'].includes(mode))start();else pause()}if(e.key==='ArrowLeft'||e.key==='ArrowRight')decide(e.key==='ArrowRight')}\ndocument.onvisibilitychange=()=>{if(document.hidden&&mode==='play')pause()}\nfunction tick(now){if(window.manual)return;let dt=Math.min(.09,(now-prior)/1000);prior=now;if(mode==='play'){left=Math.max(0,left-dt);if(flash){flash=Math.max(0,flash-dt);if(!flash){if(errors>=3)finish();else next()}}else{age+=dt;if(age>=limit())decide(false,true)}if(!left)finish()}\nif(mode==='home')home(now/1000);else{if(mode==='play')clock+=dt;game(clock);if(mode!=='play')overlay()}requestAnimationFrame(tick)}\nfunction demo(t){window.manual=true;let n=Math.floor(t/3);age=t%3;i=[0,4,2,6,7][n];j=[1,4,3,6,7][n];left=45-t;flash=Math.max(0,age-2.28)>=0&&age>=2.28?3-age:0;good=true;answer=i!==j;score=[0,10,20,35,50][n]+(flash?(n>=2?15:10):0);reason=answer?'Галя исправила чек!':'Всё верно!';game(t,true)}\ntick(0)\u003c/script>\u003cscript>if(self===top){document.body.style.paddingTop=\"48px\";document.querySelector(\"main\").style.width=\"min(100vw,calc(56.25dvh - 28px))\";document.body.insertAdjacentHTML(\"beforeend\",'\u003ca style=\"position:fixed;top:6px;left:12px;color:#14252c;background:#dbff85;padding:9px 18px;font:bold 16px system-ui;border-radius:28px;text-decoration:none\" href=\"/play/\">← Все игры\u003c/a>')}\u003c/script>\u003c/html>"
+arrived('checkout')
+</script>
+<script>
+Object.assign(verses,{"1":["Кем ты был","Кем ты стал","Посмотри, оглянись назад","Это судьба или не так","Всё что ты видишь","Твой результат","Думай головой","Чувствуй сердцем","Решай умом","Дела пойдут на лад","Кем мы были","Кем мы стали","Этого не знали","Но не означает","Кем мы станем","Будем только так","Как захочем мы!"],"2":["Я понимаю - многое прошло","И то что было - кануло давно","Зашли мы оба очень далеко","В конце тоннеля не всегда светло","Надеюсь, что всё ещё будет","Верю, что всё возможно","Люблю, хотя и напрасно","Ненавижу - и это ужасно","Но моменты случаются в жизни","Что во мраке как солнца лучи","Наполняют надеждой тебя изнутри","Верой в то, что такое возможно","И лишь те разговоры часами","Что бывают как искра меж нами","Дарят чувство полёта души","Улыбаясь от счастья внутри"],"3":["Я как Антей оторванный от матушки земли","Все соки вышли из меня в объятиях беды","Повисли руки словно плети из лозы","Безвольно бъётся тело на ветру судьбы","Жрец - отпусти меня наконец","Я так долго был в плену","Дальше просто уже не могу","Убери эту тяжесть колец","Дай свободы мне наконец!","Меня покинула душа на алтаре любви","И нет мне сил вернуть её в пути","Куда ведут меня безмолвные волхвы","В угоду бесам жертву принести"],"4":["Я был вчера на берегу своей души","В ней океан без дна","Мечты, сюрпризы и загадки","Ступая тихой поступью немой гадалки","Шёл по тропе длинною в жизнь","К источникам вселенских мирозданий","Пропала в жизни простота","Казалось - мир сошёл с ума","В конце пути осознаёшь","Что это всё сплошная ложь","Душа - как лучезарное дитя","Всегда играет с нами в прятки","Наивна, потому добра","Тепла, уютна, бескорыстна","Светла, как детские глаза","Наполненные счастьем","Прекрасное всегда далёко","Звучало с каждого угла","А счастье оказалось рядом","У каждого внутри себя"],"5":["Уходят дни за днями","Уходят дни и нет их с нами","Как нет и рядом тех людей","Что были вместе столько дней","А нужно это всё кому?","И было это наяву","Как будто эти дни я спал","И ничего другого не видал","Любовь и ненависть","Две крайности нашей души","Как примирить их по жизни?","Тайна сокрыта внутри!","Приходишь - приносишь любовь","Уходишь и даришь озлобу","И ненависть рядом с тобой","Люблю и ненавижу","Себя и рядом тебя","Как быть я сам не знаю","Неизвестность - ожидаю!"],"6":["Полный штиль - ни души","МолчАли даже птицы","Прилипли к небу облака","Пылало солнце в зените","Затишье всегда после бури","Приносят с собою ветра","Пусть всегда и у всех так и будет","Перемены несут времена","Как по морю волна всколыхнулась трава","Пыль дорог полетела позёмкой","Листья пышных берёз наклонившись вперёд","Зашумели под музыку ветра"],"7":["Я это. Как его. Эт самое","Забыл подумать","Что сказать хотел","А может это?","Как его? То самое","Да ладно","Вроде ничего","Ты нравишься мне","С тобой как во сне","Когда вижу тебя","В голове ля-ля-ля","Ну ты же поняла","Короче, так сказать","Как-будто типа","Что я хотел сказать","О том, что между нами","Наверно есть любовь","Шикарно мы поговорили","Пропала тяжесть на душе","Слова любви меня томили","И тяжесть бреда в голове","Сумбурно мысли уплывали","Пытали каждый день во сне"],"8":["Сны предвестники печали","Проснувшись не помнишь ничего","Лишь обрывки воспоминаний","В голове всё бессвязно сплетено","Сны - это загадки","Они бывают так сладки","Во снах так прекрасно","Проснувшись хочется обратно","Граница между вымыслом и былью","Все знают только то, что были","Но верят в то, что так и будет"],"10":["Как много тех, кто ждёт весны","Как много тех, кто жаждет лета","Весна всегда пора любви","А лето любят за рассветы","А для меня прекрасна осень","Кружится падая листва","Шуршит как-будто напевая","Мотив не сложный про себя","Люблю бродить аллеями пустыми","Когда лишь дождь изменник тишины","Накроет всюду кАплями скамейки","И скроет грусть бежавшей по щеке","Теперь как осень жизнь моя","Промчалось лето, впереди зима","И годы пролетели словно листья","И мудрость с возрастом пришла","Мудрость - это седина","Мудрость - прожиты года","Я совсем уже седой","Но всё так же молодой"],"11":["Ночь, ты могла бы помочь","Всё, что днём ни как не смочь","Тьма кромешной тишины","Подарит нам ответы-сны","Глаза закрывай и засыпай","Бренное тело Морфею отдай","Бог сна за это подарит покой","А на утро снова в новый бой","А когда ретроградный Меркурий уйдёт","Его место в ночи лик луны заберёт","И все тяготы вечной дневной суеты","Сгинут как только закроешь глаза ты","Ночь прекрасна простотой","Чтобы получить покой","Нужно только лечь в кровать","Ну и всё. Теперь поспать!"],"12":["У меня зазвонил телефон","Я ответил какой-то Антон","Предлагает забрать миллион","Если узнает пин-код он","Рассмеялся от души","Сняв с ушей ведро лапши","И пока Антон болтал","Телефон в карман убрал","Говорящий карман","Это самообман","В телефоне Антон","Предложил миллион","Я продолжил свой путь","А Антон в кармане суть","Всё пытался мне в дуть","Наплевав что это муть","Нам звонят каждый день","Люди-спам ищут цель","Слушать каждого беда","Остаться можно без гроша"],"13":["Любовь дана не красотой фигуры","Любовь всегда приходит просто так","Порывы страсти в нашей жизни","Способна лишь душа понять","Кто говорит, что любит","Пуская слюни на красивый зад","Останется в плену у блуда","Заманчиво бросая сладкий взгляд","Рыдая над холстом деталей","Чем некогда была душа","На повороте лет уже понятно","Любовь ты как всегда права"],"14":["Луна за чёрной пеленой скрывается в ночи","Дорога ровной полосой несёт автомобили","Они как-будто светлячки ведомые инстинктом","Торопятся к себе домой - у каждого свои причины","Дорога в темноте полна эмоций и рассказов","Попутчики, друзья - галдят о всём и сразу","Дорога в темноте - не замечаешь время","И долгие часы - мелькают как мгновенья","А в полном мраке тишины не видно ни одной звезды","При свете фар глаза лисиц сверкают словно стразы","Накрыла мгла густая - кругом не видно не зги","И совы крылья распрямляя порхают около земли"],"15":["Тишина, тишина, тишина","Как морская бездна - огромна и страшна","Окутала безмолвием словно пелена","Тихо, даже слышно, как шепчет пустота","Дыши - немного не мало","Дыши - ведь это так мало","Дыши - не всё напрасно","Дыши - тишина прекрасна!","Тишиной, тишиной, тишиной","Бьёт пронзительно в ушах звенящей пустотой","Словно грустный плен зовёт меня с собой","Навсегда и прочь уносит мой покой","Уносит меня вновь","Туда где есть любовь","Наверно там всегда","Счастливый буду я"],"16":["Казалось будто бы уснул","Глаза открыл услышав шум","Вскочил с кровати сразу в зал","А там толпа, такой бедлам","Температура сорок три","Бред разрывает изнутри","Хотелось удержать внутри","Чтоб меня не замели","На вид - охотники в годах","И сажень широка в плечах","Есть борода, суровый взгляд","А за спиной ружьЯ приклад","По залу бегали собаки","Слюна стекала сквозь клыки","А мой домашний синий кот","Лизал себя наоборот"],"17":["Замерла душа трясутся руки","Зияют пустотой глаза","Трепещет сердце уже сутки","Надежда на покой ушла","Отдаёт теплом прощанье","Как слезинка на щеке","Всё что вместе пережили","Унесут с собой дожди","Люблю тебя я бесконечно","А меня ты навсегда","Только мы уже не вместе","Жаль ушли те времена","В памяти как вспышки света","Каждой встречи яркий миг","Разбивает днями лето","Прошлого нежный лик"],"18":["Мне часто снится странный сон","Как будто я - хамелеон","Меняю личность как цвета","Стирая память про себя","Мы в жизни все - хамелеон","Сегодня ты","А завтра он","На лицах масок череда","Не угадаешь кто","День за днём вокруг народ","Все заглядывают в рот","Мило смотрят вам в глаза","Камень за спиной тая","Пусть в жизни каждого из нас","Не будет кто хоть раз предаст","А горький опыт прошлых лет","Заменит радость от побед"],"19":["Ах если бы ты знала","Как манит меня этот привкус металла","Который так часто бывает во рту","От крови струящейся в самом носу","Не стоит терпеть всю боль","Что нам дана по жизни","Ведь проще уйти совсем","Туда где легче","Посмотри на небо ощути облака","Белоснежный плен манит как наркота","Душа летит на века навсегда","Лишь стоит только опустить глаза","Что нам даёт любовь","Уйти во мрак навсегда","Ведь это столько кайфа","Сквозь планы и мечты","Мы видим свет вдали","Но стоит ли бежать","Когда спасенье в тьме"],"20":["Пойду в магаз","Куплю всё в раз","Возьму филейное куре","Сварганю пирожок себе","Еще бы сыквенного тока","Хотелось выпить во дворе","Стою я как под током","Соседи шепчутся в окне","Да что с мозгами не пойму","Наеборот везде чешу","Со стороны кто поглядит","Решит что голова свистит","Домой приду, пирог умну","Ещё съем кашалатку","А вот и вечер, сонит в клон","Пора мне на кроватку","Странно что в мозгах творится","Мир вокруг меня кружится","Может это просто шутка","Или душу точит скука"],"21":["Я задался однажды вопросом","Сердце хочет испытывать вновь","Кто ответит с душою и толком","Что такое на свете любовь?","Словно в облаках паришь","На лугу в цветах лежишь","Чувствуешь себя в раю","Повстречав любовь свою","А любовь — это химия мозга?","Или чувство от боли в груди?","Может, это и нежность, и тайна,","Что сжигают, как страсть, изнутри?","Любовь порой подобна бездне","Не знает берегов и дна","Её дары способны в сердце","Огромный мир открыть сполна"],"22":["В темноте с закрытыми глазами","Мои сны прозрачны и легки","Равномерно тихое дыханье","Раздаётся в полной тишине","Я во тьме найду ответы","Там где нет следов от света","Когда сон заменит вечность","Стану я как бесконечность","Свет луны скользит по стенам","Тенью прячется в углах","Тайны ночи оживают","Мой покой для них как знак","Пусть везде темно","Мыслям всё равно","Возвышаются всегда","Их полёту нет конца","Время тянет нас туда","Где душа всегда легка","В этом мире правят тени","Нет у них границ и стен","Здесь свободно я летаю","Средь бескрайних снов и льдин"],"23":["Сидеть с друзьями во дворе","Потягивая пиво","Кому-то ничего милее","Нет на белом свете","Ты можешь пить, а можешь петь","Кому какое дело","Толпе вообще не угодить","Забей, возьмись за дело","Другие глядя на экран","Подёргивая мышкой","В наушниках весь день кричат","\"Иду я на таран!\"","А кто-то йогой заболел давно","Туда как на работу","Работа принесёт доход","А йога тонус сердцу","Чем заниматься - вам решать","Работать или пить","Учитесь всё от жизни брать","Когда-то всем нам умирать"],"24":["Что ты хочешь от меня?","Всё что хочешь для тебя","Что не хочешь - удалю","Что захочешь - подарю","Всё на свете для тебя","Будешь ты всегда моя","Рядом вместе на века","Облик твой это судьба","Крайность - это не для нас","Верность - это всё про нас","Верим - только нам и в нас","Любим - словно в первый раз","Мы - вместе едины","Мы - источник силы","Мы - вместе навеки","Вместе закроем веки"],"25":["Мы шли","Потом бежали","Ползли, когда не стало сил.","До зари лежали","А солнца луч нас разбудил.","Мы — за родину горой,","Плечом к плечу, в смертельный бой!","И враг падёт, за ним другой —","Такая вера в нас с тобой.","Свистели пули за спиной","Трещали ветки под рукой","И мы боялись не порой","Уйти так рано на покой","Мы завтра вновь завяжем бой","За нашу землю и покой.","И враг падёт, в нас сила есть,","Ведь родина в сердцах — как честь."],"26":["Люблю твои изгибы","На это есть рефлекс","И тело как с картины","Ты очень любишь секс","Ведь ты моя загадка","Играем мы в игру","Смотрю я в твои глазки","И ухожу к утру","Твои глаза как небо","Я вижу в них азарт","Ты хочешь очень страстно","Со мною танцевать","Не женщина а чудо","От страсти весь горю","Ты жаждешь это снова","Играем на краю","Твоя любовь как пламя","Горим на два часа","Но знаешь я останусь","Ты просто скажешь да"],"28":["Слушай друг","Курим бамбук","Вместе тут","Это бамбук(Это бамбук)","Мой друг","Курил бамбук","Теперь друг","Сам бамбук"],"29":["Я засыпаю баю баю,","В борьбе со сном себя теряю.","Так сладко веки опускаю,","Реальный мир вновь покидаю.","Плыву сквозь звёзды в бесконечность,","Где тишина мне шепчет нежность.","Танцуют грёзы в блеске сна,","Я растворяюсь словно мгла…","По телу сладостная нега,","Откинет дня оковы плена,","И в облаках ночного брега,","Скользну, забыв про звук и время.","Туда, где ночь ласкает мысли,","Туда, где шёпот звезд так близко,","Я падаю в объятья сна,","Где время тает без следа…","В объятьях снов я растворяюсь,","Легко качаясь, улетаю.","Где ночь хранит свои секреты,","Где оживают снов сюжеты.","Я падаю в ночную бездну,","Где небо светится надеждой,","Где тени шепчут мне несмело:","\"Ты дома здесь, ты в мире грёз\".","Ты в мире грёз..."],"30":["Склоняю голову пред вами,","Герои светлых грозных дней.","Вы отстояли мир с боями,","Оставшись в памяти моей.","Сквозь грозы лет, сквозь пламя бед","Звучит ваш подвиг, как ответ.","Вы мир спасли, и в каждом сердце","Горит победы вечный свет.","Вы шли сквозь пули, боль и слёзы,","Сжигая страх в огне атак,","И каждый шаг был шагом к жизни,","К победе, что не канет в прах.","Спасибо вам за мир и солнце,","За свет, что в окнах каждый день,","За небо чистое, что в сердце","Звучит не громом, а весной.","И пусть летят года, столетья,","Но ваш отважный, вечный след","Сквозь поколенья в каждом сердце","Горит, как памяти обет."],"31":["Посмотрите в детские глаза","Как прекрасна взгляда простота","Мысли, чувства - льются как река","Словно ангел в детях чистота","Дети словно луч добра","Звонкий смех разит сердца","Каждый день восторг полёта","Детский мир река без брода","Детский взгляд как звёзды в ночь","Счастьем мрак прогонит прочь","В этом взгляде радость и мечты","Словно в зеркале увидишь ты","Видят мир без страха и войны","День как сказка, никакой вины","Их душа прозрачна как вода","А в сердцах детей лишь доброта","Вместе мы смеёмся и поём","Детский мир украсим ярким днем","В их глазах огонь не угасает","Он для сердца светит как маяк","Словно в зеркале увидишь ты."],"32":["Ты не ищешь простых отношений","Ванильно-сопливых прикосновений","Ты любишь когда тебя жёстко берут","Ладонью по заду при этом бьют","Я снова слышу этот Ах","Он вызывает взрыв в мозгах","И этот сладкий крик без слов","Меня заводит вновь и вновь","Ну а в жизни всё просто, обычно","И на вид очень даже прилично","Проходя мимо и не заметишь","Эти тайны в тебе словно фетиш","Каждый день мы спешим на работу","Прикрывая рукою зевоту","А внутри бьёт свободы огонь","Пробуждая дремавшую сущность","Меня уносит вновь и вновь"],"33":["В моей жизни давно всё обычно:","Встречаюсь, одеваюсь прилично,","На работу с утра уезжаю,","В магазин каждый день заезжаю.","Ужин в шесть я всегда завершаю,","Вечера за компом уважаю,","Зубы все перед сном очищаю","И в кровати свой день провожаю.","Ночами вновь приходишь ты","В руках с осколками мечты","И, словно призрак темноты,","Уносишь в бездну пустоты.","Меня утром разбудит будильник,","За окном вновь туман и пустынно,","Я спешу на работу, как прежде,","Растворяясь в безликой надежде.","Повторяется день за днём,","Серый свет за моим окном,","Я живу, но как будто без смысла,","Погружаясь в поток механизмов.","И опять среди ночи ты рядом,","Тень с прощальным и грустным взглядом,","Я тянусь, но сквозь пальцы теряю,","Понимая, что вновь проиграю.","Растворяясь во мгле и печали,","Ты уходишь, и я в этой дали","Остаюсь одиноким во тьме,","С бесконечной тоской в тишине."],"34":["Гордая птица — ёж","Не полетит, пока не пнёшь","Он скрыт в колючках, крепко спит,","И на свободу не спешит.","Ёж — не птица, крылья не видны,","Не полетит, пока не пнёшь ты.","Он упорный, не сдастся легко,","Но когда пнёшь — он взлетит высоко!","Он колючий, скрытен, тих,","Не боится ни ветра, ни других.","Но как бы ни был упрям,","При толчке уйдёт к своим мечтам.","Он выбирает путь земной,","Всё под контролем — мир простой.","Но стоит только дать пинка,","И ёж взлетит за облака."],"35":["Так хочется всё бросить и уехать,","Куда-нибудь отсюда далеко.","Увидеть все закаты и рассветы,","Залезть на горы - выше облаков.","Смотреть, как небеса скользят над миром,","Как в пропасть рвётся чистый водопад.","Оставить страх, что шёл за мною следом,","И тишину принять как свой обряд.","Я не бегу — я просто возвращаюсь","Туда, где мир не просит быть другим.","Где нет нужды сражаться или прятать,","Где можно просто быть — и быть живым.","Попасть в саванну или в мрак пустыни,","Где ночь с песком нашепчет мне рассказ.","И под вулканов огненные струи","Почувствовать, что в мире есть баланс.","Услышать океан, ледник, речные броды,","Встречать людей, так не похожих на меня.","Почувствовать всю красоту природы,","Побыть в лесу с палаткой у огня.","Я больше не бегу — я научился","С самим собой в согласии молчать.","Не всё легко, но путь уже открылся —","И я готов весь мир в себе принять.","Чтоб привести в порядок свои мысли,","А в сердце наконец пришёл покой.","Отбросить всё, что мне мешает в жизни","И просто насладиться тишиной."],"36":["Если рак просвистит на горе,","Если град застучит в январе,","Тогда брошу свои якоря","В бухте милых людей и добра.","От природы я весел и мил,","Никогда алкоголя не пил,","Но крутой и задиристый нрав","Не даёт всем сказать, что неправ.","Может, надо добрее мне стать?","Может, хватит везде всех ругать?","Улыбнуться и просто вздохнуть.","Может, это мой истинный путь?","Но вокруг столько зла и упрямства,","Воспитанье сменилось на хамство,","И стремление моё к доброте,","Как и якорь, лежит пусть на дне.","И пускай идёт дождик в четверг,","И пускай летом выпадет снег,","Своенравный характер во мне","Путь проложит всегда и везде."],"37":["Завтра утром мы куда?","Что мы будем делать?","Ты сказала: «Никуда».","Будем мы безделить!","Будем вату мы катать,","Будем развлекаться,","На соседей нам плевать,","Пусть хоть матерятся.","На работу не идти —","Это очень круто.","Можно музыку врубить,","И орать там люто!","Можно громче всех орать,","Чтобы все молчали.","На районе всех достать,","Чтобы не скучали."],"38":["Я давно ищу клады в земле,","Нет покоя мне с этим нигде.","На рыбалке, в гостях и в лесу —","Металлоискатель всегда я несу!","Где-то рядом — сигнал зазвенит,","Сердце рвётся, душа вся горит.","Может быть, это клад королей?..","А в итоге — лишь гвоздь от саней.","Под окном у соседей копал,","Думал — золото, слиток попал!","А нашёл только медный пятак,","Не угаснет азарт мой никак!","Но однажды — сигнал, словно гром!","Я ору: «Здесь сундук с серебром!»","А в ответ — голос друга с тоской:","«Ты нашёл крышку люка, родной…»","Я хожу — и копаю везде,","Слышу треск — и аж жар по спине!","Пусть не злато — я верю в свой клад,","Он однажды мне скажет: «Вот, брат!»","Где-то рядом — сокровища ждут,","Не сигнал — а надежды зовут.","Пусть смеются в ответ мне друзья —","Знаю точно: найду его я!"],"39":["Небо ниже, чем мои мысли,","Всё, что хочешь, говори — я слышу.","Снова тени прячутся за мной,","Я в твоём плену, но на свободе с тобой.","Ты мой яд и моё спасение,","Мой ад и моё вдохновение.","Твои руки — холод и тепло,","Я падаю медленно, но это любовь.","Тёмный город светится огнями,","Мы с тобой — тайфун, взрываем пламя.","Я танцую между тишиной,","Каждый шаг — мой риск, но ты мой дом.","Затяни меня в свой мир, я не боюсь,","Я твоя игра, но я в ней не сдаюсь.","Стираю грани, где есть ты и я,","Остаётся только наша тьма.","Ты мой яд и моё спасение.","Твои руки — холод и тепло."],"40":["Я с тобой — как покой,","Что пришёл сам собой.","Ты и я — без прикрас.","Ты и я — в первый раз.","Но пока звучит внутри","Наша песня — до зари","Ты и я — один мотив","Не отпускай, не отпусти","Ты и я словно луч.","Теплый свет среди туч.","Каждый день — как весна.","Ты и я — тишина.","Ты не просто мечта.","Ты как вечность — проста.","Каждый жест — как ответ.","Ты во мне — яркий свет.","Может — свет, может — тьма.","Может — ты, может — я.","Но пока внутри звучит —","Значит, всё ещё горит."],"41":["Прожито больше половины жизни.","И дети выросли уже давно.","Но почему-то в мыслях столько грусти,","Как будто, мимо важное прошло.","Я всё ещё живу — а значит, рано ставить точку,","Пускай внутри не греет больше свет.","Ещё горит во мне последняя надежда —","И я иду туда, где есть ответ.","Как будто, что-то в этой жизни не успел я,","Как будто, что-то сделал я не так.","Так хочется, чтобы душа огнём горела,","Но чувствую лишь пустоту и мрак.","Я слишком долго шёл сквозь тишину и стены,","Скрывая боль за тенью сильных фраз.","Но всё же верю — даже в час последний,","Надежда не погаснет — не сейчас.","И всё ещё мечтаю — всё изменится,","Надеюсь — я смогу счастливым быть.","Быть может, и во мне душа засветится.","Быть может, даже научусь любить!","Пускай не всё сложилось, как хотелось,","Пускай не каждый шаг вёл в вышину.","Я верю: свет, однажды разгоревшись,","Сумеет вновь разжечь во мне весну.","Я всё ещё живу — и в этом вся отрада,","Пускай внутри покоя больше нет.","Пока ещё внутри живёт надежда —","Я всё равно иду… туда, где ждёт ответ."],"42":["Мир мой — на дне,","Ветер по следу,","Город в огнях –","Я не приеду.","Пепел и дым,","Стёртые лица,","Вечер застыл,","Ночью не спится.","Горечь на вкус, обжигает нутро,","Вечер завис, за окном только зло.","Тянет ко дну, но я выжил и сам,","К чёрту слова — я не верю глазам.","К чёрту звонки,","К чёрту тревогу,","Дальше – в тени,","Дальше – по кругу.","Стёртый маршрут,","Выхода нету,","Пулю мне в грудь,","Дальше по ветру.","День - как петля,","Звёзды погасли,","Память - как шрам,","Тянет напрасно.","К чёрту мечты,","К чёрту дорогу,","Дальше идти","Некуда снова.","Горечь в груди – не запить, не забыть,","Острый момент – догорает как дым.","Ветер несёт, но обратно – никак,","Время не лечит, а рвёт пополам."],"43":["Что-то где-то потерялось","Среди забытых старых снов","В моей душе вдруг отозвалось","Забытых дней струной любовь","Просто слово просто голос","Мелодии далекий звук","Что-то вспомнить просто колосс","Просто так да в кругу рук","Что-то что-то где-то что-то","Пробегает в тихом сне","Вспомнить надо это что-то","Прикоснуться к тайне мне","За поворотом край дороги","Кто-то шепчет чьи-то сны","Вспомнить хочет но не строги","Его ответы тишины","Это время и пространство","Это свет и темный лес","В этом есть своё безумство","Заблудиться прямо здесь"],"44":["Белый снег ложится на дорогу,","Тихо, словно сказка наяву.","В этот миг уходят все тревоги —","Я снежинки на ладонь ловлю.","Снегири алеют на рябине,","Свиристели взмыли в небеса.","А синицы с воробьями в спешке","Крошки собирали у крыльца.","Это снова ночь, где всё возможно,","Это миг, когда весь мир родной.","Скоро бой часов — и невозможно","Не поверить в праздник всей душой!","Ёлки в снегу у лесной опушки,","Гирлянды сверкают в вечерний мороз.","Хрустит под ногами лёд у избушки —","Скоро подарки и Дед Мороз.","Все вокруг обрадовались снегу —","И зверьё, и птицы, и народ.","Мы забыли осень понемногу —","А теперь встречаем Новый Год!","Пусть огни рассыплются по свету,","Зазвучит весёлый детский смех.","Новый Год приносит нам надежду —","Пусть мечты сбываются у всех!"],"45":["Сегодня я на улице задумался всерьёз —","А кто такой был Цуцик и почему он мёрз?","Зачем дрожал он лапками и жался к фонарю,","И не было ли проще найти себе нору?","Цуцик мёрзнет, Цуцик ждёт,","Но никто не подойдёт.","Снег ложится на следы,","Только где же я и ты?","Быть может, он потерян был, быть может, одинок,","А может, ждал хозяина у снежных у дорог.","Но только снег кружился, и ветер в спину дул,","А я всё размышлял, зачем он мёрз и стыл.","Тают вьюги голоса,","Гаснут жёлтые глаза.","Цуцик верит, Цуцик ждёт —","Только кто его спасёт?"],"46":["В шляпе с полями","Она ела салями,","Губы в помаде","Цвет вишни в шоколаде.","Твой взгляд — тигрицы,","Мои нервы как спицы.","Летим в Майами","Выпить чая с блинами.","На песчаном пляжу","Я с красоткой лежу,","В телефон не гляжу,","С неё глаз не свожу.","Не свожу","Покидаем пляж,","Впереди нас ждёт кураж.","Костюм от Гуччи,","Разве может быть круче?!","Шампусик — рекой,","Я уже почти хмельной.","Твой взор — это жар,","Обжигает, как пожар.","На верхнем этаже","Мы почти в неглиже","Я прикинул уже","Ты скажешь: \"Давай же!\"","Давай же!","Села на кровать —","Но уверен, что не спать.","Рукой коснулся —","И я сразу проснулся.","Подушка в слюнях,","Весь замотан в простынях.","А вместо страсти,","Кот мурлычет мне: \"Здрасти!\".","Мне: \"Здрасти!\"","На пляжу не лежу —","На кровати сижу,","В телефон свой гляжу —","И будильник глушу."],"47":["Мошки на окошке","Небо за окном,","Света луч на кошке -","И в нём пыль столбом.","На стене висят часы","С домом для кукушки,","Есть немного колбасы,","На цепочках - шишки.","Счастье прячется не зря","В мелочах обычных дней.","Я его храню, любя,","В глубине души своей.","На столе остывший чай,","Крошки от печенья,","Кошка муркнет: «Не скучай» -","Дом хранит мгновенья.","Тонкой ниткой тянет день,","Как в клубочке пряжа,","На плите забыт кисель","Подгорела каша.","В этих тихих мелочах,","Где в лучах пылинки,","Счастье в доме и в делах,","Как в детстве картинки."],"48":["Когда бываю я один","Во мраке молчаливых стен","Из подсознания глубин","Нахлынет лет прожитых плен","Немые сцены дней былых","Листаем в головах седых","И проживая день за днём","Не сожалеем ни о чём","Перед глазами череда","Прошедших дней и тёплых грёз","На маминых руках тогда","Я мир открыл без бед и слёз","Вот я уже подросток","Живу надеждой и мечтой","И первая любовь как с гор поток","Водоворотом чувств кружит за мной","И не заметив - возмужал","Семья, работа, папой стал","Пройдя преграды на пути","От суеты хотелось прочь уйти"],"49":["На улицах серых мы ищем свет,","Где прошлое тонет, а будущего нет.","Гитары рвут ночи до хриплых нот,","И каждый наш шаг — это вызов вперёд.","Сквозь пыль и искры, туда, где гроза,","Мы строим миры из осколков вчера.","В хаосе звуков, в огне перемен,","Мы пишем историю своих времён.","Электричеством дышит пустой вокзал,","Тут крики и тени слились в карнавал.","Наш панк — это ярость, что рушит стекло,","А рок — это вера, что всё решено."],"50":["Ты во мне — как ядерный взрыв,","Я бегу ведь любовь, это миф.","Слишком поздно сказал «прости»,","Ты молчишь — и горят мосты.","Мы молчим — но горим до конца,","Ты — мой страх, ты — моя высота.","Сколько б в прошлом ни было зла,","Ты — как пульс, что во мне навсегда.","Каждый день — как обрывок сна,","Ты внутри — как слепая тьма.","Я ломаю в себе тебя,","Но нельзя убежать в никуда.","Где ты есть — я сжигаю всё,","Где я был — там твое лицо.","Ты одна, кто живёт в огне,","Я сгораю, лёжа на дне.","Я в огне без тебя и с тобой,","Не спасусь, если стану собой.","Мы молчим — и сгораем дотла,","Даже если забыл тебя,","Пульс в груди — ты. И ты — навсегда."],"51":["Мне принесли пушистого кота —","не жизнь теперь, а просто красота.","Все руки исцарапал, искусал,","обои в коридоре разодрал.","Хаос? Да.","Но ведь свой.","Дом вверх дном —","а в душе — покой.","По шторам лезет — будто альпинист,","глаза горят, а я — как белый лист.","Ночами по мне скачет и мурчит,","проснусь — на тюле снова он висит.","Я спрятал всё, что спрятать только мог:","шнуры и тапки — сразу под замок.","Смотрю на этот милый кавардак —","и думаю: как жил то без него? Ну как?","Ну как?","Но зато —","по утру","появилось «мяу».","Мяу-у-у, мяу-у-у, мяу-у-у,"],"52":["В убогом баре с низким потолком","Все те, кто пил и изменял тайком,","Как по команде встали, устремив свой взор","На сцену, где раздался страшный ор.","Там — девушка небесной красоты,","То падший ангел, сошедший с высоты.","Расправив крылья за спиной,","Запела, повелевая всей толпой.","Ты будешь мне служить,","От дьявола не отступишь,","И бояться, и любить,","Я знаю, как ты поступишь.","Она шагнула сквозь огни,","Касаясь взглядом всей земли.","В её зрачках пылал огонь,","Всей преисподней боль.","Я выбрал пламя вместо льда,","Взлетел — и сжёг себя дотла.","Она ушла сквозь зеркала,","А за спиной осталась мгла."],"53":["Я в постели холодной с тобой рядом усну,","Как в квартире чужой, где забыли весну.","На окне — тени улиц, фонари на ветру,","И молчанием комната дышит к утру.","Ты не просишь прощенья — я не требую слов,","Мы как два тупика в этом городе снов.","Но ладонь твоя рядом — и срывается лёд:","Значит, что-то живое нас снова найдёт.","Тёплый снег на ладонях — это наши огни,","Мы с тобой на секунду снова стали людьми.","Если утром исчезнем — значит, так суждено,","Но сегодня мне важно: ты со мной всё равно.","Пусть весь мир нас не вспомнит - всё равно это мы,","Тёплый снег на ладонях… это мы. Это мы. Это мы.","Ты сказала: \"Не надо. Не держи. Отпусти.\"","А в глазах твоих лишь: \"Я устала. Прости.\"","Я смотрел, как ты прячешь свою боль от меня,","Как привычка сильней — не отпустит тебя.","И я понял внезапно: не враги мы судьбе,","Мы просто устали быть чужими себе.","Только ночь, как бумага, — мы на ней карандаш,","Напиши хоть строчку — и надежду мне дашь.","И под утро город станет светлей,","Я услышу твой шёпот: \"Не жалей…\"","Ты уйдёшь — и оставишь мне тепло,","Будто оно никуда не ушло.","Я проснулся — пуста половина кровати,","На подушке твой запах — как штамп печати.","На столе — два билета и твой старый значок,","И записка без точки: \"Вернусь…\" и молчок.","Я не знаю, где правда, а где только игра,","Но впервые не больно — а значит пора.","Если ты где-то рядом, если слышишь меня —","Сохрани эту ночь — отпускаю тебя.","Это мы. Это мы."],"54":["Открылась дверь - вошёл наряд,","Массивные бляхи тускло блестят.","Стук по полу сапогами -","Помню, меня в них били ногами.","Свет режет глаз - кругом лишь лёд,","И каждый их шаг толкает вперёд.","Но внутри, сквозь грохот и дым,","Звучит мой голос - остался живым.","Стиснул зубы - тише дышу,","Я падаю - встану, дальше пойду.","Мир оглох - не слышит меня -","Скажу сам себе: \"держись до конца\".","Не сломать меня - не сломать.","Я живой - и буду вставать.","Пусть мир оглох - я закричу.","Я вышел в мир - будто не тут,","Люди спешат - мимо вечно бегут.","А внутри - серый коридор,","Если придут - я им вновь дам отпор.","Я не про месть - хочу дышать,","Не превращаться в тень, не исчезать.","Память тяжела, как металл,","Я вынесу это - хуже видал.","Я не прошу понять меня,","Мне важно: чтоб не сломали меня.","Пусть накроет, снова темно -","Я буду идти. Мне не всё равно."],"55":["А вдруг ты узнала, что меня не стало,","И сердце твоё в ответ не устало.","Жизнь дальше пойдёт как ни в чём не бывало,","А я никогда не узнаю, как стало.","Как раньше родная и в доску своя,","На следующий день позабыла меня.","Приходишь с биркой на руке,","Уходишь с биркой на ноге,","А между ними — это жизнь,","Всего лишь промежуток.","Цените каждый божий день,","Отпущенный судьбою,","Не так уж много этих дней","В коротком промежутке.","Жизнь, ты так прекрасна,","Жизнь бываешь опасна,","Жизнь своей чередою","Всегда приводит к покою."],"56":["Желание куда-то улетучилось.","Но только окажусь в твоих объятиях.","И тело вспомнит, как оно соскучилось.","Когда ты рядом — сразу оживаю я.","И каждой клетке не хватало так тебя.","В твоих руках мне легче дышится всегда.","И пустота уходит тихо навсегда.","С утра я вяну — не хочу вставать опять.","Тебя увижу — сразу потянусь обнять.","Ты говоришь мне тихо: «Я всегда с тобой».","И я лечу из пустоты к тебе домой.","Пускай вокруг метель — мне всё равно теперь.","С тобой я снова жив, я не чужой теперь.","Я в этом городе устал искать тепло.","Пока ты рядом — мне становится светло.","Мне важно, чтобы в нас огни горели вновь.","И чтобы берегла такая же любовь.","И если шторм придёт — пройдём его вдвоём.","И даже страх уйдёт, пока мы тут вдвоём."],"57":["Мечты, мечты — где ваша сладость?","Мечты ушли — осталась гадость.","Где был огонь — теперь лишь копоть,","Где рвался ввысь — осталась пропасть.","Я верил: мир мне что-то должен,","Но он молчал с ухмылкой сложной.","Я звал весну — пришла тревога,","И пыль легла на все дороги.","А я искал в осколках свет,","Но там давно живого нет.","Мечты истлели, словно сад,","И райский вкус теперь как яд.","Что было свято — стало ложью,","Что было нежно — стало дрожью.","Я слишком долго ждал наград,","А получил лишь этот ад.","Мечты, мечты — пустые звуки,","Они не лечат боль разлуки.","Они приходят слишком смело,","А после губят жизнь умело.","Я строил храм из обещаний,","Но он не выдержал касаний.","Я шёл на свет, а там усталость,","И вместо неба — только старость.","И если завтра вновь рассвет","Мне скажет: «Боли больше нет»,","Я не поверю ни на грош —","Я знаю цену слову «ложь».","Мечта красива до распада,","Пока не станет каплей яда.","Пока не выжжет всё внутри,","Оставив пепел до зари.","А получил лишь этот..."],"58":["Ночь на разрыв, и мне не до сна.","В окнах дрожит чужая весна.","Город шумит, а я без тебя,","Будто лечу и падаю зря.","Ты улыбнёшься — плавится страх.","Пульс отбивает ритм на висках.","Я не играю: ты мой магнит.","Каждый мой нерв о тебе звенит.","До утра, до утра,","Ты свела меня с ума.","Не молчи,","Не молчи, не молчи,","Между нами всё искрит.","До утра,","Нам с тобой не до сна.","Ты и я, ты и я —","Мир подождёт до утра.","Свет фонарей по мокрым домам.","Музыка льётся по проводам.","Ближе ко мне — и плавится лёд.","Эта минута не подведёт.","Пусть за окном всё та же игра.","Нам этой ночью точно пора.","Я не хочу ни правил, ни слов.","Мне этой ночью нужен твой зов.","И если мир опять против нас,","Я всё равно не отведу глаз.","Ты только ближе, ближе дыши.","Слышишь, как сердце рвётся в груди."],"59":["Нас побеждают не враги","А страх ползущий изнутри","Боятся монстров ни к чему","Их надо посадить в тюрьму","Вся жизнь нараспашку","Как будто в тельняшке","Закрыться нужно душой","Чтобы остаться собой","Душа твоя ведь не такси","Закрой её скорей внутри","Там места страху больше нет","Такой простой тебе совет","Кто не боится быть собой","Всегда достигнет цели","Не обойдёт вас стороной","Успех, победа в деле","Закрыться душой это сила","Которая нас изменила"],"60":["У неё такие губы —","Словно мёд и карамель,","Она любит жить по полной,","Каждый день как карусель.","У него такое пузо, —","Как подушка на диван,","Он не парится от груза, —","Выбирает ресторан.","Она любит — что есть силы,","Он же любит — что поесть,","Разные у них мотивы,","Но друг к другу тяга есть.","Она — искры, она — пламя,","Он — уют и тихий дом,","Их связало не словами —","А каким-то странным сном.","Ей бы танцы до рассвета,","Ей бы ветер в волосах,","Ему — плед и телек где-то,","И еда всегда в руках.","Она верит в приключенья,","В каждый новый поворот,","Он же верит в воскресенье","И в доставку круглый год.","Может, дело не в различьях,","Не в мечтах и не в еде —","Просто каждый ищет в жизни","То, чего не дал себе.","И пускай они не схожи —","В этом что-то всё же есть.","Где-то смех, а где-то странность,","Где-то спор, а где-то тишь,","Но любовь — такая данность,","Что её не объяснишь."],"61":["— Галя, подойди.","— Что случилось?","— Не то пробили.","— Касса зависла.","Галя, отмена!","Касса зависла!","Смена повисла!","Пятый сбой за полчаса,","И у кассы вновь толпа.","У бананов ценник снят,","Все вокруг уже кипят.","Мальчик спрятал мармелад,","Мама ищет шоколад.","Дед ругает терминал,","Я оглядываю зал.","Кто-то взвесил виноград,","Как картошку — вот расклад.","Сыр пробился как кефир,","Я зову: «Старший кассир!»","Парню нужен был пакет,","Но пакетов больше нет.","Тётя просит разменять,","Я ищу, где сдачу взять.","— Галя, ты где?","— На обеде.","— Тут отмена.","— Уже иду.","Галя вышла из дверей,","Стало сразу веселей.","Между кассами прошла,","Две отмены провела.","Но соседний аппарат","Требует опять возврат.","Галя смотрит на экран:","Значит, снова тот же план.","— Пробилось?","— Нет.","— Галя?","— Я рядом."],"62":["Ты — как тень за плечом, ты как след на стекле,","Ты как эхо в подъезде, что слышится мне.","Я забыл твои руки, твой голос, твой взгляд,","Но внутри — до сих пор этот выжженный ад.","Забвение — не боль, не прощенье,","Забвение — моё возрожденье.","Я сжигаю все письма, все фото, весь дым —","Ты осталась в том мире, где я был другим.","Ты теперь нигде.","Ты — как призрак надежды, как сон наяву,","Я не злюсь, не жалею — я просто живу.","И пускай иногда наплывёт тишина —","Это не ты. Это просто весна.","Я пытался понять, я искал в тебе свет,","А нашёл пустоту и холодный ответ.","Я прощаю тебя, но не стану спасать —","Я устал умирать, чтобы снова прощать.","Пусть ты плачешь теперь, но не в мою дверь —","Я закрыл эту главу. Ты — теперь нигде."],"63":["Всю жизнь овца волков боялась,","В итоге съел её пастух...","Она доверчиво смеялась,","Когда её он звал на луг.","Так щедро кормом одарял,","Животных хищных прогонял,","И мир в её глазах сиял,","Пока свой час он выжидал.","Не верь тому, кто шепчет: «свой»,","И гладит по плечу рукой.","Тот, кто зовётся «пастухом»,","Как раз и держит нож тайком.","В загоне бедная дрожит,","Увидев его острый нож,","Уж лучше б зверя острый клык,","Чем эта приторная ложь.","Мораль проста: не страшен волк,","Что воет ночью вдалеке,","Страшней в овечьей шкуре волк","С улыбкой и штыком в руке.","и гладит по плечу рукой."],"9":["Кем ты был","Я понимаю - многое прошло","Я как Антей оторванный от матушки земли","Я был вчера на берегу своей души","Уходят дни за днями","Полный штиль - ни души","Сны предвестники печали","Кем ты стал","И то что было - кануло давно","Все соки вышли из меня в объятиях беды","В ней океан без дна","Уходят дни и нет их с нами","МолчАли даже птицы","Проснувшись не помнишь ничего","Посмотри, оглянись назад","Зашли мы оба очень далеко","Повисли руки словно плети из лозы","Мечты, сюрпризы и загадки","Как нет и рядом тех людей","Прилипли к небу облака","Лишь обрывки воспоминаний"]})
+arrived('lines')
+</script>
+</body></html>

@@ -25,7 +25,7 @@ const treeArt=shape('M23 3L10 21H16L5 33H12L4 42H43L35 33H42L31 21H36Z','#7dc88e
 const foxArt=shape('M4 6L20 14H28L44 6L40 31L24 44L8 31Z','#fb8545')+shape('M7 22L24 36L41 22L40 32L24 44L8 32Z',paper)+eyes+dotArt(24,37,3,dark)
 const hedgeArt=shape('M3 35L1 21L8 23L9 11L15 15L20 6L25 12L34 7L32 16L40 14L39 29L44 36Z','#ae775d')+shape('M5 35Q20 11 32 22L46 33Q39 44 5 35',paper)+dotArt(30,27,2,dark)+dotArt(44,33,3,dark)
 const leafArt=shape('M24 40L5 32L10 27L3 15L15 20L16 10L20 14L25 2L30 15L34 11L33 20L45 14L40 26L44 31Z','#ff9341')+stroke('M24 44L25 18M24 32L14 25M24 33L35 24',gold,2)
-const tilesArt={'🐕':dogArt,'🐈':catArt,'☕':teaArt,'🔥':flameArt,'🐾':pawArt,'🏠':homeArt,'❄':snowArt,'🔔':bellArt,'🟨':windowArt(),'▪':windowArt().replace(gold,'#171c36').replaceAll(paper,'#685c6c'),'✧':starArt,'✦':starArt,'♡':heartArt,'🎄':treeArt,'⛵':boatArt,'🦔':hedgeArt,'🦊':foxArt,'🪨':shape('M2 36L12 12L27 6L43 22L46 39Z','#958e98')+shape('M2 36L12 12L27 6L17 26Z',paper),'🌿':leafArt.replace('#ff9341',leaf),'⚪':dotArt(24,24,15,paper),'🟡':dotArt(24,24,15,gold),'☀':dotArt(24,24,10,gold)+repeatArt(8,i=>'<g transform="rotate('+i*45+' 24 24)">'+stroke('M24 4V8',gold,3)+'</g>'),'⌂':homeArt,'🧔':dotArt(24,25,16,'#ffcea8')+shape('M7 23Q8 44 24 46Q40 44 41 23Q24 38 7 23','#997354')+sq(7,6,34,14,7,'#719576')+eyes,'☾':shape('M31 4Q6 26 41 36A20 20 0 1 1 31 4',gold),'🏮':sq(11,10,26,30,7,'#ff694c')+stroke('M16 7H32M16 42H32M24 9V2',gold,4),'🍂':leafArt}
+const tilesArt={'🐕':dogArt,'🐈':catArt,'☕':teaArt,'🔥':flameArt,'🐾':pawArt,'🏠':homeArt,'❄':snowArt,'🔔':bellArt,'🟨':windowArt(),'▪':windowArt().replace(gold,'#171c36').split(paper).join('#685c6c'),'✧':starArt,'✦':starArt,'♡':heartArt,'🎄':treeArt,'⛵':boatArt,'🦔':hedgeArt,'🦊':foxArt,'🪨':shape('M2 36L12 12L27 6L43 22L46 39Z','#958e98')+shape('M2 36L12 12L27 6L17 26Z',paper),'🌿':leafArt.replace('#ff9341',leaf),'⚪':dotArt(24,24,15,paper),'🟡':dotArt(24,24,15,gold),'☀':dotArt(24,24,10,gold)+repeatArt(8,i=>'<g transform="rotate('+i*45+' 24 24)">'+stroke('M24 4V8',gold,3)+'</g>'),'⌂':homeArt,'🧔':dotArt(24,25,16,'#ffcea8')+shape('M7 23Q8 44 24 46Q40 44 41 23Q24 38 7 23','#997354')+sq(7,6,34,14,7,'#719576')+eyes,'☾':shape('M31 4Q6 26 41 36A20 20 0 1 1 31 4',gold),'🏮':sq(11,10,26,30,7,'#ff694c')+stroke('M16 7H32M16 42H32M24 9V2',gold,4),'🍂':leafArt}
 Object.assign(tilesArt,{
  '✧':starArt,
  '◉':dotArt(24,24,17,'#94d4ff')+dotArt(24,24,12,'#31577f')+dotArt(24,24,7,paper)+dotArt(20,21,3,'white'),
@@ -45,7 +45,7 @@ function dressKey(b,v,n,grid,i){
  if(n===31&&v==='│')k=i===2?stroke('M24 35Q23 14 9 10M24 35Q25 14 39 10',gold,2)+dotArt(24,35,10,gold)+sq(19,38,10,10,2,gold):sq(19,0,10,i===22?33:48,5,gold)+sq(19,10,10,9,3,'#cc7641')
  if(n===31&&v==='◆')k=shape('M24 2L45 24L24 46L3 24Z',i%5<2?aqua:gold)+dotArt(24,24,6,dark)
  if(n===47&&v==='✣')k=dotArt(14,18,10,'#caffe5b0')+dotArt(34,18,10,'#caffe5b0')+sq(19,11,10,27,5,gold)+stroke('M20 23H28M20 30H28',dark,3)
- if(n===14&&v==='×')k=treeArt.replaceAll(gold,'#598875').replaceAll(rose,'#598875')
+ if(n===14&&v==='×')k=treeArt.split(gold).join('#598875').split(rose).join('#598875')
  if(k){b.innerHTML='<span class="sr">'+v+'</span>'+vector(k);b.dataset.draw='1'}
  if(grid)b.dataset.cell=v
 }
@@ -75,19 +75,19 @@ function frameArt(n,s,m,note){
  case 13:return '<div class="evidence">'+s+'</div>'
  case 14:return ''
  case 15:return s.replace('<circle','<g opacity=".55">'+repeatArt(5,i=>'<ellipse cx="160" cy="95" rx="'+(40+i*22)+'" ry="'+(4+i*3)+'" stroke="#bafcff" fill="none"/>')+'</g><circle')
- case 16:return '<div class="hunters">'+icons(s.replace(/<span.*?<\/span>/,'<i class="azure">'+vector(catArt.replaceAll('#ed8841','#579df7'))+'Синий кот</i>'))+'</div>'
+ case 16:return '<div class="hunters">'+icons(s.replace(/<span.*?<\/span>/,'<i class="azure">'+vector(catArt.split('#ed8841').join('#579df7'))+'Синий кот</i>'))+'</div>'
  case 17:return '<div class="ticket">'+s+'</div>'
- case 19:return s.replaceAll('#b2c3d74a','#bedbff66')
+ case 19:return s.split('#b2c3d74a').join('#bedbff66')
  case 20:return '<span class="cutout">'+s+'</span>'
  case 21:return s.replace(/<circle cx="160" cy="([^"]+)"[^>]*\/>/,(_,y)=>moveArt(145,+y-18,heartArt+stroke('M15 38L20 49H28L33 38',gold,2)+sq(19,48,11,7,1,gold),.64))
  case 22:return s.replace(/<circle cx="([^"]+)" cy="104"[^>]*\/>/,(_,x)=>moveArt(+x-14,85,shape('M14 0L28 29L14 23L0 29Z',gold)))
  case 23:return fig(line(180-a,180,a<0?rose:gold)+title(160,82,s))
- case 24:case 47:return s.replaceAll('✣',vector(dotArt(15,18,10,aqua)+dotArt(33,18,10,aqua)+sq(19,10,10,28,5,gold))).replaceAll('⚪',vector(tilesArt['⚪'])).replaceAll('🟡',vector(tilesArt['🟡'])).replaceAll('♡',vector(heartArt))
+ case 24:case 47:return s.split('✣').join(vector(dotArt(15,18,10,aqua)+dotArt(33,18,10,aqua)+sq(19,10,10,28,5,gold))).split('⚪').join(vector(tilesArt['⚪'])).split('🟡').join(vector(tilesArt['🟡'])).split('♡').join(vector(heartArt))
  case 25:return fig(repeatArt(a,i=>moveArt(128+(i-(a-1)/2)*29,11,flameArt,1.3))+title(160,96,s.replace('🔥','Огонь')))
  case 26:return s
  case 27:return s.replace('<path','<path d="M140 0V116M180 0V116" stroke="#98d9ff70" stroke-width="2"/><path')
  case 28:return '<span class="drum">'+s+'</span>'
- case 29:return s.replaceAll('r="11"','r="11" stroke="#fff" stroke-width="1"')
+ case 29:return s.split('r="11"').join('r="11" stroke="#fff" stroke-width="1"')
  case 30:return '<span class="stone">'+s+'</span>'
  case 31:return ''
  case 32:return '<div class="'+(s==='Ах!'?'burst':'whisper')+'">'+s+'</div>'

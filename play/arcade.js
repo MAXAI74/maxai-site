@@ -6,20 +6,21 @@ const kinds={galya:['галя_отмена','Проверь чек на касс
 const cover=t=>'/media/preview-v1/'+encodeURIComponent(t.slug)+'.webp'
 const rand=n=>Math.floor(Math.random()*n)
 function shuffle(a){for(let i=a.length-1;i;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
-function stop(){clearTimeout(timer);if(audio){audio.pause();audio=null}main.className='';document.querySelector('header b').textContent='MAXAI';main.replaceChildren();window.scrollTo(0,0)}
+function clearGame(){cancelPending();clearTimeout(timer);if(audio){const old=audio;audio=null;old.onerror=null;old.pause();old.removeAttribute('src');old.load()}main.className='';document.querySelector('header b').textContent='MAXAI';main.textContent='';window.scrollTo(0,0)}
 function current(){return catalog.find(t=>t.slug===selected)}
-function setRoute(hash=''){history.replaceState(null,'','?song='+encodeURIComponent(selected)+(choices.has(current().index)?'&version='+choices.get(current().index):'')+(hash?'#'+hash:''))}
+function gameURL(hash=''){return '?song='+encodeURIComponent(selected)+(choices.has(current().index)?'&version='+choices.get(current().index):'')+(hash?'#'+hash:'')}
+function setRoute(hash=''){try{if(location.protocol!=='file:')history.replaceState(null,'',gameURL(hash))}catch(e){/* Some embedded browsers disallow history updates. */}}
 function closeHub(){if(embedded)parent.postMessage('mx-close',location.origin);else location.href='/'}
 if(embedded){quit.textContent='Закрыть ×';quit.onclick=e=>{e.preventDefault();closeHub()}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(game)menu();else closeHub()}})
 document.addEventListener('visibilitychange',()=>{if(!audio)return;if(document.hidden)audio.pause();else audio.play().catch(()=>{})})
-function start(id){
+function launchGame(id){
  if(id==='story'&&specials[current().index])id=specials[current().index]
- stop();main.onclick=null;back.disabled=false;back.textContent='← Все игры';back.onclick=menu;game=id
+ clearGame();main.onclick=null;back.disabled=false;back.textContent='← Все игры';back.onclick=menu;game=id
  if(kinds[id])selected=kinds[id][0];if(id==='line'&&!verses[current().index])game=id='pairs'
  setRoute(id)
  const t=current(),listen=`<a class="go" href="${t.listen}" target="_blank" rel="noopener">▶ Слушать</a>`
- if(id==='galya'){main.className='full';main.innerHTML='<iframe id="gal" title="Галя, отмена!" src="galya/index.html?v=6" allow="web-share"></iframe>';document.querySelector('header b').innerHTML=listen;return}
+ if(id==='galya'){main.className='full';main.innerHTML='<iframe id="gal" title="Галя, отмена!" allow="autoplay; web-share"></iframe>';$('#gal').srcdoc=checkoutPage;document.querySelector('header b').innerHTML=listen;return}
  const puzzle=id==='puzzle',mask=id==='mask'
  const rules=id==='story'?stories[t.index].rules:id==='line'?'Нажимай на слова в том порядке, в котором они звучат в песне. За строку без подсказки — два очка.':id==='pairs'?'Открывай по две карты. Найди одинаковые обложки за минимум ходов.':puzzle?'Нажми на два фрагмента, чтобы поменять их местами. Собери картинку за минимум ходов.':mask?'Запомни маски. После вспышки нажми на ту, что сменила цвет. У тебя три жизни.':'Найди пятак за 7 проб. Цифра показывает расстояние до него в шагах по прямой или с поворотом. По диагонали ходить нельзя.'
  main.innerHTML=`<div id="panel"><div class="row"><h1>${t.title}</h1>${puzzle?'<img id="hint" alt="Образец" src="'+cover(t)+'">':''}<button id="sound">Звук</button></div>${id==='story'?'<h2>'+stories[t.index].title+'</h2>':''}<p>${rules}</p><div class="meter" role="status"></div><div class="board"></div><p id="msg" aria-live="polite"></p><footer>${listen}<button id="again">Заново</button><button id="share">Поделиться</button></footer></div>`
@@ -32,7 +33,7 @@ function start(id){
  }
  }
  $('#again').onclick=()=>start(id)
- const share=async e=>{const url=location.href;try{if(navigator.share)await navigator.share({title:'MAXAI · '+t.title,url});else{await navigator.clipboard.writeText(url);e.target.textContent='Скопировано'}}catch(err){if(err.name!=='AbortError')window.prompt('Ссылка на игру',url)}}
+ const share=async e=>{const url='https://www.maxai.su/play/'+gameURL(id);try{if(navigator.share)await navigator.share({title:'MAXAI · '+t.title,url});else{await navigator.clipboard.writeText(url);e.target.textContent='Скопировано'}}catch(err){if(err.name!=='AbortError')window.prompt('Ссылка на игру',url)}}
  $('#share').onclick=share
  function finish(title,details,value){
  clearTimeout(timer);if(audio){audio.pause();audio=null}
@@ -45,29 +46,30 @@ function start(id){
  const next=document.createElement('button'),other=catalog[(catalog.indexOf(t)+1)%catalog.length]
  next.textContent='Следующая игра · '+other.title+' →';next.onclick=()=>{selected=other.slug;start('story')};$('.result').append(next)
  }
- function cells(n,cls,fn){board.style.setProperty('--n',n);board.replaceChildren();return Array.from({length:n*n},(_,i)=>{const b=document.createElement('button');b.className=cls;if(cls==='soil')b.style.setProperty('--rock',((i*137)%360)+'deg');b.setAttribute('aria-label','Ряд '+(1+Math.floor(i/n))+', место '+(1+i%n));b.onclick=()=>fn(i,b);board.append(b);return b})}
+ function cells(n,cls,fn){board.style.setProperty('--n',n);board.textContent='';return Array.from({length:n*n},(_,i)=>{const b=document.createElement('button');b.className=cls;if(cls==='soil')b.style.setProperty('--rock',((i*137)%360)+'deg');b.setAttribute('aria-label','Ряд '+(1+Math.floor(i/n))+', место '+(1+i%n));b.onclick=()=>fn(i,b);board.append(b);return b})}
  const versions=t.samples, sound=$('#sound')
  const pick=()=>versions.find(v=>v.id===choices.get(t.index))||versions[0]
  const url=()=>'/play/songs/'+pick().id+'.mp3'
  const source=url()
  if(source){
- audio=new Audio(source);audio.loop=true
+ audio=new Audio();audio.loop=true
  const track=audio
  function play(){
  track.muted=muted
  sound.textContent=muted?'Включить звук':'Выключить звук'
  track.play().catch(()=>{if(audio===track)sound.textContent='Включить звук'})
  }
- sound.onclick=()=>{muted=track.paused?false:!muted;play()}
- track.onerror=()=>{sound.textContent='Повторить загрузку';sound.onclick=()=>{track.load();play()}}
+ const retry=()=>{if(audio!==track)return;sound.disabled=false;sound.textContent='Повторить звук';sound.onclick=()=>{connect()}}
+ track.onerror=retry
+ function connect(){sound.onclick=()=>{muted=track.paused?false:!muted;play()};track.src=url();play()}
  if(versions.length>1){
  const sel=document.createElement('select')
  sel.setAttribute('aria-label',t.index===9?'Песня трибьюта':'Версия песни')
  for(const v of versions)sel.add(new Option('♫ '+v.label,v.id,false,v.id===pick().id))
- sel.onchange=()=>{choices.set(t.index,Number(sel.value));setRoute(id);track.src=url();play()}
+ sel.onchange=()=>{choices.set(t.index,Number(sel.value));setRoute(id);connect()}
  sound.parentElement.after(sel)
  }
- play()
+ connect()
  }else sound.replaceWith(Object.assign(document.createElement('small'),{textContent:'Без фонограммы'}))
  if(id==='story'){scene(t,board,meter,msg,finish);return}
  if(id==='line'){
@@ -79,7 +81,7 @@ function start(id){
  while(words.join(' ')===original.join(' ')&&new Set(original).size>1)shuffle(words)
  const answer=document.createElement('div');answer.className='answer';answer.textContent='…'
  const options=document.createElement('div');options.className='options'
- board.replaceChildren(answer,options)
+ board.textContent='';board.append(answer,options)
  let built=[],clean=true
  meter.textContent='Строка '+(step+1)+' из 5 · Очки '+score
  msg.textContent='С какого слова начинается строка?'
@@ -147,5 +149,3 @@ function start(id){
  }
  round()
 }
-const context=new URLSearchParams(location.search).get('song')
-fetch('/src/tracks.json?v=3').then(r=>r.json()).then(data=>{catalog=data.reverse();selected=catalog.some(t=>t.slug===context)?context:catalog[0].slug;const v=new URLSearchParams(location.search).get("version");if(v!==null&&current().samples.some(x=>x.id===Number(v)))choices.set(current().index,Number(v));const id=location.hash.slice(1);if(Object.hasOwn(kinds,id)||['puzzle','line','pairs','story'].includes(id))start(id);else menu()}).catch(()=>{main.innerHTML='Не удалось загрузить каталог. <a href="/play/">Повторить</a>'})
