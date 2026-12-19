@@ -19,11 +19,18 @@ function start(id){
  if(kinds[id])selected=kinds[id][0];if(id==='line'&&!verses[current().index])game=id='pairs'
  setRoute(id)
  const t=current(),listen=`<a class="go" href="${t.listen}" target="_blank" rel="noopener">▶ Слушать</a>`
- if(id==='galya'){main.className='full';main.innerHTML='<iframe id="gal" title="Галя, отмена!" src="galya/index.html" allow="web-share"></iframe>';document.querySelector('header b').innerHTML=listen;return}
+ if(id==='galya'){main.className='full';main.innerHTML='<iframe id="gal" title="Галя, отмена!" src="galya/index.html?v=5" allow="web-share"></iframe>';document.querySelector('header b').innerHTML=listen;return}
  const puzzle=id==='puzzle',mask=id==='mask'
  const rules=id==='story'?stories[t.index].rules:id==='line'?'Нажимай на слова в том порядке, в котором они звучат в песне. За строку без подсказки — два очка.':id==='pairs'?'Открывай по две карты. Найди одинаковые обложки за минимум ходов.':puzzle?'Нажми на два фрагмента, чтобы поменять их местами. Собери картинку за минимум ходов.':mask?'Запомни маски. После вспышки нажми на ту, что сменила цвет. У тебя три жизни.':'Найди пятак за 7 проб. Цифра показывает расстояние до него в шагах по прямой или с поворотом. По диагонали ходить нельзя.'
  main.innerHTML=`<div id="panel"><div class="row"><h1>${t.title}</h1>${puzzle?'<img id="hint" alt="Образец" src="'+cover(t)+'">':''}<button id="sound">Звук</button></div>${id==='story'?'<h2>'+stories[t.index].title+'</h2>':''}<p>${rules}</p><div class="meter" role="status"></div><div class="board"></div><p id="msg" aria-live="polite"></p><footer>${listen}<button id="again">Заново</button><button id="share">Поделиться</button></footer></div>`
  const board=$('.board'),meter=$('.meter'),msg=$('#msg')
+ if(['story','mask','klad'].includes(id)){
+ const panel=$('#panel');panel.dataset.world=t.index
+ panel.style.setProperty('--scape','url('+artwork(t)+')')
+ if(mask||id==='klad'){
+    const view=document.createElement('div');view.className='specialArt';view.innerHTML='<strong>'+subject(t).title+'</strong>';board.before(view)
+ }
+ }
  $('#again').onclick=()=>start(id)
  const share=async e=>{const url=location.href;try{if(navigator.share)await navigator.share({title:'MAXAI · '+t.title,url});else{await navigator.clipboard.writeText(url);e.target.textContent='Скопировано'}}catch(err){if(err.name!=='AbortError')window.prompt('Ссылка на игру',url)}}
  $('#share').onclick=share
@@ -33,12 +40,12 @@ function start(id){
  const key='maxai:'+id+':'+selected
  let record=''
  try{let best=Number(localStorage.getItem(key))||0;if(value>0&&(!best||((mask||id==='line')?value>best:value<best)))localStorage.setItem(key,best=value);if(best)record=' · Рекорд '+best}catch{}
- main.innerHTML=`<div class="result"><img src="${cover(t)}" alt=""><h1>${t.title}</h1><h2>${title}</h2><p>${details+record}</p><div class="row"><button id="again" class="go">Ещё раз</button>${listen}<button id="share">Поделиться</button></div></div>`
+ main.innerHTML=`<div class="result"><img class="endArt" src="${['story','mask','klad'].includes(id)?artwork(t):cover(t)}" alt=""><h1>${t.title}</h1><h2>${title}</h2><p>${details+record}</p><div class="row"><button id="again" class="go">Ещё раз</button>${listen}<button id="share">Поделиться</button></div></div>`
  $('#again').onclick=()=>start(id);$('#share').onclick=share;window.scrollTo(0,0)
  const next=document.createElement('button'),other=catalog[(catalog.indexOf(t)+1)%catalog.length]
  next.textContent='Следующая игра · '+other.title+' →';next.onclick=()=>{selected=other.slug;start('story')};$('.result').append(next)
  }
- function cells(n,cls,fn){board.style.setProperty('--n',n);board.replaceChildren();return Array.from({length:n*n},(_,i)=>{const b=document.createElement('button');b.className=cls;b.setAttribute('aria-label','Ряд '+(1+Math.floor(i/n))+', место '+(1+i%n));b.onclick=()=>fn(i,b);board.append(b);return b})}
+ function cells(n,cls,fn){board.style.setProperty('--n',n);board.replaceChildren();return Array.from({length:n*n},(_,i)=>{const b=document.createElement('button');b.className=cls;if(cls==='soil')b.style.setProperty('--rock',((i*137)%360)+'deg');b.setAttribute('aria-label','Ряд '+(1+Math.floor(i/n))+', место '+(1+i%n));b.onclick=()=>fn(i,b);board.append(b);return b})}
  const versions=t.samples, sound=$('#sound')
  const pick=()=>versions.find(v=>v.id===choices.get(t.index))||versions[0]
  const url=()=>'/play/songs/'+pick().id+'.mp3'
@@ -135,7 +142,7 @@ function start(id){
  if(i===target){score++;msg.textContent='Верно!'}else{lives--;msg.textContent='Менялась выделенная маска';masks[i].style.opacity='.35'}
  timer=setTimeout(()=>lives?round():finish('Маски сняты','Угадано '+score,score),900)
  })
- masks.forEach((b,i)=>{b.disabled=true;b.style.setProperty('--hue',colors[a[i]]);b.innerHTML='<svg viewBox="0 0 100 90" aria-hidden="true"><path fill="#fff6df" d="M8 16Q30 2 50 20Q70 2 92 16C86 74 66 64 50 80C34 64 14 74 8 16"/><path fill="#24172d" d="M19 30Q38 28 44 44Q25 47 19 30M81 30Q62 28 56 44Q75 47 81 30M38 57Q50 62 62 57Q50 71 38 57"/></svg>'})
+ masks.forEach((b,i)=>{b.disabled=true;b.style.setProperty('--hue',colors[a[i]]);b.innerHTML='<svg viewBox="0 0 100 90" aria-hidden="true"><path fill="#fff6df" d="M8 16Q30 2 50 20Q70 2 92 16C86 74 66 64 50 80C34 64 14 74 8 16"/><path fill="#24172d" d="M19 30Q38 28 44 44Q25 47 19 30M81 30Q62 28 56 44Q75 47 81 30M38 57Q50 62 62 57Q50 71 38 57"/>'+maskJewel(i)+'</svg>'})
  timer=setTimeout(()=>{board.style.opacity='0';timer=setTimeout(()=>{masks[target].style.setProperty('--hue',colors[(a[target]+1+rand(3))%4]);board.style.opacity='1';masks.forEach(b=>b.disabled=false);msg.textContent='Какая маска поменяла цвет?'},340)},1600+n*230)
  }
  round()

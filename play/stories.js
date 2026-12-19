@@ -3,14 +3,14 @@ const stories={}
 function song(n,title,about,rules,play){stories[n]={title,about,rules,play}}
 function scene(t,board,meter,msg,finish){
  const story=stories[t.index], list=(n,f)=>Array.from({length:n},(_,i)=>f(i))
- board.className='stage';board.style.setProperty('--art','url("'+cover(t)+'")')
+ board.className='stage';board.dataset.art=t.index;board.style.setProperty('--art','url("'+artwork(t)+'")')
  board.innerHTML='<div class="visual"></div><div class="keys"></div>'
  const art=board.firstChild,keys=board.lastChild
  let ended=false
- const show=(s,m='',note='')=>{art.innerHTML=s;meter.textContent=m;msg.textContent=note}
+ const show=(s,m='',note='')=>{art.innerHTML=frameArt(t.index,s,m,note);if(meter.textContent!==m)meter.textContent=m;if(msg.textContent!==note)msg.textContent=note}
  const keysOf=(items,fn,cols=2,grid=false)=>{
  keys.replaceChildren();keys.style.setProperty('--cols',cols);keys.className='keys'+(grid?' tiles':'')
- items.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.disabled=v===null;b.textContent=v??'';b.setAttribute('aria-label',grid?'Ряд '+(1+Math.floor(i/cols))+', место '+(i%cols+1)+' · '+(v||'пусто'):v||'Пусто');b.onclick=()=>{if(!ended){fn(i,b)}};keys.append(b)})
+ items.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.disabled=v===null;b.textContent=v??'';dressKey(b,v,t.index,grid,i);b.setAttribute('aria-label',grid?'Ряд '+(1+Math.floor(i/cols))+', место '+(i%cols+1)+' · '+(v||'пусто'):v||'Пусто');b.onclick=()=>{if(!ended){fn(i,b)}};keys.append(b)});enrichButtons(keys)
  }
  function done(s,ok=true){if(ended)return;ended=true;clearTimeout(timer)
  if(ok)try{localStorage.setItem('mx-won-'+t.index,'1')}catch{}
@@ -40,7 +40,7 @@ song(2,'Дальний разговор','Два часовых пояса. Од
  keysOf(['− час','Позвонить','+ час'],j=>{if(j===1){if(h<18||h>22||h+d<20||h+d>21)return note('Один из вас ещё занят.');if(++i===3)return done('У вас снова нашлось время поговорить.');h=16}else h=Math.min(23,Math.max(14,h+j-1));draw()},3)}draw()
 })
 song(3,'Кольца волхвов','Сними оковы и вернись на землю.','Жрец запер три кольца на первом столбе. Перенеси их на третий. Выбирай откуда и куда. Большое на малое класть нельзя.',({show,keysOf,done,note})=>{
- let a=[[3,2,1],[],[]],p=-1;function draw(){show(a.map((x,i)=>'<div class="pole">'+x.slice().reverse().map(v=>'<b style="width:'+v*28+'%"></b>').join('')+'</div>').join(''),'На земле · '+a[2].length+' / 3',p<0?'Выбери столб с кольцом':'Перенеси верхнее кольцо со столба '+(p+1))
+ let a=[[3,2,1],[],[]],p=-1;function draw(){show(a.map((x,i)=>'<div class="pole'+(p===i?' lifted':'')+'">'+x.slice().reverse().map(v=>'<b data-ring="'+v+'" style="width:'+v*28+'%"></b>').join('')+'</div>').join(''),'На земле · '+a[2].length+' / 3',p<0?'Выбери столб с кольцом':'Перенеси верхнее кольцо со столба '+(p+1))
  keysOf(['I','II','III'],i=>{if(p<0){if(a[i].length)p=i}else{if(a[i].at(-1)<a[p].at(-1))return note('Здесь кольцо меньше.');a[i].push(a[p].pop());p=-1}if(a[2].length===3)return done('Кольца спали. Антей снова чувствует землю.');draw()},3)}draw()
 })
 song(4,'Источник','Соедини родник с берегом души.','Поворачивай русла по часовой стрелке. Вода идёт от капли к сердцу. Собери одну непрерывную линию через все девять клеток.',({show,grid,done,list})=>{
@@ -252,9 +252,13 @@ song(56,'Снова жив','Постепенно раскачай маятни�
  let x=0,n=0,c=-1,phase=0;keysOf(['Подтолкнуть'],()=>{if(c===phase)return;c=phase;if(Math.abs(x)<.32){if(++n===4)done('Утро снова набрало ход.')}else n=Math.max(0,n-1)},1)
  loop(t=>{let a=t*1.7;phase=Math.floor(a/Math.PI);x=Math.cos(a);let xx=160+x*(32+n*22),yy=101-45*x*x;show(svg('<path d="M160 4L'+xx+' '+yy+'" stroke="#fff9" stroke-width="2"/>'+orb(xx,yy,11,Math.abs(x)<.32?'var(--ink)':'#ffd9b2')),'Энергия · '+n+' / 4',Math.abs(x)<.32?'Толкай!':'Жди нижней точки')})
 })
-song(57,'Свет в осколках','Собери луч из разбитых зеркал.','Поворачивай зеркала на пути луча от левого края к солнцу справа внизу. Луч меняет направление на каждом зеркале.',({show,grid,done,walk,adjacent})=>{
+song(57,'Свет в осколках','Собери луч из разбитых зеркал.','Поворачивай зеркала на пути луча от левого края к солнцу справа внизу. Луч меняет направление на каждом зеркале.',({show,grid,done,walk,adjacent,keys})=>{
  let m={2:0,6:1,5:0,13:0};function draw(){let p=0,d=1,path=[];while(p>=0&&p<16&&!path.includes(p)){path.push(p);if(p===15&&d===1)return done('В осколках появился рассвет.');if(p in m)d=(m[p]?[3,2,1,0]:[1,0,3,2])[d];let q=walk(p,d,4);if(!adjacent(p,q,4))break;p=q}
- show('→　　☀','Длина луча · '+path.length,'Коснись наклонной черты.');grid(16,4,i=>i===0?'→':i===15?'☀':i in m?(m[i]?'╲':'╱'):path.includes(i)?'✦':'·',i=>{if(i in m){m[i]^=1;draw()}})}draw()
+ show('→　　☀','Длина луча · '+path.length,'Коснись наклонной черты.');grid(16,4,i=>i===0?'→':i===15?'☀':i in m?(m[i]?'╲':'╱'):path.includes(i)?'✦':'·',i=>{if(i in m){m[i]^=1;draw()}})
+ for(const [j,z] of path.entries()){
+ const cell=keys.children[z],before=path[j-1],next=path[j+1]??(z+[-4,1,4,-1][d])
+ if(z!==15)cell.innerHTML+=vector([before===undefined?-1:before-z,next-z].map(delta=>({1:'M24 24H48','-1':'M24 24H0',4:'M24 24V48','-4':'M24 24V0'})[delta]).filter(Boolean).map(d=>stroke(d,'#fff7ad',3)).join(''),48,48,'ray')
+ }}draw()
 })
 song(58,'Дежурный свет','Передавай свет между двумя окнами до рассвета.','Искра летит от окна к окну. Подхвати её у подсвеченного края. После каждого перелёта ночь ускоряется.',({show,keysOf,loop,done,lose,svg,orb,bar})=>{
  let n=0,x=0,k=0,time=0;keysOf(['Левое окно','Правое окно'],i=>{if(i!==1-n%2||x<.77)return lose('Окно открылось раньше времени.');k=time;x=0;if(++n===6)return done('Уже рассвет. Оба окна всё ещё горят.')})
@@ -268,24 +272,30 @@ song(60,'Разные маршруты','Найди общий вечер для
  const a=[['Танцы',4,0],['Кино',2,2],['Тишина',0,4],['Сквер',1,1],['Кафе',3,1],['Дом',1,3]],p=new Set()
  function draw(){let x=sum([...p].map(i=>a[i][1])),y=sum([...p].map(i=>a[i][2]));if(p.size===3&&x===5&&y===5)return done('Разные вкусы, общий вечер.');show('Она '+x+'　Он '+y,'Остановки · '+p.size+' / 3');keysOf(a.map(([v,l,r],i)=>!p.has(i)&&p.size===3?null:(p.has(i)?'✓ ':'')+v+' '+l+' / '+r),i=>{p.has(i)?p.delete(i):p.add(i);draw()})}draw()
 })
-song(62,'След на стекле','Освободи запотевшее стекло от старых следов.','Соедини одинаковые знаки на одной линии без преград. После удаления остальные следы осыпаются вниз.',({show,grid,done,lose,adjacent,list})=>{
+song(62,'След на стекле','Освободи запотевшее стекло от старых следов.','Соедини одинаковые знаки на одной линии без преград. После удаления остальные следы осыпаются вниз.',({show,grid,done,lose,adjacent,list,keys})=>{
  let a=['◉','◇','△','△','◉','◇','✦','☾','♢','♢','✦','☾','♡','♡','✧','✧'],p=-1
  function valid(x,y){if(x===y||!a[x]||a[x]!==a[y]||x%4!==y%4&&Math.floor(x/4)!==Math.floor(y/4))return false;let d=x%4===y%4?4:1;for(let i=Math.min(x,y)+d;i<Math.max(x,y);i+=d)if(a[i])return false;return true}
- function draw(){show(p<0?'❄　　☀':'Выбрано · '+a[p],'Следов · '+a.filter(Boolean).length);grid(16,4,i=>a[i],i=>{if(p<0)p=i;else if(valid(p,i)){a[p]=a[i]=null;p=-1;for(let x=0;x<4;x++){let q=list(4,y=>a[x+y*4]).filter(Boolean);for(let y=3;y>=0;y--)a[x+y*4]=q.pop()||null}if(!a.some(Boolean))return done('Стекло чистое. За ним новый день.');if(!a.some((_,x)=>a.some((_,y)=>valid(x,y))))return lose('Следы перекрыли друг друга.')}else p=p===i?-1:i;draw()})}draw()
+ function draw(){show(p<0?'❄　　☀':'Выбрано · '+a[p],'Следов · '+a.filter(Boolean).length);grid(16,4,i=>a[i],i=>{if(p<0)p=i;else if(valid(p,i)){a[p]=a[i]=null;p=-1;for(let x=0;x<4;x++){let q=list(4,y=>a[x+y*4]).filter(Boolean);for(let y=3;y>=0;y--)a[x+y*4]=q.pop()||null}if(!a.some(Boolean))return done('Стекло чистое. За ним новый день.');if(!a.some((_,x)=>a.some((_,y)=>valid(x,y))))return lose('Следы перекрыли друг друга.')}else p=p===i?-1:i;draw()});if(p>=0)keys.children[p].setAttribute('aria-pressed','true')}draw()
 })
 song(63,'Кого боится стадо','Пастух прогнал волков. Почему в загоне стало на одну овцу меньше?','Осмотри два места до заката. Сопоставь слова пастуха со следами и выбери, куда вывести стадо.',({show,keysOf,done,lose,list,pick,svg,orb})=>{
  const gate=rand(3),trap=(gate+1+rand(2))%3,wolf=3-gate-trap,names=['У реки','У мельницы','У сосен']
  const clue=[['У кормушки','Кормом выложена дорожка к воротам «'+names[trap]+'». За ними щеколда только снаружи.'],['На опушке','Свежие волчьи следы у ворот «'+names[wolf]+'».'],['У ручья','От ворот «'+names[gate]+'» следы овец идут в обе стороны.'],['У сарая','В старой записи сказано: «Через ворота „'+names[gate]+'“ стадо всегда возвращалось целиком».']]
  let seen=[],stage=0
  function draw(){
- const sky=svg(`<defs><linearGradient id="sunset" x2="0" y2="1"><stop stop-color="#343956"/><stop offset=".58" stop-color="#e99267"/><stop offset="1" stop-color="#f8d78e"/></linearGradient><g id="fir"><path fill="#213937" d="M0 0l-7 14h3l-6 10h7v5h5v-5h8L4 14h3Z"/></g><g id="sheep"><path d="M-5 0v7m9-7v7" stroke="#181925" stroke-width="2"/><ellipse rx="9" ry="5.6" fill="#fff1d2"/><circle cx="7" cy="-2" r="4" fill="#332938"/></g></defs>
- <rect width="320" height="116" fill="url(#sunset)" rx="12"/>${orb(215,20+seen.length*15,16,'#ffe9a7')}
- <path fill="#765459" d="M0 43Q70 19 135 46T320 33V110H0Z"/><path fill="#465a4a" d="M0 44Q70 74 145 47T320 49V116H0Z"/>
+ const checked=i=>i===gate?(seen.includes(2)||seen.includes(3)):i===wolf?seen.includes(1):seen.includes(0)
+ const sky=svg(`<defs>
+ <linearGradient id="meadow" x2="0" y2="1"><stop stop-color="#76543d"/><stop offset=".46" stop-color="#50523b"/><stop offset="1" stop-color="#1b3030"/></linearGradient>
+ <g id="fir"><path fill="#203233" d="M0 0l-7 14h3l-6 10h7v5h5v-5h8L4 14h3Z"/><path fill="#526646" d="M0 1L-7 14L-2 12L-7 20L0 18Z"/></g>
+ <g id="sheep"><ellipse cy="7" rx="12" ry="2" fill="#192d31"/><path d="M-5 0v7m9-7v7" stroke="#181925" stroke-width="2.4"/><path fill="#efd6aa" d="M-8 3Q-14 -3 -7 -5Q-4 -9 0 -7Q7 -9 9 -3Q9 5 2 5Q-4 7 -8 3"/><ellipse rx="7" ry="4" cy="-2" fill="#fff1d2"/><ellipse cx="7" cy="-1" rx="3.6" ry="4.3" fill="#3c2a32"/><path d="M4 -3l-3 -3m8 3 3-3" stroke="#3c2a32" stroke-width="2.6"/><circle cx="8" cy="-2" r=".85" fill="#fff9cd"/></g>
+ <g id="gate"><path d="M0 28V-1M56 28V-1M0 2H56M0 18H56M2 19L54 1M2 1L54 19" fill="none" stroke="#493029" stroke-width="5"/><path d="M-1 26V-2M55 26V-2M0 0H56M0 16H56M2 17L54 0M2 0L54 17" fill="none" stroke="#dfae70" stroke-width="2"/></g></defs>
+ <path fill="url(#meadow)" d="M0 48Q70 64 145 47T320 45V116H0Z"/>
  <path fill="#7da6ab" d="M48 51Q-10 73 36 83T0 114H58Q101 88 47 80T48 51"/>
- <g transform="translate(155 32)"><path d="M-9 24l4-22h10l4 22Z" fill="#c59a75"/><g stroke="#312432" stroke-width="4"><path d="M-13 18L13 -8M-13 -8L13 18"/><animateTransform attributeName="transform" type="rotate" from="0 0 5" to="360 0 5" dur="14s" repeatCount="indefinite"/></g></g>
+ <path fill="none" stroke="#fdd998" stroke-width="1.5" d="M28 66h11m-21 6h12m24 13h8m-21 9h23m-57 12h24"/>
+ <g transform="translate(155 23)"><path d="M-10 30l5-25h10l5 25Z" fill="#c59a75"/><path fill="#40282c" d="M-8 7L0 -3 8 7ZM-3 30V20H3V30"/><g stroke="#312432" stroke-width="4"><path d="M-14 19L14 -9M-14 -9L14 19"/><path d="M-15 17l9-9M4 13l9 9M6 3l10-10M-16 -7l9 9" stroke="#dbb67f" stroke-width="2"/><animateTransform attributeName="transform" type="rotate" from="0 0 5" to="360 0 5" dur="14s" repeatCount="indefinite"/></g></g>
  <use href="#fir" x="257" y="24"/><use href="#fir" x="274" y="15"/><use href="#fir" x="289" y="27"/>
- <path d="M0 100Q120 68 320 92V116H0Z" fill="#283e37"/>
- ${list(3,i=>'<g transform="translate('+(24+i*105)+' 55)" stroke="#ebbf8e" stroke-width="4"><path d="M0 28V0H56V28M0 16H56"/><rect x="18" y="1" width="20" height="20" rx="4" fill="#302b32" stroke="none"/><text x="28" y="16" text-anchor="middle" stroke="none" fill="white" font-size="13">'+(i+1)+'</text></g>').join('')}
+ <path d="M0 104Q120 68 320 92V116H0Z" fill="#273c36"/>
+ ${list(60,i=>'<path d="M'+((i*37)%320)+' '+(95+i*7%21)+'l-2 -4 3 2 2 -4" fill="'+['#a7814a','#5e6644','#3a5443'][i%3]+'"/>').join('')}
+ ${list(3,i=>'<g transform="translate('+(24+i*105)+' 55)"><use href="#gate"/><rect x="17" y="-2" width="22" height="22" rx="5" fill="#302b32" stroke="'+(checked(i)?'#ffef92':'#9e7a5a')+'" stroke-width="1.5"/><text x="28" y="14" text-anchor="middle" fill="white" font-size="14">'+(i+1)+'</text></g>').join('')}
  ${list(6,i=>'<use href="#sheep" x="'+(80+i*29)+'" y="'+(95+i%2*8)+'"/>').join('')}`)
  show(sky,seen.length===2?'Закат · выбери ворота':'Осмотров до заката · '+(2-seen.length),'Пастух зовёт к воротам «'+names[trap]+'».')
  const log=document.createElement('div');log.className='log';log.textContent=seen.map(i=>clue[i][1]).join(' ');if(seen.length)document.querySelector('.visual').after(log)

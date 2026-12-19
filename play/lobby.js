@@ -13,7 +13,7 @@ function menu(){
  main.innerHTML='<div class="row"><h1>Игры по песням</h1><button id="mix">Наугад ↝</button></div><div class="pick"><button id="prev" aria-label="Предыдущий релиз">‹</button><label class="picker"><span></span><select aria-label="Выбери релиз">'+catalog.map(t=>'<option value="'+t.slug+'">'+(won(t)?'✓ ':'')+t.title+'</option>').join('')+'</select></label><button id="next" aria-label="Следующий релиз">›</button></div><div id="preview"></div><details id="library"><summary>Все игры по песням · '+catalog.length+'</summary><input type="search" placeholder="Найти песню или игру" aria-label="Поиск"><div id="shelf"></div></details>'
  function render(){
  const t=current(),s=subject(t);$('select').value=t.slug;$('.picker span').textContent=t.title
- $('#preview').innerHTML='<button data-id="'+(specials[t.index]||'story')+'" class="hero" style="--wash:rgb('+t.accent+');--art:url('+cover(t)+')"><span class="by">'+(won(t)?'✓ Пройдено · ':'')+t.title+'</span><strong>'+s.title+'</strong><span>'+s.about+'</span><b>Играть →</b></button><h2>Ещё с этой музыкой</h2><section class="modes">'+modes.filter(([id])=>id!=='line'||verses[t.index]).map(card).join('')+'</section>'
+ $('#preview').innerHTML='<button data-id="'+(specials[t.index]||'story')+'" class="hero" style="--wash:rgb('+t.accent+');--art:url('+artwork(t)+')"><span class="by">'+(won(t)?'✓ Пройдено · ':'')+t.title+'</span><strong>'+s.title+'</strong><span>'+s.about+'</span><b>Играть →</b></button><h2>Ещё с этой музыкой</h2><section class="modes">'+modes.filter(([id])=>id!=='line'||verses[t.index]).map(card).join('')+'</section>'
  setRoute()
  }
  function change(t){selected=t.slug;render()}
@@ -21,7 +21,7 @@ function menu(){
  $('#mix').onclick=()=>change(catalog.filter(t=>t.slug!==selected)[rand(catalog.length-1)])
  for(const [id,d] of [['#prev',-1],['#next',1]])$(id).onclick=()=>change(catalog[(catalog.indexOf(current())+d+catalog.length)%catalog.length])
  const norm=x=>x.toLowerCase().replaceAll('ё','е').replace(/[^а-яa-z0-9]/g,'')
- function shelf(){const q=norm($('input').value);$('#shelf').innerHTML=catalog.filter(t=>norm(t.title+subject(t).title).includes(q)).map(t=>'<button class="entry" data-song="'+t.slug+'"><img loading="lazy" width="48" height="48" src="'+cover(t)+'" alt=""><span><strong>'+t.title+'</strong><small>'+subject(t).title+'</small></span><i>'+(won(t)?'✓':'▶')+'</i></button>').join('')||'<p>Совпадений нет</p>'}
+ function shelf(){const q=norm($('input').value);$('#shelf').innerHTML=catalog.filter(t=>norm(t.title+subject(t).title).includes(q)).map(t=>'<button class="entry" data-song="'+t.slug+'"><img loading="lazy" width="48" height="48" src="'+artwork(t)+'" alt=""><span><strong>'+t.title+'</strong><small>'+subject(t).title+'</small></span><i>'+(won(t)?'✓':'▶')+'</i></button>').join('')||'<p>Совпадений нет</p>'}
  $('input').oninput=shelf;$('#library').ontoggle=()=>{if($('#library').open)shelf()}
  main.onclick=e=>{const b=e.target.closest('[data-id],[data-song]');if(!b)return;if(b.dataset.song){selected=b.dataset.song;start(specials[current().index]||'story')}else start(b.dataset.id)}
  render()
