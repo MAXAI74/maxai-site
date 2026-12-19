@@ -1,0 +1,177 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Галя, отмена! · Проверка на кассе · MAXAI</title><style>
+*{box-sizing:border-box}body{margin:0;color:#faf8f3;background:radial-gradient(ellipse at 75% 0,#292438,transparent 65%),#101116;font:16px/1.35 system-ui,sans-serif;min-height:100vh;min-height:100dvh;color-scheme:dark;--lime:#cafa8d;--bar:60px}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{position:sticky;top:0;z-index:5;height:calc(var(--bar) + env(safe-area-inset-top));padding:env(safe-area-inset-top) 14px 0;background:#101116f7;border-bottom:1px solid #fff2}header b a{letter-spacing:0;padding:9px;font-size:12px}header b{letter-spacing:.24em;font-size:13px;color:var(--lime)}
+button,a,select{cursor:pointer;font:inherit;border:0;text-decoration:none;color:inherit;touch-action:manipulation;border-radius:22px;background:#ffffff10;padding:10px 15px;font-size:14px;font-weight:650}button:hover,a:hover{filter:brightness(1.18);background-color:#ffffff21}button:active{transform:scale(.97)}:focus-visible{outline:3px solid white;outline-offset:2px}
+main{width:min(100%,720px);margin:auto;padding:16px clamp(14px,4vw,32px) calc(20px + env(safe-area-inset-bottom))}h1,h2,p{margin:0}h1{font-size:clamp(25px,6vw,36px);letter-spacing:-.04em}h2{font-size:21px;margin:17px 0 10px}p,small{color:#c6c5d0}p{margin:6px 0 13px;font-size:15px}
+
+
+select{max-width:100%;width:100%;background:#272934;min-height:45px}footer{margin:14px auto;flex-wrap:wrap}.go,.go:hover{background:var(--lime);color:#102015}.board{width:min(100%,49vh,445px);display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:5px;width:min(100%,49dvh,445px);aspect-ratio:1;margin:12px auto;isolation:isolate}.board button{border-radius:16%;padding:0;position:relative;min-width:0;aspect-ratio:1;display:grid;place-items:center;font-size:clamp(14px,4vw,24px)}
+.board .piece{background-size:300%;border-radius:6px}.board .picked{outline:3px solid var(--lime);z-index:2;transform:scale(.92)}
+#panel{max-width:490px;margin:auto}.meter{font-weight:750;color:var(--lime);font-variant-numeric:tabular-nums}#gal{width:min(100%,calc((100vh - var(--bar))*0.5625));display:block;border:0;width:min(100%,calc((100dvh - var(--bar) - env(safe-area-inset-top) - env(safe-area-inset-bottom))*0.5625));aspect-ratio:9/16;margin:auto}main.full{padding:0}.mask{background:radial-gradient(ellipse at 45% 28%,#fff5,transparent 60%),var(--hue);box-shadow:inset 0 -4px 10px #0005}.mask svg{width:85%;position:absolute}.soil{background:radial-gradient(ellipse at 30% 15%,#b18150,#593d2e);box-shadow:inset 0 -5px 8px #0004;color:#ffdea4}.soil:after{content:'';position:absolute;inset:30%;border:1px dashed #ffeab880;border-radius:50%}.soil.used:after{display:none}.soil.used{background:#292323}.soil.found{background:#feb940;color:#352207}
+.result{text-align:center;padding:4vh 0 14px}.result img{width:min(75%,32dvh);border-radius:20px;box-shadow:0 12px 50px #0006;margin-bottom:1em}.result h2{color:var(--lime);font-size:28px}.result .row{justify-content:center;flex-wrap:wrap}#hint{width:52px;border-radius:9px}#msg{min-height:42px}
+@media(max-height:500px) and (min-width:540px){#panel{max-width:100%;display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.board{grid-column:2;grid-row:1/6;width:min(100%,72dvh);margin:0}footer{margin:3px}body{--bar:48px}main{padding-top:8px}}
+.row{flex-wrap:wrap}.row h1{overflow-wrap:anywhere;max-width:100%}.flip{background:linear-gradient(140deg,#493e70,#282039);background-size:cover;color:#cafa8d}.flip:disabled{box-shadow:0 0 0 2px var(--lime);opacity:.8}.answer{background:linear-gradient(120deg,#302c45,#181925);border-radius:20px;min-height:110px;padding:20px;font:bold 24px/1.35 system-ui;color:#dcffae;overflow-wrap:anywhere;margin:16px 0}.options{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.options button{font-size:17px;background:#3c3950;overflow-wrap:anywhere;max-width:100%}.options button:disabled{opacity:.22}select{font-size:16px}#msg{margin-top:8px}#sound{font-size:13px}header b{min-width:0}header a,header button{padding:10px 11px}body{overflow-x:hidden}.words{grid-column:1/-1}
+
+#panel[data-world]{--ink:#ffda8b;--tint:#ad6d36;--deep:#241e26;--plate:#161320;--beam:rgba(255,230,141,.48)}#panel[data-world] h2,#panel[data-world] .meter{color:var(--ink)}#panel[data-world] h2{font-size:clamp(18px,4.7vw,22px);margin:7px 0 4px}#panel[data-world]>p{font-size:14px;line-height:1.38;margin:6px 0 9px}#panel[data-world] .meter{font-size:14px;font-variant-numeric:tabular-nums}.stage .visual,.specialArt{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(165px,48vw,245px);padding:12px;display:flex;align-items:flex-end;justify-content:center;text-shadow:0 1px 6px #000c;gap:3px;line-height:1.22}.stage .visual:before,.specialArt:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#070810ed 0%,#090c1745 48%,transparent 80%),var(--scape) center/cover;z-index:-2}.stage .visual:after,.specialArt:after{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle,#fff8cfab 0 1px,transparent 2px) 0 0/105px 92px,radial-gradient(circle,#ffdf9277 0 1px,transparent 2px) 20px 10px/155px 141px;animation:dust 15s linear infinite}@keyframes dust{to{background-position:30px -92px,0 -131px}}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}.log{padding:11px 15px;font-size:14px;background:#0003}.river{justify-content:space-between}.result .endArt{width:min(100%,430px);max-height:38dvh;object-fit:cover}.result>button{margin-top:16px}@media(max-width:390px){.mode{min-height:104px;padding:9px}.hero span{max-width:77%}}@media(max-height:650px){}@media(prefers-reduced-motion:reduce){.stage .visual:after,.specialArt:after{animation:none}}#panel footer{display:grid;grid-template-columns:1.04fr .8fr 1.2fr;gap:6px}#panel footer>*{padding:10px 4px;white-space:nowrap;font-size:clamp(11px,3.3vw,14px);text-align:center}@media(min-width:530px) and (min-height:580px){#panel[data-world]{max-width:525px}}
+#back{letter-spacing:0}.more{width:min(100%,520px);margin:18px auto 10px;padding:12px 0;border-top:1px solid #fff2}.more summary{padding:9px 0;color:var(--lime);font-weight:650;cursor:pointer}.more section{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:7px}.more .mode{display:flex;flex-direction:column;justify-content:space-between;padding:11px 9px;border-radius:14px;min-height:110px;background:linear-gradient(transparent,#101116ee 91%),var(--art) center/cover,#30294b;font-size:13px;text-shadow:0 2px 6px black}.more svg{width:24px;color:#ffe9a8}.resume{display:inline-block;margin:12px 0;color:var(--lime)}
+</style></head>
+<body><header><a id="back" href="/games/">← Все игры</a><b>MAXAI</b><a id="exit" href="/">На сайт</a></header><main><h1>Галя, отмена!</h1><h2>Проверка на кассе</h2><p>Сверь товар с чеком за 45 секунд.</p><a class="go resume" href="https://band.link/Wtyq8">▶ Слушать</a><noscript><p>Для интерактивной игры нужен JavaScript. Открой эту ссылку в браузере.</p></noscript></main>
+<script>
+'use strict'
+const $=s=>document.querySelector(s),main=$('main'),back=$('#back'),quit=$('#exit'),embedded=top!==self
+let catalog,selected,audio,timer,game,muted=false
+const choices=new Map()
+const kinds={galya:['галя_отмена','Проверь чек на кассе за 45 секунд.'],klad:['клад','По сигналу металлоискателя найди пятак.'],mask:['хамелеон','Заметь, какая маска сменила цвет.']}
+const cover=t=>'/media/preview-v1/'+encodeURIComponent(t.slug)+'.webp'
+const rand=n=>Math.floor(Math.random()*n)
+function shuffle(a){for(let i=a.length-1;i;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function clearGame(){cancelPending();clearTimeout(timer);if(audio){const old=audio;audio=null;old.onerror=null;old.pause();old.removeAttribute('src');old.load()}main.className='';document.querySelector('header b').textContent='MAXAI';main.textContent='';window.scrollTo(0,0)}
+function current(){return catalog.find(t=>t.slug===selected)}
+function gameURL(id){return '/games/'+current().index+'.html'+(choices.has(current().index)?'?version='+choices.get(current().index):'')+(['story','klad','galya','mask'].includes(id)?'':'#'+id)}
+function setRoute(id){try{history.replaceState(null,'',gameURL(id))}catch(e){}}
+function menu(){location.href='/games/?song='+encodeURIComponent(selected)}
+function cancelPending(){}
+function start(id){if(current().index!==own){location.href=gameURL(id);return}launchGame(id)}
+function closeHub(){if(embedded)parent.postMessage('mx-close',location.origin);else location.href='/'}
+if(embedded){quit.textContent='Закрыть ×';quit.onclick=e=>{e.preventDefault();closeHub()}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(game)menu();else closeHub()}})
+document.addEventListener('visibilitychange',()=>{if(!audio)return;if(document.hidden)audio.pause();else audio.play().catch(()=>{})})
+function launchGame(id){
+ if(id==='story'&&specials[current().index])id=specials[current().index]
+ clearGame();main.onclick=null;back.disabled=false;back.textContent='← Все игры';back.onclick=null;game=id
+ if(kinds[id])selected=kinds[id][0];if(id==='line'&&!verses[current().index])game=id='pairs'
+ setRoute(id)
+ const t=current(),listen=`<a class="go" href="${t.listen}" target="_blank" rel="noopener">▶ Слушать</a>`
+ if(id==='galya'){main.className='full';main.innerHTML='<iframe id="gal" title="Галя, отмена!" allow="autoplay; web-share"></iframe>';$('#gal').srcdoc=checkoutPage;document.querySelector('header b').innerHTML=listen;return}
+ const puzzle=id==='puzzle',mask=id==='mask'
+ const rules=id==='story'?stories[t.index].rules:id==='line'?'Нажимай на слова в том порядке, в котором они звучат в песне. За строку без подсказки — два очка.':id==='pairs'?'Открывай по две карты. Найди одинаковые обложки за минимум ходов.':puzzle?'Нажми на два фрагмента, чтобы поменять их местами. Собери картинку за минимум ходов.':mask?'Запомни маски. После вспышки нажми на ту, что сменила цвет. У тебя три жизни.':'Найди пятак за 7 проб. Цифра показывает расстояние до него в шагах по прямой или с поворотом. По диагонали ходить нельзя.'
+ main.innerHTML=`<div id="panel"><div class="row"><h1>${t.title}</h1>${puzzle?'<img id="hint" alt="Образец" src="'+cover(t)+'">':''}<button id="sound">Звук</button></div>${id==='story'?'<h2>'+stories[t.index].title+'</h2>':''}<p>${rules}</p><div class="meter" role="status"></div><div class="board"></div><p id="msg" aria-live="polite"></p><footer>${listen}<button id="again">Заново</button><button id="share">Поделиться</button></footer></div>`
+ const board=$('.board'),meter=$('.meter'),msg=$('#msg')
+ if(['story','mask','klad'].includes(id)){
+ const panel=$('#panel');panel.dataset.world=t.index
+ panel.style.setProperty('--scape','url('+artwork(t)+')')
+ if(mask||id==='klad'){
+    const view=document.createElement('div');view.className='specialArt';view.innerHTML='<strong>'+subject(t).title+'</strong>';board.before(view)
+ }
+ }
+ $('#again').onclick=()=>start(id)
+ const share=async e=>{const url='https://www.maxai.su'+gameURL(id);try{if(navigator.share)await navigator.share({title:'MAXAI · '+t.title,url});else{await navigator.clipboard.writeText(url);e.target.textContent='Скопировано'}}catch(err){if(err.name!=='AbortError')window.prompt('Ссылка на игру',url)}}
+ $('#share').onclick=share
+ function finish(title,details,value){
+ clearTimeout(timer);if(audio){audio.pause();audio=null}
+ if((id==='klad'||id==='mask')&&value>0)try{localStorage.setItem('mx-won-'+t.index,'1')}catch{}
+ const key='maxai:'+id+':'+selected
+ let record=''
+ try{let best=Number(localStorage.getItem(key))||0;if(value>0&&(!best||((mask||id==='line')?value>best:value<best)))localStorage.setItem(key,best=value);if(best)record=' · Рекорд '+best}catch{}
+ main.innerHTML=`<div class="result"><img class="endArt" src="${['story','mask','klad'].includes(id)?artwork(t):cover(t)}" alt=""><h1>${t.title}</h1><h2>${title}</h2><p>${details+record}</p><div class="row"><button id="again" class="go">Ещё раз</button>${listen}<button id="share">Поделиться</button></div></div>`
+ $('#again').onclick=()=>start(id);$('#share').onclick=share;window.scrollTo(0,0)
+ const next=document.createElement('button'),other=catalog[(catalog.indexOf(t)+1)%catalog.length]
+ next.textContent='Следующая игра · '+other.title+' →';next.onclick=()=>{selected=other.slug;start('story')};$('.result').append(next)
+ }
+ function cells(n,cls,fn){board.style.setProperty('--n',n);board.textContent='';return Array.from({length:n*n},(_,i)=>{const b=document.createElement('button');b.className=cls;if(cls==='soil')b.style.setProperty('--rock',((i*137)%360)+'deg');b.setAttribute('aria-label','Ряд '+(1+Math.floor(i/n))+', место '+(1+i%n));b.onclick=()=>fn(i,b);board.append(b);return b})}
+ const versions=t.samples, sound=$('#sound')
+ const pick=()=>versions.find(v=>v.id===choices.get(t.index))||versions[0]
+ const url=()=>'/play/songs/'+pick().id+'.mp3'
+ const source=url()
+ if(source){
+ audio=new Audio();audio.loop=true
+ const track=audio
+ function play(){
+ track.muted=muted
+ sound.textContent=muted?'Включить звук':'Выключить звук'
+ track.play().catch(()=>{if(audio===track&&!track.error)sound.textContent='Включить звук'})
+ }
+ const retry=()=>{if(audio!==track)return;sound.disabled=false;sound.textContent='Повторить звук';sound.onclick=()=>{connect()}}
+ track.onerror=retry
+ board.addEventListener('click',()=>{if(audio===track&&!track.error&&!muted&&track.paused)play()})
+ function connect(){sound.onclick=()=>{muted=track.paused?false:!muted;play()};track.src=url();play()}
+ if(versions.length>1){
+ const sel=document.createElement('select')
+ sel.setAttribute('aria-label',t.index===9?'Песня трибьюта':'Версия песни')
+ for(const v of versions)sel.add(new Option('♫ '+v.label,v.id,false,v.id===pick().id))
+ sel.onchange=()=>{choices.set(t.index,Number(sel.value));setRoute(id);connect()}
+ sound.parentElement.after(sel)
+ }
+ connect()
+ }else sound.replaceWith(Object.assign(document.createElement('small'),{textContent:'Без фонограммы'}))
+ if(id==='story'){scene(t,board,meter,msg,finish);return}
+ if(id==='line'||id==='pairs'||puzzle)return renderBonus(id,board,meter,msg,finish,cells,t,puzzle)
+
+}
+const artwork=t=>'/play/art/'+t.index+'.webp'
+
+
+const own=61,item={"index":61,"title":"Галя, отмена!","slug":"галя_отмена","samples":[{"id":4,"label":"Оригинал"}],"listen":"https://band.link/Wtyq8"},verses={}
+catalog=[item].concat([{"index":60,"title":"Разные","slug":"разные"}]);selected=item.slug
+const specials={18:'mask',38:'klad',61:'galya'},subject=t=>({title:"Проверка на кассе"})
+const checkoutPage="\u003c!doctype html>\u003chtml lang=\"ru\">\u003cmeta charset=utf-8>\u003cmeta name=viewport content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\u003ctitle>Галя, отмена! • MAXAI\u003c/title>\u003cstyle>\n*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;min-height:100dvh;background:radial-gradient(#355157,#14252c);font-family:Arial,sans-serif}main{position:relative;width:min(100vw,56.25vh);width:min(100vw,56.25dvh);aspect-ratio:9/16;box-shadow:0 12px 70px #0005}canvas{width:100%;height:100%;display:block;touch-action:manipulation;cursor:pointer}input{display:none}\u003c/style>\u003cmain>\u003ccanvas width=900 height=1600 aria-label=\"Сравни товар и чек. Стрелка влево — верно, вправо — отмена. Пробел — начать или пауза.\" tabindex=0>\u003c/canvas>\u003c/main>\u003caudio preload=\"none\" src=\"/play/galya/checkout.mp3\">\u003c/audio>\u003cscript>\nconst c=document.querySelector('canvas'),g=c.getContext('2d'),music=document.querySelector('audio'),ink='#1d2938',paper='#fff6df',red='#ff5956',teal='#37d5af',sun='#ffce55',white='#fffef5',pi=Math.PI\ng.scale(2,2);g.lineJoin=g.lineCap='round'\nfunction paint(f,b=0,s=ink){if(f){g.fillStyle=f;g.fill()}if(b){g.strokeStyle=s;g.lineWidth=b;g.stroke()}}\nfunction box(x,y,w,h,r,f,b=0,s=ink){g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h);paint(f,b,s)}\nfunction circ(x,y,r,f,b=0,s=ink){g.beginPath();g.arc(x,y,r,0,2*pi);paint(f,b,s)}\nfunction line(x,y,X,Y,b=3,s=ink){g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);paint(null,b,s)}\nfunction txt(a,x,y,h,f=ink,m=420,b=0){g.font='900 '+h+'px \"DejaVu Sans\",Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';if(b){g.lineWidth=b;g.strokeStyle=ink;g.strokeText(a,x,y,m)}g.fillStyle=f;g.fillText(a,x,y,m)}\nfunction at(x,y,r,z,fn){g.save();g.translate(x,y);g.rotate(r);g.scale(z,z);fn();g.restore()}\nfunction path(d,f,b=3){g.beginPath();g.fillStyle=f;let p=new Path2D(d);g.fill(p);g.strokeStyle=ink;g.lineWidth=b;g.stroke(p)}\nfunction button(x,y,w,h,color,label,size,pressed=false){box(x,y+5,w,h,15,ink);box(x,y+(pressed?5:0),w,h,15,color,3);txt(label,x+w/2,y+h/2+(pressed?5:0),size,ink,w-16)}\nfunction gal(x,y,t,z=1,wow=false){at(x,y+Math.sin(t*4)*2,Math.sin(t*3)*.035,z,()=>{\nlet hair='#9c3d31',skin='#ffbe87'\ncirc(22,-45,24,hair,3);circ(0,-6,51,hair,4);box(-49,30,98,77,32,teal,4);box(-31,45,62,54,10,'#187877',3);box(-19,61,38,16,3,white,2);txt('ГАЛЯ',0,69,10)\nfor(let d of [-1,1])circ(41*d,1,10,skin,3)\nbox(-40,-39,80,79,34,skin,3);path('M-42 -7 Q-56 -54 0 -55 Q43 -53 42 -10 Q22 -14 13 -34 Q-4 -9 -42 -7',hair)\nfor(let d of [-1,1]){circ(d*24,15,7,'#ff9078');circ(d*18,2,15,'#fff9e833',3);if(t%3.1\u003c.13)line(18*d-4,2,18*d+4,2);else circ(18*d,2,4,ink);line(18*d-5,-19,18*d+5,-20+d*3)}\nline(-3,2,3,2);if(wow)circ(0,22,6,ink);else path('M-9 20 Q0 32 9 20 Q0 24 -9 20',ink,2)\n})}\nconst items=['Виноград','Картофель','Сыр','Кефир','Яблоко','Молоко','Батон','Морковь'],prices=[259,46,189,89,119,98,55,64]\nfunction food(i,x,y,s,r){at(x,y,r,s,()=>{\nif(i===0){line(0,-21,10,-54,7);path('M5 -42 Q-15 -68 -39 -43 Q-23 -22 5 -42','#67c664');for(let [x,y] of [[-25,-18],[22,-18],[0,-21],[16,8],[-15,8],[0,30],[0,2]]){circ(x,y,16,'#9960eb',3);circ(x-5,y-6,4,'#e0c3ff')}}\nif(i===1){for(let d of [-1,1])at(d*16,d*10,d*.6,1,()=>{box(-24,-34,48,68,22,'#d59a53',3);for(let j of [-1,1])circ(j*7,j*13,3,'#905626')})}\nif(i===2){path('M-46 -5 L21 -40 Q43 -36 46 -14 L46 24 L-46 37Z','#ffb42c',4);path('M-46 -5 L21 -40 Q43 -36 46 -14Z','#ffe680');for(let [x,y] of [[-22,14],[7,4],[31,12],[18,-24]])circ(x,y,6,'#eb8021')}\nif(i===3||i===5){let col=i===3?'#3cc38b':'#4c9dee';box(-26,-32,52,80,13,white,4);box(-15,-45,30,17,5,white,3);box(-19,-50,38,10,3,col,3);box(-26,-11,52,41,0,col);txt(items[i].toUpperCase(),0,9,12,white,46)}\nif(i===4){line(0,-16,5,-45,6);path('M3 -36 Q13 -59 34 -47 Q25 -27 3 -36','#64cb58');path('M0 -23 C-62 -54 -48 60 0 39 C48 60 62 -54 0 -23',red,4);circ(-21,-6,7,'#ffc1a8')}\nif(i===6){box(-53,-25,106,50,25,'#ed9841',4);for(let x of [-25,0,25])line(x-6,-20,x+4,-4,8,'#ffe7a0')}\nif(i===7){for(let j of [-1,0,1])line(0,-23,j*22,-51+Math.abs(j)*8,10,'#47b568');path('M-22 -13 Q-20 -32 0 -29 Q21 -30 22 -13 L0 50Z','#ff8a2c',4);line(-16,0,-5,0);line(4,16,10,16)}\n})}\nlet mode='home',score=0,streak=0,errors=0,round=0,left=45,age=0,flash=0,good=false,answer=false,i=0,j=1,muted=false,msg='',best=0,prior=0,reason='',clock=0\ntry{best=+localStorage.galHigh||0}catch{}\nfunction next(){let old=i;do{i=Math.floor(Math.random()*8)}while(i===old);j=Math.random()\u003c.5?i:(Math.random()\u003c.6?i^1:(i+1+Math.floor(Math.random()*7))%8);age=0;round++}\nfunction play(){music.muted=muted;music.play().catch(()=>{})}\nfunction start(){score=streak=errors=round=flash=0;left=45;next();mode='play';music.currentTime=0;play()}\nfunction pause(){if(mode==='play'){mode='pause';music.pause()}else if(mode==='pause'){mode='play';play()}}\nfunction finish(){mode='end';music.pause();best=Math.max(score,best);try{localStorage.galHigh=best}catch{}msg='Поделиться результатом'}\nfunction decide(cancel,late=false){if(flash||age\u003c.15||mode!=='play')return;answer=cancel;good=!late&&cancel===(i!==j);flash=.7;reason=late?'Время вышло':good?(cancel?'Галя исправила чек!':'Всё верно!'):(i===j?'Товар совпадал!':'Пропущена ошибка!');if(good){streak++;score+=10+(streak>=3?5:0)}else{errors++;streak=0}}\nfunction limit(){return Math.max(1.7,3.8-.13*round)}\nconst shop=new Image()\nshop.src='/play/art/61.webp'\nfunction shopReady(){return shop.complete&&shop.naturalWidth>0}\nfunction store(t,active=false){\nif(shopReady()){\n box(0,0,450,355,0,ink)\n g.save()\n g.translate(450,0);g.scale(-1,1)\n g.drawImage(shop,0,active?72:22,496,496*shop.naturalHeight/shop.naturalWidth)\n g.restore()\n const shade=g.createLinearGradient(0,0,0,355)\n shade.addColorStop(0,'#1c102699');shade.addColorStop(.38,'#1c10260a');shade.addColorStop(1,'#100d2390')\n g.fillStyle=shade;g.fillRect(0,0,450,355)\n for(let z=0;z\u003c12;z++){g.globalAlpha=.5+.4*Math.sin(t*2+z);circ(20+37*z,86+7*Math.sin(z*.43),2.6,sun)}\n g.globalAlpha=1\n return\n}\nbox(0,0,450,800,0,'#ffdfa1')\nfor(let y of [159,237,315]){for(let a=0;a\u003c15;a++){let h=30+12*(a%3);box(a*32-8,y-h,27,h,5,['#f79368','#9ccbad','#ffbf4f','#b599cf'][a%4],2,'#ac6548');box(a*32-5,y-h+10,21,10,2,paper)}box(0,y,450,10,0,'#c68153',2)}\nfor(let a=0;a\u003c10;a++){box(a*50-15,0,50,78,0,a%2?paper:red);circ(a*50+10,76,25,a%2?paper:red,2)}\nfor(let a=0;a\u003c11;a++){let x=a*45,y=96+18*Math.sin(a*pi/10);if(a)line(x-45,96+18*Math.sin((a-1)*pi/10),x,y,2);circ(x,y+5,5,(Math.floor(t*4)+a)%3?sun:white,1)}\n}\nfunction belt(t){box(-5,345,460,188,12,ink,4);box(0,356,450,164,0,'#304653');for(let a=-1;a\u003c8;a++){let x=a*76+(t*80%76);line(x,360,x-26,516,4,'#324153')}box(0,523,450,12,0,'#a4b9c9',3);for(let k=0;k\u003c11;k++){circ(11+k*43,529,3,ink);circ(11+k*43,528,1,white)}box(0,536,450,264,0,paper)}\nfunction brand(){box(158,15,134,39,19,ink);txt('♫  MAXAI',225,35,20,white)}\nfunction home(t,cover=false){store(t);brand();if(!shopReady())gal(225,273,t,1.56,true);belt(t);for(let a=-1;a\u003c=1;a++)food([0,2,3][a+1],225+a*158,431+6*Math.sin(4*t+a),1.25,Math.sin(t+a)*.15)\nat(shopReady()?295:225,shopReady()?211:145,-.07,shopReady() ? .73 : 1,()=>{txt('ГАЛЯ,',0,-30,65,white,390,10);txt('ОТМЕНА!',0,32,69,sun,398,11)})\nif(cover){txt('ГАЛЯ,',225,612,82,red,400,7);txt('ОТМЕНА!',225,694,72,sun,398,7);return}\ntxt('Совпадают товар и чек?',225,567,25);txt('Если касса ошиблась, зови Галю!',225,601,18);button(28,633,394,69,teal,'Начать смену  •  45 с',24);txt('Рекорд  '+best+'   /   3 ошибки — конец смены',225,735,16);txt('Слушать MAXAI ↗',225,776,15)}\nfunction game(t,demo=false){store(t,true);if(!shopReady())gal(84,241,t,1.08,!!flash&&i!==j);belt(t)\nif(shopReady()){box(16,292,119,35,13,ink);txt('КАССА 03',75,310,16,sun)}\nbox(14,10,422,56,17,'#243445');txt('★ '+score,73,44,23,sun);txt('0:'+String(Math.ceil(left)).padStart(2,'0'),219,44,25,white);for(let a=0;a\u003c3;a++)txt('♥',325+a*31,45,26,a\u003c3-errors?red:'#697582')\nbox(149,140,281,165,14,ink,4);box(159,150,261,145,9,'#e1f3db');txt('MAXAI   /   ЧЕК',290,175,16);line(174,195,404,195,2);txt(items[j],290,228,33,ink,235);txt(prices[j]+' ₽',290,270,24)\nlet p=Math.max(0,1-age/.38),q=flash?Math.max(0,1-flash/.39):0\nfood(i,225-310*p*p+330*q*q,435-14*Math.sin(pi*p)-10*Math.sin(q*pi),1.46,(-p+q)*.55)\nbox(146,360,158,150,21,null,3,'#ffda79')\nif(!flash&&age\u003c.72)line(151,370+(age/.72)*128,299,370+age/.72*128,4,red)\nbox(25,551,400,9,4,'#e6d3ac');box(25,551,400*Math.max(.001,1-age/(demo?3:limit())),9,4,teal)\ntxt(flash?reason:demo?'Где ошибка в чеке?':'Товар совпадает с чеком?',225,597,22,flash&&!good?'#b52631':ink)\nbutton(16,633,166,71,teal,'Верно',23,flash&&!answer);button(194,633,240,71,red,'Галя, отмена!',23,flash&&answer)\nif(flash){at(226,397,-.13,1.1-.1*flash,()=>{box(-104,-26,208,52,10,good?teal:red,4);txt(i===j?items[i]:'→ '+items[i],0,1,25)})}\nif(demo){txt('MAXAI   /   Галя, отмена!',225,753,23);if(t>12)txt('Сыграй свою смену',225,784,17)}\nelse{txt(muted?'Без звука':'♫ Звук',63,756,16);txt('Серия  '+streak,225,756,16);txt('Ⅱ Пауза',384,756,16)}}\nfunction overlay(){box(0,0,450,800,0,'#142234bb');box(20,178,410,440,27,paper,4);txt(mode==='pause'?'Перерыв':errors>=3?'Три ошибки!':'Смена окончена',225,231,32);txt(score+' очков',225,298,45);txt('Ошибки: '+errors+'   •   Рекорд: '+best,225,355,19);button(45,392,360,63,teal,mode==='pause'?'Продолжить':'Ещё смена',22);button(45,480,360,52,sun,mode==='pause'?'Выйти в меню':msg,18);txt('← В меню',225,576,16)}\nasync function share(){let text='У меня '+score+' очков в игре «Галя, отмена!» от MAXAI. А у тебя?'+(' https://www.maxai.su/games/61.html');try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);msg='Скопировано!'}}catch(e){if(e.name!=='AbortError')prompt('Скопируй результат',text)}}\nc.onpointerdown=e=>{let b=c.getBoundingClientRect(),x=(e.clientX-b.left)*450/b.width,y=(e.clientY-b.top)*800/b.height;if(mode==='home'){if(y>626&&y\u003c718)start();if(y>750)window.open('https://band.link/Wtyq8','_blank','noopener');return}\nif(mode==='play'){if(y>625&&y\u003c719)decide(x>188);if(y>720&&x\u003c140)music.muted=muted=!muted;if(y>720&&x>300)pause();return}\nif(y>380&&y\u003c470)mode==='pause'?pause():start();else if(y>475&&y\u003c543&&mode==='end')share();else if(y>475&&y\u003c607)mode='home'}\n\nonkeydown=e=>{if(e.repeat)return;if(e.code==='Space'){e.preventDefault();if(['home','end'].includes(mode))start();else pause()}if(e.key==='ArrowLeft'||e.key==='ArrowRight')decide(e.key==='ArrowRight')}\ndocument.onvisibilitychange=()=>{if(document.hidden&&mode==='play')pause()}\nfunction tick(now){if(window.manual)return;let dt=Math.min(.09,(now-prior)/1000);prior=now;if(mode==='play'){left=Math.max(0,left-dt);if(flash){flash=Math.max(0,flash-dt);if(!flash){if(errors>=3)finish();else next()}}else{age+=dt;if(age>=limit())decide(false,true)}if(!left)finish()}\nif(mode==='home')home(now/1000);else{if(mode==='play')clock+=dt;game(clock);if(mode!=='play')overlay()}requestAnimationFrame(tick)}\nfunction demo(t){window.manual=true;let n=Math.floor(t/3);age=t%3;i=[0,4,2,6,7][n];j=[1,4,3,6,7][n];left=45-t;flash=Math.max(0,age-2.28)>=0&&age>=2.28?3-age:0;good=true;answer=i!==j;score=[0,10,20,35,50][n]+(flash?(n>=2?15:10):0);reason=answer?'Галя исправила чек!':'Всё верно!';game(t,true)}\ntick(0)\u003c/script>\u003cscript>if(self===top){document.body.style.paddingTop=\"48px\";document.querySelector(\"main\").style.width=\"min(100vw,calc(56.25dvh - 28px))\";document.body.insertAdjacentHTML(\"beforeend\",'\u003ca style=\"position:fixed;top:6px;left:12px;color:#14252c;background:#dbff85;padding:9px 18px;font:bold 16px system-ui;border-radius:28px;text-decoration:none\" href=\"/play/\">← Все игры\u003c/a>')}\u003c/script>\u003c/html>"
+
+
+const params=new URLSearchParams(location.search),wanted=params.get('mode')||location.hash.slice(1)
+if(params.has('version')&&item.samples.some(s=>s.id===Number(params.get('version'))))choices.set(own,Number(params.get('version')))
+const auxiliary=['line','pairs','puzzle'].includes(wanted)
+if(!auxiliary)start('story')
+
+</script>
+<details class="more"><summary>Ещё с этой музыкой</summary><section><a href="/games/61.html?mode=line" data-mode="line" class="mode" style="--art:url(/play/art/64.webp)"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 14H36M7 24H24M7 34H18M34 22l7 7-10 10-9 2 2-9Z"/></svg>Верни слова на место</a><a href="/games/61.html?mode=pairs" data-mode="pairs" class="mode" style="--art:url(/play/art/65.webp)"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="5" y="6" width="25" height="32" rx="4" transform="rotate(-9 16 22)"/><rect x="17" y="11" width="25" height="32" rx="4" fill="#40325c"/><path d="m29 20 6 7-6 7-6-7Z"/></svg>Найди пару</a><a href="/games/61.html?mode=puzzle" data-mode="puzzle" class="mode" style="--art:url(/play/art/66.webp)"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 6h13a5 5 0 1 0 10 0h13v13a5 5 0 1 0 0 10v13H29a5 5 0 1 0-10 0H6V29a5 5 0 1 0 0-10Z"/></svg>Собери обложку</a></section><a class="resume" href="/games/61.html">Вернуться к игре «Проверка на кассе»</a></details>
+<script>
+function renderBonus(id,board,meter,msg,finish,cells,t,puzzle){
+ if(id==='line'){
+ const pool=shuffle([...verses[t.index]]).slice(0,5)
+ let score=0,step=0
+ board.className='words'
+ function nextLine(){
+ const line=pool[step],original=line.split(/\s+/),words=shuffle([...original])
+ while(words.join(' ')===original.join(' ')&&new Set(original).size>1)shuffle(words)
+ const answer=document.createElement('div');answer.className='answer';answer.textContent='…'
+ const options=document.createElement('div');options.className='options'
+ board.textContent='';board.append(answer,options)
+ let built=[],clean=true
+ meter.textContent='Строка '+(step+1)+' из 5 · Очки '+score
+ msg.textContent='С какого слова начинается строка?'
+ for(const w of words){
+ const b=document.createElement('button');b.textContent=w;options.append(b)
+ b.onclick=()=>{
+ if(w!==original[built.length]){clean=false;msg.textContent='Попробуй ещё. Подсказка — «'+original[built.length]+'»';return}
+ b.disabled=true;built.push(w);answer.textContent=built.join(' ');msg.textContent='Продолжай…'
+ if(built.length===words.length){score+=clean?2:1;msg.textContent=clean?'Точно! +2':'Строка собрана! +1';step++;timer=setTimeout(()=>step===5?finish('Пять строк собраны','Очков '+score+' из 10',score):nextLine(),1200)}
+ }
+ }
+ }
+ nextLine();return
+ }
+ if(id==='pairs'){
+ const pack=shuffle([t,...shuffle(catalog.filter(x=>x!==t)).slice(0,7)])
+ const a=shuffle([...pack,...pack]);let open=-1,locked=false,moves=0,hits=0
+ const show=()=>meter.textContent='Пар '+hits+' из 8 · Ходов '+moves
+ show()
+ const deck=cells(4,'flip',(i,b)=>{
+ if(locked||i===open||b.disabled)return
+ b.style.backgroundImage='url("'+cover(a[i])+'")';b.textContent='';b.setAttribute('aria-label',a[i].title)
+ if(open<0){open=i;return}
+ moves++;const prev=deck[open]
+ if(a[open]===a[i]){
+ hits++;msg.textContent='«'+a[i].title+'»';b.disabled=prev.disabled=true;open=-1
+ if(hits===8)timer=setTimeout(()=>finish('Все пары найдены!','Ходов '+moves,moves),800)
+ }else{
+ locked=true;timer=setTimeout(()=>{for(const c of [b,prev]){c.style.backgroundImage='';c.textContent='M';c.setAttribute('aria-label','Карта '+(deck.indexOf(c)+1))}locked=false;open=-1},950)
+ }
+ show()
+ })
+ deck.forEach((b,i)=>{b.textContent='M';b.setAttribute('aria-label','Карта '+(i+1))});return
+ }
+ if(puzzle){
+ let a=shuffle([0,1,2,3,4,5,6,7,8]),pick=-1,moves=0
+ while(a.filter((v,i)=>i===v).length>2)shuffle(a)
+ const pieces=cells(3,'piece',i=>{if(pick<0)pick=i;else{if(i!==pick){[a[i],a[pick]]=[a[pick],a[i]];moves++}pick=-1}draw()})
+ function draw(){let right=0;pieces.forEach((b,i)=>{const v=a[i];b.style.backgroundImage='url("'+cover(t)+'")';b.style.backgroundPosition=(v%3)*50+'% '+Math.floor(v/3)*50+'%';b.classList.toggle('picked',i===pick);if(i===v)right++});meter.textContent='Ходов '+moves+' · На месте '+right+' из 9';if(right===9){board.style.pointerEvents='none';pieces.forEach(b=>b.disabled=true);board.style.gap='0';timer=setTimeout(()=>finish('Обложка собрана!','Ходов '+moves,moves),580)}}
+ draw();return
+ }
+
+}
+Object.assign(verses,{"61":["— Галя, подойди.","— Что случилось?","— Не то пробили.","— Касса зависла.","Галя, отмена!","Касса зависла!","Смена повисла!","Пятый сбой за полчаса,","И у кассы вновь толпа.","У бананов ценник снят,","Все вокруг уже кипят.","Мальчик спрятал мармелад,","Мама ищет шоколад.","Дед ругает терминал,","Я оглядываю зал.","Кто-то взвесил виноград,","Как картошку — вот расклад.","Сыр пробился как кефир,","Я зову: «Старший кассир!»","Парню нужен был пакет,","Но пакетов больше нет.","Тётя просит разменять,","Я ищу, где сдачу взять.","— Галя, ты где?","— На обеде.","— Тут отмена.","— Уже иду.","Галя вышла из дверей,","Стало сразу веселей.","Между кассами прошла,","Две отмены провела.","Но соседний аппарат","Требует опять возврат.","Галя смотрит на экран:","Значит, снова тот же план.","— Пробилось?","— Нет.","— Галя?","— Я рядом."]})
+catalog=[[63,"Пастух","пастух"],[62,"Забвение","забвение"],[61,"Галя, отмена!","галя_отмена"],[60,"Разные","разные"],[59,"Страх","страх"],[58,"До утра","до_утра"],[57,"Пепел","пепел"],[56,"Оживаю","оживаю"],[55,"Промежуток","промежуток"],[54,"Не сломать","не_сломать"],[53,"Тёплый снег","тёплый_снег"],[52,"Падший ангел","падший_ангел"],[51,"Хаос","хаос"],[50,"Пульс","пульс"],[49,"Сквозь пыль и искры","сквозь_пыль_и_искры"],[48,"Немые сцены","немые_сцены"],[47,"Мошки на окошке","мошки_на_окошке"],[46,"Сон","сон"],[45,"Цуцик","цуцик"],[44,"Новый год","новый_год"],[43,"Что-то","что_то"],[42,"Горечь","горечь"],[41,"Живу","живу"],[40,"Ты и я","ты_и_я"],[39,"Ядовитое блаженство","ядовитое_блаженство"],[38,"Клад","клад"],[37,"Выходной","выходной"],[36,"Никогда","никогда"],[35,"Путь","путь"],[34,"Ёж","ёж"],[33,"Призрак","призрак"],[32,"Ах","ах"],[31,"Дети","дети"],[30,"Память","память"],[29,"Грёзы","грёзы"],[28,"Бамбук","бамбук"],[27,"Нет слов","нет_слов"],[26,"Страсть","страсть"],[25,"Пламя победы","пламя_победы"],[24,"Мы","мы"],[23,"Выбор","выбор"],[22,"В темноте","в_темноте"],[21,"Что такое любовь","что_такое_любовь"],[20,"Словоблудие","словоблудие"],[19,"Привкус металла","привкус_металла"],[18,"Хамелеон","хамелеон"],[17,"Прощание","прощание"],[16,"43","43"],[15,"Тишина","тишина"],[14,"Путь в ночи","путь_в_ночи"],[13,"Блуд","блуд"],[12,"Говорящий карман","говорящий_карман"],[11,"Ночь","ночь"],[10,"Осень жизни","осень_жизни"],[9,"Трибьют 01","трибьют_01"],[8,"Сны","сны"],[7,"Признание","признание"],[6,"Ветер перемен","ветер_перемен"],[5,"Уходят дни","уходят_дни"],[4,"Душа","душа"],[3,"Волхвы","волхвы"],[2,"Я надеюсь","я_надеюсь"],[1,"Кто я","кто_я"]].map(([index,title,slug])=>index===own?item:{index,title,slug})
+
+if(auxiliary)start(wanted)
+</script>
+</body></html>
