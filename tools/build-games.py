@@ -1,4 +1,4 @@
-"""Generate fast direct game pages. Run after build-arcade.py when tracks or game sources change."""
+"""Generate fast direct game pages. Run when tracks or game sources change."""
 from pathlib import Path
 import gzip,re,json,html
 root=Path(__file__).resolve().parents[1]
@@ -32,8 +32,10 @@ for t in songs:
  links.append(f'<a class="game" href="/games/{n}.html" data-n="{n}" data-slug="{h(t["slug"])}" data-about="{h(b)}"{flag}><span class="thumb" aria-hidden="true">{n:02d}</span><span class="label"><strong>{h(t["title"])}</strong><small>{h(a)}</small></span></a>')
 menu=(root/'tools/games-menu.template').read_text(encoding='utf-8').replace('[[GAMES]]','\n'.join(links)).replace('[[MODES]]',modes(63))
 print('Catalog gzip',write('index.html',menu))
+# Old social links, bookmarks and embedded menus also work without JavaScript.
+(src/'index.html').write_bytes((dest/'index.html').read_bytes())
 # Reuse the canonical game UI. Only include the current story, its graphics and its lyric lines.
-orig=read('index.html')
+orig=(root/'tools/play-source.template').read_text(encoding='utf-8')
 base=orig.split('<style>',1)[1].split('#first{',1)[0]
 base=re.sub(r'\.card[^{}]*\{[^}]*\}','',base)
 style1=read('stories.css').splitlines()

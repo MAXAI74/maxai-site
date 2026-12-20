@@ -23,26 +23,43 @@
 const $=s=>document.querySelector(s),games=Array.from(document.querySelectorAll('.game')),hero=$('#featured')
 if(window!==top){const exit=$('#exit');exit.textContent='Закрыть ×';exit.onclick=e=>{e.preventDefault();parent.postMessage('mx-close',location.origin)}}
 const query=new URLSearchParams(location.search),slug=query.get('song')
-let focus=games.find(x=>x.dataset.slug===slug)||games[0]
-if(slug&&['#story','#mask','#klad','#galya','#pairs','#puzzle','#line'].includes(location.hash)){
- const id=location.hash.slice(1)
- location.replace(focus.href+(['line','pairs','puzzle'].includes(id)?'?mode='+id:''))
- return
+const matched=games.find(x=>x.dataset.slug===slug)
+let focus=matched||games[0]
+const mode=location.hash.slice(1)||query.get('mode')
+const target=mode==='galya'?'61':mode==='klad'?'38':mode==='mask'?'18':''
+const bonus=['line','pairs','puzzle'].includes(mode)
+const version=query.get('version')
+function link(a,extra){
+ const url=new URL(a.href)
+ if(extra)url.searchParams.set('mode',extra)
+ if((a===matched||(!slug&&a===games[0]))&&/^\d+$/.test(version))url.searchParams.set('version',version)
+ return url.href
+}
+if(target||(bonus||mode==='story')&&(!slug||matched)){
+ const game=target?games.find(a=>a.dataset.n===target):focus
+ if(game){
+  location.replace(link(game,bonus?mode:''))
+  return
+ }
+}
+// The same static directory is served on both paths. No extra download for old bookmarks.
+if(/^\/play(?:\/index\.html|\/)?$/.test(location.pathname)){
+ try{history.replaceState(null,'','/games/'+location.search+location.hash)}catch(e){}
 }
 function pick(a){
  focus=a
- hero.href=a.href
+ hero.href=link(a)
  hero.style.setProperty('--art','url(/play/art/'+a.dataset.n+'.webp)')
  hero.querySelector('small').textContent=a.querySelector('strong').textContent
  hero.querySelector('h3').textContent=a.querySelector('small').textContent
  hero.querySelector('p').textContent=a.dataset.about
  for(const m of document.querySelectorAll('[data-mode]')){
-  m.href=a.href+'?mode='+m.dataset.mode
+  m.href=link(a,m.dataset.mode)
   m.hidden=m.dataset.mode==='line'&&a.hasAttribute('data-instrumental')
  }
  $('.modes').style.gridTemplateColumns='repeat('+document.querySelectorAll('.mode:not([hidden])').length+',minmax(0,1fr))'
 }
-if(slug)pick(focus)
+if(matched||version!==null)pick(focus)
 $('#random').hidden=false
 $('#random').onclick=()=>pick(games[(games.indexOf(focus)+1+Math.floor(Math.random()*(games.length-1)))%games.length])
 const norm=x=>x.toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9]/g,'')
